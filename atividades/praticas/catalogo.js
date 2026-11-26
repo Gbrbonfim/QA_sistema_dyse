@@ -1644,6 +1644,76 @@ window.DYSE_PRATICAS = {
           { num: 4, titulo: 'Where do you really belong?', tipo: 'Escute e grave', treina: 'Fala · Justificar escolhas', minutos: '12 - 15', questoes: 20, microfone: true },
           { num: 5, titulo: 'Far better, by far the best', tipo: 'Make a Choice', treina: 'Gramática · Comparativos fortes', minutos: '10 - 12', questoes: 24 }
         ]
+      },
+      {
+        aula: 8,
+        titulo: 'Class 08 and 09 · Before They Made It',
+        atividades: [
+          { num: 1, parte: 'Class 08', titulo: 'Stories of not giving up', tipo: 'Escute e escolha', treina: 'Escuta · Superação e artigos', minutos: '10 - 12', questoes: 24 },
+          { num: 2, parte: 'Class 08', titulo: "Success isn't only about money", tipo: 'Monte a frase', treina: 'Escrita · Artigos com substantivos abstratos', minutos: '10 - 12', questoes: 20 },
+          { num: 3, parte: 'Class 08', titulo: 'Rejected again?', tipo: 'Qual é a próxima fala?', treina: 'Leitura · Diálogo', minutos: '10 - 12', questoes: 20 },
+          { num: 4, parte: 'Class 08', titulo: 'My own comeback story', tipo: 'Escute e grave', treina: 'Fala · Fracasso e sucesso', minutos: '12 - 15', questoes: 20, microfone: true },
+          { num: 5, parte: 'Class 08', titulo: 'A, an, the or nothing?', tipo: 'Make a Choice', treina: 'Gramática · Artigos', minutos: '10 - 12', questoes: 24 },
+          { num: 6, parte: 'Class 09', titulo: 'An interview with a champion', tipo: 'Escute e escolha', treina: 'Escuta · Substantivos abstratos e entrevista', minutos: '10 - 12', questoes: 24 },
+          { num: 7, parte: 'Class 09', titulo: 'Determination and resilience', tipo: 'Monte a frase', treina: 'Escrita · Substantivos abstratos e opinião', minutos: '10 - 12', questoes: 20 },
+          { num: 8, parte: 'Class 09', titulo: 'Talent or hard work?', tipo: 'Qual é a próxima fala?', treina: 'Leitura · Diálogo', minutos: '10 - 12', questoes: 20 },
+          { num: 9, parte: 'Class 09', titulo: 'In my opinion...', tipo: 'Escute e grave', treina: 'Fala · Dar opinião', minutos: '12 - 15', questoes: 20, microfone: true },
+          { num: 10, parte: 'Class 09', titulo: 'Achieve, achievement', tipo: 'Make a Choice', treina: 'Gramática · Famílias de palavras', minutos: '10 - 12', questoes: 24 }
+        ]
+      },
+      {
+        aula: 10,
+        titulo: 'Class 10 and 11 · Read the Label!',
+        atividades: [
+          { num: 1, parte: 'Class 10', titulo: 'The protein craze', tipo: 'Escute e escolha', treina: 'Escuta · Rótulos e alegações', minutos: '10 - 12', questoes: 24 },
+          { num: 2, parte: 'Class 10', titulo: 'Packed with protein', tipo: 'Monte a frase', treina: 'Escrita · Rótulos e marketing', minutos: '10 - 12', questoes: 20 },
+          { num: 3, parte: 'Class 10', titulo: 'At the supermarket', tipo: 'Qual é a próxima fala?', treina: 'Leitura · Diálogo', minutos: '10 - 12', questoes: 20 },
+          { num: 4, parte: 'Class 10', titulo: 'Is it really healthy?', tipo: 'Escute e grave', treina: 'Fala · Opinião sobre alimentos', minutos: '12 - 15', questoes: 20, microfone: true },
+          { num: 5, parte: 'Class 10', titulo: 'High in, source of, packed with', tipo: 'Make a Choice', treina: 'Gramática · Preposições e colocações', minutos: '10 - 12', questoes: 24 },
+          { num: 6, parte: 'Class 11', titulo: 'Up to or roughly?', tipo: 'Escute e escolha', treina: 'Escuta · Quantidade e aproximação', minutos: '10 - 12', questoes: 24 },
+          { num: 7, parte: 'Class 11', titulo: 'Hardly any sugar', tipo: 'Monte a frase', treina: 'Escrita · Quantificadores', minutos: '10 - 12', questoes: 20 },
+          { num: 8, parte: 'Class 11', titulo: 'Fifteen dollars for snacks', tipo: 'Qual é a próxima fala?', treina: 'Leitura · Diálogo', minutos: '10 - 12', questoes: 20 },
+          { num: 9, parte: 'Class 11', titulo: 'What would you buy?', tipo: 'Escute e grave', treina: 'Fala · Quantificadores e aproximação', minutos: '12 - 15', questoes: 20, microfone: true },
+          { num: 10, parte: 'Class 11', titulo: 'Few, a few, little, a little', tipo: 'Make a Choice', treina: 'Gramática · Contáveis, incontáveis e quantificadores', minutos: '10 - 12', questoes: 24 }
+        ]
+      },
+      {
+        aula: 12,
+        titulo: 'Class 12 and 13 · All in the Same Boat',
+        atividades: [
+          { num: 1, parte: 'Class 12', titulo: 'Life on a fishing boat', tipo: 'Escute e escolha', treina: 'Escuta · Trabalhos difíceis e vida no mar', minutos: '10 - 12', questoes: 24 },
+          { num: 2, parte: 'Class 12', titulo: 'Running on empty', tipo: 'Monte a frase', treina: 'Escrita · Vocabulário do barco e reflexivos', minutos: '10 - 12', questoes: 20 },
+          { num: 3, parte: 'Class 12', titulo: 'Mayday on the Northern Star', tipo: 'Qual é a próxima fala?', treina: 'Leitura · Diálogo', minutos: '10 - 12', questoes: 20 },
+          { num: 4, parte: 'Class 12', titulo: 'A hard job at sea', tipo: 'Escute e grave', treina: 'Fala · Trabalho e família', minutos: '12 - 15', questoes: 20, microfone: true },
+          { num: 5, parte: 'Class 12', titulo: 'Myself, himself, themselves', tipo: 'Make a Choice', treina: 'Gramática · Pronomes reflexivos', minutos: '10 - 12', questoes: 24 },
+          { num: 6, parte: 'Class 13', titulo: 'We look out for each other', tipo: 'Escute e escolha', treina: 'Escuta · Recíprocos e papéis na família', minutos: '10 - 12', questoes: 24 },
+          { num: 7, parte: 'Class 13', titulo: 'Someone you can rely on', tipo: 'Monte a frase', treina: 'Escrita · Each other, another, the other', minutos: '10 - 12', questoes: 20 },
+          { num: 8, parte: 'Class 13', titulo: 'Planning a family business', tipo: 'Qual é a próxima fala?', treina: 'Leitura · Diálogo', minutos: '10 - 12', questoes: 20 },
+          { num: 9, parte: 'Class 13', titulo: 'My family, my team', tipo: 'Escute e grave', treina: 'Fala · Relações na família', minutos: '12 - 15', questoes: 20, microfone: true },
+          { num: 10, parte: 'Class 13', titulo: 'Each other, another, the other', tipo: 'Make a Choice', treina: 'Gramática · Recíprocos e other / another', minutos: '10 - 12', questoes: 24 }
+        ]
+      },
+      {
+        aula: 14,
+        titulo: 'Class 14 · Worth the Hype',
+        atividades: [
+          { num: 1, titulo: 'Was it worth the hype?', tipo: 'Escute e escolha', treina: 'Escuta · Resenhas e comida', minutos: '10 - 12', questoes: 24 },
+          { num: 2, titulo: 'A delicious crispy croissant', tipo: 'Monte a frase', treina: 'Escrita · Ordem dos adjetivos', minutos: '10 - 12', questoes: 20 },
+          { num: 3, titulo: 'The famous burger place', tipo: 'Qual é a próxima fala?', treina: 'Leitura · Diálogo', minutos: '10 - 12', questoes: 20 },
+          { num: 4, titulo: 'Describe it to me', tipo: 'Escute e grave', treina: 'Fala · Descrever comida e lugares', minutos: '12 - 15', questoes: 20, microfone: true },
+          { num: 5, titulo: 'Opinion first, fact second', tipo: 'Make a Choice', treina: 'Gramática · Adjetivos e substantivos modificadores', minutos: '10 - 12', questoes: 24 }
+        ]
+      },
+      {
+        aula: 15,
+        titulo: 'Class 15 · Review 1 (Classes 1-14)',
+        atividades: [
+          { num: 1, titulo: 'B2 review: listen', tipo: 'Escute e escolha', treina: 'Escuta · Revisão das aulas 1-14', minutos: '10 - 12', questoes: 24 },
+          { num: 2, titulo: 'B2 review: write', tipo: 'Monte a frase', treina: 'Escrita · Revisão das aulas 1-14', minutos: '10 - 12', questoes: 20 },
+          { num: 3, titulo: 'Catching up after five years', tipo: 'Qual é a próxima fala?', treina: 'Leitura · Diálogo', minutos: '10 - 12', questoes: 20 },
+          { num: 4, titulo: 'B2 review: speak', tipo: 'Escute e grave', treina: 'Fala · Revisão das aulas 1-14', minutos: '12 - 15', questoes: 20, microfone: true },
+          { num: 5, titulo: 'B2 review: grammar', tipo: 'Make a Choice', treina: 'Gramática · Revisão das aulas 1-14', minutos: '10 - 12', questoes: 24 }
+        ]
       }
     ]
   }

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 · Aula 13 · Someone you can rely on</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 · Class 13 · Escrita (All in the Same Boat)
+   Alinhado ao Grammar Point (each other / one another; other / another / the other /
+   others) e ao Vocabulary (look out for, rely on, back each other up, compete with, hand
+   over, get along) e ao Role-Play (empresa familiar). Conteúdo NOVO. A palavra extra nunca
+   forma outra frase certa. 20 questões. */
+const M = pt => 'Write the sentence in English: "' + pt + '"';
+DysePratica.iniciar({
+  course: 'ativ-b2', aula: 12, num: 7, tipo: 'montar',
+  instrucao: 'Click the words and make the sentence (one word is extra)',
+  itens: [
+    { contexto: M('Os dois irmãos sempre cuidaram um do outro.'), palavras: ['The', 'two', 'brothers', 'have', 'always', 'looked', 'out', 'for', 'each', 'other'], isca: ['themselves'], fim: '.', traducao: 'Os dois irmãos sempre cuidaram um do outro.' },
+    { contexto: M('Num barco, todos dependem uns dos outros.'), palavras: ['On', 'a', 'boat,', 'everyone', 'depends', 'on', 'one', 'another'], isca: ['themselves'], fim: '.', traducao: 'Num barco, todos dependem uns dos outros.' },
+    { contexto: M('Você precisa de alguém em quem possa confiar.'), palavras: ['You', 'need', 'someone', 'you', 'can', 'rely', 'on'], isca: ['relies'], fim: '.', traducao: 'Você precisa de alguém em quem possa confiar.' },
+    { contexto: M('Num bom time, todos se apoiam.'), palavras: ['In', 'a', 'good', 'team,', 'everyone', 'backs', 'each', 'other', 'up'], isca: ['back'], fim: '.', traducao: 'Num bom time, todos se apoiam.' },
+    { contexto: M('Às vezes eles competem um com o outro.'), palavras: ['Sometimes', 'they', 'compete', 'with', 'each', 'other'], isca: ['themselves'], fim: '.', traducao: 'Às vezes eles competem um com o outro.' },
+    { contexto: M('Ela decidiu passar a responsabilidade para o primo.'), palavras: ['She', 'decided', 'to', 'hand', 'over', 'the', 'responsibility', 'to', 'her', 'cousin'], isca: ['handed'], fim: '.', traducao: 'Ela decidiu passar a responsabilidade para o primo.' },
+    { contexto: M('Eu me dou bem com a minha irmã.'), palavras: ['I', 'get', 'along', 'well', 'with', 'my', 'sister'], isca: ['good'], fim: '.', traducao: 'Eu me dou bem com a minha irmã.' },
+    { contexto: M('Eles não concordam sempre, mas se respeitam.'), palavras: ['They', "don't", 'always', 'agree,', 'but', 'they', 'respect', 'each', 'other'], isca: ['themselves'], fim: '.', traducao: 'Eles não concordam sempre, mas se respeitam.' },
+    { contexto: M('Os tripulantes confiam a vida uns aos outros.'), palavras: ['The', 'crew', 'members', 'trust', 'one', 'another', 'with', 'their', 'lives'], isca: ['themselves'], fim: '.', traducao: 'Os tripulantes confiam a vida uns aos outros.' },
+    { contexto: M('Sempre tem outra tempestade chegando.'), palavras: ["There's", 'always', 'another', 'storm', 'coming'], isca: ['others'], fim: '.', traducao: 'Sempre tem outra tempestade chegando.' },
+    { contexto: M('Um barco está seguro, mas os outros ainda estão no mar.'), palavras: ['One', 'boat', 'is', 'safe,', 'but', 'the', 'others', 'are', 'still', 'at', 'sea'], isca: ['another'], fim: '.', traducao: 'Um barco está seguro, mas os outros ainda estão no mar.' },
+    { contexto: M('Alguns marinheiros amam o perigo; outros têm pavor dele.'), palavras: ['Some', 'deckhands', 'love', 'the', 'danger;', 'others', 'are', 'terrified', 'of', 'it'], isca: ['another'], fim: '.', traducao: 'Alguns marinheiros amam o perigo; outros têm pavor dele.' },
+    { contexto: M('Ele precisa de mais um tripulante no convés.'), palavras: ['He', 'needs', 'another', 'crew', 'member', 'on', 'deck'], isca: ['others'], fim: '.', traducao: 'Ele precisa de mais um tripulante no convés.' },
+    { contexto: M('Meu pai seria o gerente da pizzaria.'), palavras: ['My', 'dad', 'would', 'be', 'the', 'manager', 'of', 'the', 'pizza', 'restaurant'], isca: ['will'], fim: '.', traducao: 'Meu pai seria o gerente da pizzaria.' },
+    { contexto: M('O chef precisa aceitar críticas sem ficar na defensiva.'), palavras: ['The', 'chef', 'needs', 'to', 'accept', 'feedback', 'without', 'getting', 'defensive'], isca: ['defend'], fim: '.', traducao: 'O chef precisa aceitar críticas sem ficar na defensiva.' },
+    { contexto: M('O editor precisa de paciência.'), palavras: ['The', 'editor', 'needs', 'patience'], isca: ['patient'], fim: '.', traducao: 'O editor precisa de paciência.' },
+    { contexto: M('O estrategista tem que tomar decisões difíceis.'), palavras: ['The', 'strategist', 'has', 'to', 'make', 'tough', 'calls'], isca: ['tougher'], fim: '.', traducao: 'O estrategista tem que tomar decisões difíceis.' },
+    { contexto: M('O novato precisa provar seu valor sem desistir.'), palavras: ['The', 'greenhorn', 'needs', 'to', 'prove', 'themselves', 'without', 'giving', 'up'], isca: ['give'], fim: '.', traducao: 'O novato precisa provar seu valor sem desistir.' },
+    { contexto: M('Todos na minha família confiam nela.'), palavras: ['Everyone', 'in', 'my', 'family', 'relies', 'on', 'her'], isca: ['rely'], fim: '.', traducao: 'Todos na minha família confiam nela.' },
+    { contexto: M('Minha irmã e eu competiríamos pelo papel de chef.'), palavras: ['My', 'sister', 'and', 'I', 'would', 'compete', 'for', 'the', 'chef', 'role'], isca: ['competes'], fim: '.', traducao: 'Minha irmã e eu competiríamos pelo papel de chef.' }
+  ]
+});
+</script>
+</body>
+</html>

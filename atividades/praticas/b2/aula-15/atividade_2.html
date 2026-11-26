@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 · Aula 15 · B2 review: write</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 · Class 15 · Escrita (Review 1 — Classes 1-14)
+   Revisão geral do B2 (tempos verbais, futuro, comparativos fortes, artigos, quantificadores,
+   reflexivos / recíprocos / other, ordem dos adjetivos) alinhada ao Writing da revisão
+   (narrativa: past continuous, past simple, past perfect; descrição: adjetivos em ordem e
+   expressões de quantidade). Conteúdo NOVO. A palavra extra nunca forma outra frase certa.
+   20 questões. */
+const M = pt => 'Write the sentence in English: "' + pt + '"';
+DysePratica.iniciar({
+  course: 'ativ-b2', aula: 15, num: 2, tipo: 'montar',
+  instrucao: 'Click the words and make the sentence (one word is extra)',
+  itens: [
+    { contexto: M('Eu estava dirigindo para o trabalho quando começou a chover.'), palavras: ['I', 'was', 'driving', 'to', 'work', 'when', 'it', 'started', 'to', 'rain'], isca: ['drove'], fim: '.', traducao: 'Eu estava dirigindo para o trabalho quando começou a chover.' },
+    { contexto: M('O plano era viajar no sábado.'), palavras: ['The', 'plan', 'was', 'to', 'travel', 'on', 'Saturday'], isca: ['travelled'], fim: '.', traducao: 'O plano era viajar no sábado.' },
+    { contexto: M('Quando cheguei, o voo já tinha saído.'), palavras: ['When', 'I', 'arrived,', 'the', 'flight', 'had', 'already', 'left'], isca: ['leave'], fim: '.', traducao: 'Quando cheguei, o voo já tinha saído.' },
+    { contexto: M('Daqui a cinco anos, provavelmente vou morar no exterior.'), palavras: ['Five', 'years', 'from', 'now,', "I'll", 'probably', 'live', 'abroad'], isca: ['living'], fim: '.', traducao: 'Daqui a cinco anos, provavelmente vou morar no exterior.' },
+    { contexto: M('Vou começar um curso novo no mês que vem.'), palavras: ["I'm", 'going', 'to', 'start', 'a', 'new', 'course', 'next', 'month'], isca: ['started'], fim: '.', traducao: 'Vou começar um curso novo no mês que vem.' },
+    { contexto: M('Minha vida está muito mais tranquila do que antes.'), palavras: ['My', 'life', 'is', 'far', 'calmer', 'than', 'before'], isca: ['calmest'], fim: '.', traducao: 'Minha vida está muito mais tranquila do que antes.' },
+    { contexto: M('Quanto mais eu leio, mais eu aprendo.'), palavras: ['The', 'more', 'I', 'read,', 'the', 'more', 'I', 'learn'], isca: ['most'], fim: '.', traducao: 'Quanto mais eu leio, mais eu aprendo.' },
+    { contexto: M('Determinação importa mais do que talento.'), palavras: ['Determination', 'matters', 'more', 'than', 'talent'], isca: ['an'], fim: '.', traducao: 'Determinação importa mais do que talento.' },
+    { contexto: M('A rejeição que ela recebeu mudou a carreira dela.'), palavras: ['The', 'rejection', 'she', 'got', 'changed', 'her', 'career'], isca: ['an'], fim: '.', traducao: 'A rejeição que ela recebeu mudou a carreira dela.' },
+    { contexto: M('Eu gasto pouco dinheiro com roupas.'), palavras: ['I', 'spend', 'little', 'money', 'on', 'clothes'], isca: ['few'], fim: '.', traducao: 'Eu gasto pouco dinheiro com roupas.' },
+    { contexto: M('Tenho alguns amigos próximos.'), palavras: ['I', 'have', 'a', 'few', 'close', 'friends'], isca: ['little'], fim: '.', traducao: 'Tenho alguns amigos próximos.' },
+    { contexto: M('Eu como menos açúcar do que antes.'), palavras: ['I', 'eat', 'less', 'sugar', 'than', 'before'], isca: ['fewer'], fim: '.', traducao: 'Eu como menos açúcar do que antes.' },
+    { contexto: M('Eu tive que resolver tudo sozinho.'), palavras: ['I', 'had', 'to', 'sort', 'everything', 'out', 'by', 'myself'], isca: ['me'], fim: '.', traducao: 'Eu tive que resolver tudo sozinho.' },
+    { contexto: M('Meus irmãos e eu sempre nos ajudamos.'), palavras: ['My', 'brothers', 'and', 'I', 'always', 'help', 'one', 'another'], isca: ['ourself'], fim: '.', traducao: 'Meus irmãos e eu sempre nos ajudamos.' },
+    { contexto: M('Alguém com quem eu posso contar é a minha mãe.'), palavras: ['Someone', 'I', 'can', 'count', 'on', 'is', 'my', 'mom'], isca: ['counts'], fim: '.', traducao: 'Alguém com quem eu posso contar é a minha mãe.' },
+    { contexto: M('É uma cafeteria pequena, aconchegante e antiga.'), palavras: ["It's", 'a', 'cosy', 'little', 'old', 'café'], isca: ['cosily'], fim: '.', traducao: 'É uma cafeteria pequena, aconchegante e antiga.' },
+    { contexto: M('Eles servem um bolo de chocolate incrível.'), palavras: ['They', 'serve', 'an', 'amazing', 'chocolate', 'cake'], isca: ['chocolates'], fim: '.', traducao: 'Eles servem um bolo de chocolate incrível.' },
+    { contexto: M('A maioria das mesas fica perto da janela.'), palavras: ['The', 'majority', 'of', 'the', 'tables', 'are', 'near', 'the', 'window'], isca: ['major'], fim: '.', traducao: 'A maioria das mesas fica perto da janela.' },
+    { contexto: M('Com certeza vale o hype.'), palavras: ["It's", 'definitely', 'worth', 'the', 'hype'], isca: ['worthy'], fim: '.', traducao: 'Com certeza vale o hype.' },
+    { contexto: M('A maior mudança deste ano foi meu emprego novo.'), palavras: ['The', 'biggest', 'change', 'this', 'year', 'was', 'my', 'new', 'job'], isca: ['bigger'], fim: '.', traducao: 'A maior mudança deste ano foi meu emprego novo.' }
+  ]
+});
+</script>
+</body>
+</html>

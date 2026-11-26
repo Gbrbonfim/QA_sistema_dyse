@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 · Aula 14 · Opinion first, fact second</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 · Class 14 · Gramática (Worth the Hype)
+   Alinhado ao Grammar Point (ordem dos adjetivos: opinião antes de fato, OSASCOMP —
+   Opinion, Size, Age, Shape, Color, Origin, Material, Purpose; substantivo modificador no
+   singular; nomes próprios empilhados) e ao Vocabulary / Listening (comida e resenhas).
+   Conteúdo NOVO. 24 questões. */
+const C = 'Which phrase is in the correct order?';
+DysePratica.iniciar({
+  course: 'ativ-b2', aula: 14, num: 5, tipo: 'escolha',
+  instrucao: 'Choose the right answer',
+  itens: [
+    { instrucao: C, frase: '___', opcoes: ['a delicious crispy croissant', 'a crispy delicious croissant', 'a croissant delicious crispy'], certa: 0, traducao: 'um croissant crocante delicioso' },
+    { instrucao: C, frase: '___', opcoes: ['a steaming incredible soup', 'an incredible steaming soup', 'a soup incredible steaming'], certa: 1, traducao: 'uma sopa fumegante incrível' },
+    { instrucao: C, frase: '___', opcoes: ['a nut banana muffin', 'a banana muffin nut', 'a banana nut muffin'], certa: 2, traducao: 'um muffin de banana com nozes' },
+    { instrucao: C, frase: '___', opcoes: ['the Fifth Avenue Corner Bakery', 'the Corner Fifth Avenue Bakery', 'the Bakery Fifth Avenue Corner'], certa: 0, traducao: 'a Fifth Avenue Corner Bakery' },
+    { instrucao: C, frase: '___', opcoes: ['a brown beautiful leather bag', 'a beautiful brown leather bag', 'a leather beautiful brown bag'], certa: 1, traducao: 'uma bolsa de couro marrom linda' },
+    { instrucao: C, frase: '___', opcoes: ['a wooden round big table', 'a round big wooden table', 'a big round wooden table'], certa: 2, traducao: 'uma mesa grande redonda de madeira' },
+    { instrucao: C, frase: '___', opcoes: ['a lovely old Italian café', 'an Italian old lovely café', 'an old lovely Italian café'], certa: 0, traducao: 'um café italiano antigo e encantador' },
+    { instrucao: C, frase: '___', opcoes: ['an old beautiful Japanese teapot', 'a beautiful old Japanese teapot', 'a Japanese beautiful old teapot'], certa: 1, traducao: 'um bule japonês antigo e lindo' },
+    { instrucao: C, frase: '___', opcoes: ['a red new sports car', 'a sports new red car', 'a new red sports car'], certa: 2, traducao: 'um carro esportivo vermelho novo' },
+    { instrucao: C, frase: '___', opcoes: ['delicious fresh pancakes', 'fresh delicious pancakes', 'pancakes delicious fresh'], certa: 0, traducao: 'panquecas frescas deliciosas' },
+    { frase: 'I had a chocolate ___ slice.', opcoes: ['cakes', 'cake', "cake's"], certa: 1, traducao: 'Comi uma fatia de bolo de chocolate.' },
+    { frase: 'They sell a great coffee ___ blend.', opcoes: ['beans', "bean's", 'bean'], certa: 2, traducao: 'Eles vendem um ótimo blend de grãos de café.' },
+    { frase: 'Can I have two chocolate ___ cookies, please?', opcoes: ['chip', 'chips', "chip's"], certa: 0, traducao: 'Pode me ver dois cookies de gotas de chocolate, por favor?' },
+    { frase: 'My grandma makes the best apple ___ in town.', opcoes: ['pies', 'pie', 'pieses'], certa: 1, traducao: 'Minha avó faz a melhor torta de maçã da cidade.' },
+    { frase: 'We need a new ___ shelf for the kitchen.', opcoes: ['books', 'bookses', 'book'], certa: 2, traducao: 'Precisamos de uma estante de livros nova para a cozinha.' },
+    { frase: 'The cheese was so hot that it was almost ___.', opcoes: ['molten', 'bland', 'crispy'], certa: 0, traducao: 'O queijo estava tão quente que estava quase líquido.' },
+    { frase: 'The fish had no salt and no flavor. It was ___.', opcoes: ['gooey', 'bland', 'buttery'], certa: 1, traducao: 'O peixe não tinha sal nem sabor. Estava sem graça.' },
+    { frase: 'Everyone loves that restaurant, but I think it is ___.', opcoes: ['smooth', 'molten', 'overrated'], certa: 2, traducao: 'Todo mundo ama aquele restaurante, mas eu acho superestimado.' },
+    { frase: 'Mix the eggs, sugar and flour to make the ___.', opcoes: ['batter', 'butter', 'bitter'], certa: 0, traducao: 'Misture os ovos, o açúcar e a farinha para fazer a massa.' },
+    { frase: 'The first shop, the ___ location, is still the busiest.', opcoes: ['hole-in-the-wall', 'flagship', 'molten'], certa: 1, traducao: 'A primeira loja, a principal, ainda é a mais movimentada.' },
+    { frase: 'Was the new café worth the ___?', opcoes: ['hyped', 'hyping', 'hype'], certa: 2, traducao: 'O café novo valeu o hype?' },
+    { instrucao: 'Why is "amazing" before "warm" in "amazing warm batter"?', frase: '___', opcoes: ['Opinion comes before physical facts.', 'Short words come first.', 'Colors always come first.'], certa: 0, traducao: 'Opinião vem antes de fatos físicos.' },
+    { instrucao: 'Why do we say "chocolate chip cookie", not "chocolate chips cookie"?', frase: '___', opcoes: ['Because there is only one chip.', 'A noun used as a modifier stays singular.', 'Because "chips" means potatoes.'], certa: 1, traducao: 'Um substantivo usado como modificador fica no singular.' },
+    { instrucao: 'What does OSASCOMP help you remember?', frase: '___', opcoes: ['The past tense of verbs.', 'How to use articles.', 'The order of adjectives.'], certa: 2, traducao: 'A ordem dos adjetivos.' }
+  ]
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 · Aula 10 · Packed with protein</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 · Class 10 · Escrita (Read the Label!)
+   Alinhado ao Listening (rótulo, alegações de proteína, termos definidos por lei, gray area,
+   vendas, sundae, qualidade x quantidade) e ao Talking Point (health halo, regulamentação).
+   Conteúdo NOVO. A palavra extra nunca forma outra frase certa. 20 questões. */
+const M = pt => 'Write the sentence in English: "' + pt + '"';
+DysePratica.iniciar({
+  course: 'ativ-b2', aula: 10, num: 2, tipo: 'montar',
+  instrucao: 'Click the words and make the sentence (one word is extra)',
+  itens: [
+    { contexto: M('Todos esses produtos contêm proteína.'), palavras: ['All', 'of', 'these', 'products', 'contain', 'protein'], isca: ['contains'], fim: '.', traducao: 'Todos esses produtos contêm proteína.' },
+    { contexto: M('A proteína agora está em quase toda categoria de alimento.'), palavras: ['Protein', 'is', 'now', 'in', 'almost', 'every', 'food', 'category'], isca: ['categories'], fim: '.', traducao: 'A proteína agora está em quase toda categoria de alimento.' },
+    { contexto: M('As empresas estão lucrando com a febre da proteína.'), palavras: ['Companies', 'are', 'capitalizing', 'on', 'the', 'protein', 'craze'], isca: ['capital'], fim: '.', traducao: 'As empresas estão lucrando com a febre da proteína.' },
+    { contexto: M('Sempre leia o rótulo antes de comprar.'), palavras: ['Always', 'read', 'the', 'label', 'before', 'you', 'buy'], isca: ['reads'], fim: '.', traducao: 'Sempre leia o rótulo antes de comprar.' },
+    { contexto: M('"Rico em proteína" é um termo definido por lei.'), palavras: ['"High', 'in', 'protein"', 'is', 'a', 'legally', 'defined', 'term'], isca: ['legal'], fim: '.', traducao: '"Rico em proteína" é um termo definido por lei.' },
+    { contexto: M('Esta barra é uma excelente fonte de proteína.'), palavras: ['This', 'bar', 'is', 'an', 'excellent', 'source', 'of', 'protein'], isca: ['a'], fim: '.', traducao: 'Esta barra é uma excelente fonte de proteína.' },
+    { contexto: M('Esses biscoitos estão cheios de proteína.'), palavras: ['These', 'cookies', 'are', 'packed', 'with', 'protein'], isca: ['pack'], fim: '.', traducao: 'Esses biscoitos estão cheios de proteína.' },
+    { contexto: M('A empresa precisa justificar a alegação.'), palavras: ['The', 'company', 'needs', 'to', 'justify', 'the', 'claim'], isca: ['need'], fim: '.', traducao: 'A empresa precisa justificar a alegação.' },
+    { contexto: M('Isso é uma área cinzenta para as empresas.'), palavras: ['This', 'is', 'a', 'gray', 'area', 'for', 'companies'], isca: ['an'], fim: '.', traducao: 'Isso é uma área cinzenta para as empresas.' },
+    { contexto: M('Algumas marcas querem ver até onde conseguem ir.'), palavras: ['Some', 'brands', 'want', 'to', 'see', 'what', 'they', 'can', 'get', 'away', 'with'], isca: ['gets'], fim: '.', traducao: 'Algumas marcas querem ver até onde conseguem ir (o que conseguem fazer sem punição).' },
+    { contexto: M('As vendas aumentam quando a palavra proteína está na embalagem.'), palavras: ['Sales', 'increase', 'when', 'the', 'word', 'protein', 'is', 'on', 'the', 'package'], isca: ['increases'], fim: '.', traducao: 'As vendas aumentam quando a palavra proteína está na embalagem.' },
+    { contexto: M('A maioria das pessoas já come proteína suficiente.'), palavras: ['Most', 'people', 'already', 'eat', 'enough', 'protein'], isca: ['eats'], fim: '.', traducao: 'A maioria das pessoas já come proteína suficiente.' },
+    { contexto: M('A qualidade importa mais do que a quantidade.'), palavras: ['Quality', 'matters', 'more', 'than', 'quantity'], isca: ['most'], fim: '.', traducao: 'A qualidade importa mais do que a quantidade.' },
+    { contexto: M('O exercício é a parte principal; a proteína é só a cereja do bolo.'), palavras: ['Exercise', 'is', 'the', 'main', 'part;', 'protein', 'is', 'just', 'the', 'cherry', 'on', 'top'], isca: ['mainly'], fim: '.', traducao: 'O exercício é a parte principal; a proteína é só a cereja do bolo.' },
+    { contexto: M('A embalagem parecia saudável, mas estava cheia de açúcar.'), palavras: ['The', 'package', 'looked', 'healthy,', 'but', 'it', 'was', 'full', 'of', 'sugar'], isca: ['health'], fim: '.', traducao: 'A embalagem parecia saudável, mas estava cheia de açúcar.' },
+    { contexto: M('O marketing de "aura saudável" funciona comigo.'), palavras: ['"Health', 'halo"', 'marketing', 'works', 'on', 'me'], isca: ['work'], fim: '.', traducao: 'O marketing de "aura saudável" funciona comigo.' },
+    { contexto: M('Os governos deveriam regulamentar os rótulos com mais rigor.'), palavras: ['Governments', 'should', 'regulate', 'labels', 'more', 'strictly'], isca: ['strict'], fim: '.', traducao: 'Os governos deveriam regulamentar os rótulos com mais rigor.' },
+    { contexto: M('Não é ético cobrar mais por um pouquinho de proteína.'), palavras: ["It", "isn't", 'ethical', 'to', 'charge', 'more', 'for', 'a', 'tiny', 'bit', 'of', 'protein'], isca: ['ethics'], fim: '.', traducao: 'Não é ético cobrar mais por um pouquinho de proteína.' },
+    { contexto: M('Eu me sinto menos culpado quando o lanche tem proteína.'), palavras: ['I', 'feel', 'less', 'guilty', 'when', 'the', 'snack', 'has', 'protein'], isca: ['guilt'], fim: '.', traducao: 'Eu me sinto menos culpado quando o lanche tem proteína.' },
+    { contexto: M('As alegações nos rótulos podem ser muito confusas.'), palavras: ['The', 'claims', 'on', 'labels', 'can', 'be', 'really', 'confusing'], isca: ['confused'], fim: '.', traducao: 'As alegações nos rótulos podem ser muito confusas.' }
+  ]
+});
+</script>
+</body>
+</html>

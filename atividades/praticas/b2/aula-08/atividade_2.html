@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 · Aula 8 · Success isn't only about money</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 · Class 08 · Escrita (Before They Made It)
+   Alinhado ao Grammar Point (a / an / the / sem artigo com substantivos abstratos: success,
+   ambition, resilience, motivation, rejection, determination) e ao Reading (rejeição,
+   demissão, recomeço). Conteúdo NOVO. A palavra extra nunca forma outra frase certa.
+   20 questões. */
+const M = pt => 'Write the sentence in English: "' + pt + '"';
+DysePratica.iniciar({
+  course: 'ativ-b2', aula: 8, num: 2, tipo: 'montar',
+  instrucao: 'Click the words and make the sentence (one word is extra)',
+  itens: [
+    { contexto: M('Sucesso não é só dinheiro.'), palavras: ['Success', "isn't", 'only', 'about', 'money'], isca: ['an'], fim: '.', traducao: 'Sucesso não é só dinheiro.' },
+    { contexto: M('A rejeição nunca é fácil.'), palavras: ['Rejection', 'is', 'never', 'easy'], isca: ['an'], fim: '.', traducao: 'A rejeição (em geral) nunca é fácil.' },
+    { contexto: M('A rejeição que ele recebeu mudou a carreira dele.'), palavras: ['The', 'rejection', 'he', 'got', 'changed', 'his', 'career'], isca: ['an'], fim: '.', traducao: 'A rejeição que ele recebeu mudou a carreira dele.' },
+    { contexto: M('Eu trabalhei como engenheira antes de virar atriz.'), palavras: ['I', 'worked', 'as', 'an', 'engineer', 'before', 'I', 'became', 'an', 'actor'], isca: ['a'], fim: '.', traducao: 'Eu trabalhei como engenheira antes de virar atriz.' },
+    { contexto: M('Ela encontrou um sentido de propósito.'), palavras: ['She', 'found', 'a', 'sense', 'of', 'purpose'], isca: ['an'], fim: '.', traducao: 'Ela encontrou um sentido de propósito.' },
+    { contexto: M('A ambição que ele tinha na adolescência nunca foi embora.'), palavras: ['The', 'ambition', 'he', 'had', 'as', 'a', 'teenager', 'never', 'went', 'away'], isca: ['an'], fim: '.', traducao: 'A ambição que ele tinha na adolescência nunca foi embora.' },
+    { contexto: M('Uma carreira assim exige resiliência.'), palavras: ['A', 'career', 'like', 'that', 'requires', 'resilience'], isca: ['an'], fim: '.', traducao: 'Uma carreira assim exige resiliência.' },
+    { contexto: M('Ela mostrou uma resiliência que surpreendeu todo mundo.'), palavras: ['She', 'showed', 'a', 'resilience', 'that', 'surprised', 'everyone'], isca: ['an'], fim: '.', traducao: 'Ela mostrou uma resiliência que surpreendeu todo mundo.' },
+    { contexto: M('A motivação por trás da decisão dele nunca foi revelada.'), palavras: ['The', 'motivation', 'behind', 'his', 'decision', 'was', 'never', 'revealed'], isca: ['an'], fim: '.', traducao: 'A motivação por trás da decisão dele nunca foi revelada.' },
+    { contexto: M('Não era confiança; era teimosia.'), palavras: ['It', "wasn't", 'confidence;', 'it', 'was', 'stubbornness'], isca: ['an'], fim: '.', traducao: 'Não era confiança; era teimosia.' },
+    { contexto: M('A gravadora me dispensou três meses depois.'), palavras: ['The', 'label', 'dropped', 'me', 'three', 'months', 'later'], isca: ['drop'], fim: '.', traducao: 'A gravadora me dispensou três meses depois.' },
+    { contexto: M('Eu fui demitido quase sem aviso.'), palavras: ['I', 'was', 'fired', 'with', 'almost', 'no', 'warning'], isca: ['fire'], fim: '.', traducao: 'Eu fui demitido quase sem aviso.' },
+    { contexto: M('Eu fiz testes e fui rejeitado muitas vezes.'), palavras: ['I', 'auditioned', 'for', 'roles', 'and', 'got', 'rejected', 'many', 'times'], isca: ['reject'], fim: '.', traducao: 'Eu fiz testes para papéis e fui rejeitado muitas vezes.' },
+    { contexto: M('Aquele fracasso virou o motivo de eu treinar mais.'), palavras: ['That', 'failure', 'became', 'the', 'reason', 'I', 'trained', 'harder'], isca: ['hardest'], fim: '.', traducao: 'Aquele fracasso virou o motivo de eu treinar mais.' },
+    { contexto: M('Eu posso aceitar o fracasso, mas não posso aceitar não tentar.'), palavras: ['I', 'can', 'accept', 'failure,', 'but', 'I', "can't", 'accept', 'not', 'trying'], isca: ['try'], fim: '.', traducao: 'Eu posso aceitar o fracasso, mas não posso aceitar não tentar.' },
+    { contexto: M('O sucesso pareceu mais um alívio do que uma vitória.'), palavras: ['Success', 'felt', 'more', 'like', 'relief', 'than', 'winning'], isca: ['most'], fim: '.', traducao: 'O sucesso pareceu mais um alívio do que uma vitória.' },
+    { contexto: M('O papel que mudou tudo levou anos para chegar.'), palavras: ['The', 'role', 'that', 'changed', 'everything', 'took', 'years', 'to', 'arrive'], isca: ['arriving'], fim: '.', traducao: 'O papel que mudou tudo levou anos para chegar.' },
+    { contexto: M('Eu cantei em bares pequenos por dois anos.'), palavras: ['I', 'sang', 'in', 'tiny', 'clubs', 'for', 'two', 'years'], isca: ['sung'], fim: '.', traducao: 'Eu cantei em bares pequenos por dois anos.' },
+    { contexto: M('Determinação é mais importante do que talento.'), palavras: ['Determination', 'is', 'more', 'important', 'than', 'talent'], isca: ['an'], fim: '.', traducao: 'Determinação é mais importante do que talento.' },
+    { contexto: M('Foi a melhor decisão da minha vida.'), palavras: ['It', 'was', 'the', 'best', 'decision', 'of', 'my', 'life'], isca: ['better'], fim: '.', traducao: 'Foi a melhor decisão da minha vida.' }
+  ]
+});
+</script>
+</body>
+</html>

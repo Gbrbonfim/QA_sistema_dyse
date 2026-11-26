@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 · Aula 11 · Hardly any sugar</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 · Class 11 · Escrita (Read the Label!)
+   Alinhado ao Vocabulary (at least, around, a little bit, the majority of, all of, up to,
+   roughly), ao Grammar Point (few / a few / little / a little, fewer / less, plenty of,
+   hardly any, a great deal of) e ao Speaking & Writing (escolher lanches com $15; post
+   "Is It Really Healthy?"). Conteúdo NOVO. A palavra extra nunca forma outra frase certa.
+   20 questões. */
+const M = pt => 'Write the sentence in English: "' + pt + '"';
+DysePratica.iniciar({
+  course: 'ativ-b2', aula: 10, num: 7, tipo: 'montar',
+  instrucao: 'Click the words and make the sentence (one word is extra)',
+  itens: [
+    { contexto: M('Este iogurte quase não tem gordura.'), palavras: ['This', 'yoghurt', 'has', 'hardly', 'any', 'fat'], isca: ['hard'], fim: '.', traducao: 'Este iogurte quase não tem gordura.' },
+    { contexto: M('Tem bastante proteína para um lanche pequeno.'), palavras: ['It', 'has', 'plenty', 'of', 'protein', 'for', 'a', 'small', 'snack'], isca: ['many'], fim: '.', traducao: 'Tem bastante proteína para um lanche pequeno.' },
+    { contexto: M('Tem um pouco de açúcar natural, mas nada adicionado.'), palavras: ['It', 'has', 'a', 'little', 'natural', 'sugar,', 'but', 'nothing', 'added'], isca: ['few'], fim: '.', traducao: 'Tem um pouco de açúcar natural, mas nada adicionado.' },
+    { contexto: M('Poucas pessoas leem o rótulo inteiro.'), palavras: ['Few', 'people', 'read', 'the', 'full', 'label'], isca: ['Little'], fim: '.', traducao: 'Poucas pessoas (quase ninguém) leem o rótulo inteiro.' },
+    { contexto: M('Eu só preciso de alguns minutos.'), palavras: ['I', 'only', 'need', 'a', 'few', 'minutes'], isca: ['little'], fim: '.', traducao: 'Eu só preciso de alguns minutos.' },
+    { contexto: M('Ele tem pouca paciência para propaganda exagerada.'), palavras: ['He', 'has', 'little', 'patience', 'for', 'exaggerated', 'ads'], isca: ['few'], fim: '.', traducao: 'Ele tem pouca paciência para propaganda exagerada.' },
+    { contexto: M('Esta barra tem menos açúcar do que aquela.'), palavras: ['This', 'bar', 'has', 'less', 'sugar', 'than', 'that', 'one'], isca: ['fewer'], fim: '.', traducao: 'Esta barra tem menos açúcar do que aquela.' },
+    { contexto: M('Ela tem menos calorias do que um iogurte comum.'), palavras: ['It', 'has', 'fewer', 'calories', 'than', 'a', 'regular', 'yoghurt'], isca: ['less'], fim: '.', traducao: 'Tem menos calorias do que um iogurte comum.' },
+    { contexto: M('A marca dá muita ênfase à praticidade.'), palavras: ['The', 'brand', 'puts', 'a', 'great', 'deal', 'of', 'emphasis', 'on', 'convenience'], isca: ['many'], fim: '.', traducao: 'A marca dá muita ênfase à praticidade.' },
+    { contexto: M('Cada porção deve ter pelo menos dez gramas de proteína.'), palavras: ['Each', 'portion', 'must', 'have', 'at', 'least', 'ten', 'grams', 'of', 'protein'], isca: ['less'], fim: '.', traducao: 'Cada porção deve ter pelo menos dez gramas de proteína.' },
+    { contexto: M('Esta barra tem até vinte gramas de proteína.'), palavras: ['This', 'bar', 'has', 'up', 'to', 'twenty', 'grams', 'of', 'protein'], isca: ['until'], fim: '.', traducao: 'Esta barra tem até vinte gramas de proteína.' },
+    { contexto: M('O shake tem mais ou menos vinte e cinco gramas.'), palavras: ['The', 'shake', 'has', 'roughly', 'twenty-five', 'grams'], isca: ['rough'], fim: '.', traducao: 'O shake tem mais ou menos vinte e cinco gramas.' },
+    { contexto: M('A maioria das pessoas que conheço compra pelo preço.'), palavras: ['The', 'majority', 'of', 'people', 'I', 'know', 'buy', 'based', 'on', 'price'], isca: ['major'], fim: '.', traducao: 'A maioria das pessoas que conheço compra pelo preço.' },
+    { contexto: M('Todos os lanches da minha cozinha são saudáveis.'), palavras: ['All', 'of', 'the', 'snacks', 'in', 'my', 'kitchen', 'are', 'healthy'], isca: ['every'], fim: '.', traducao: 'Todos os lanches da minha cozinha são saudáveis.' },
+    { contexto: M('Cerca de metade das pessoas que conheço provou um produto proteico.'), palavras: ['Around', 'half', 'of', 'the', 'people', 'I', 'know', 'tried', 'a', 'protein', 'product'], isca: ['Round'], fim: '.', traducao: 'Cerca de metade das pessoas que conheço provou um produto proteico.' },
+    { contexto: M('Economize até quarenta por cento no pacote família.'), palavras: ['Save', 'up', 'to', 'forty', 'percent', 'on', 'the', 'family', 'pack'], isca: ['until'], fim: '.', traducao: 'Economize até quarenta por cento no pacote família.' },
+    { contexto: M('Eu compraria algumas bananas e um pouco de granola.'), palavras: ["I'd", 'buy', 'a', 'few', 'bananas', 'and', 'a', 'little', 'granola'], isca: ['much'], fim: '.', traducao: 'Eu compraria algumas bananas e um pouco de granola.' },
+    { contexto: M('Pelo menos uma vez por semana, eu compro frutas.'), palavras: ['At', 'least', 'once', 'a', 'week,', 'I', 'buy', 'fruit'], isca: ['last'], fim: '.', traducao: 'Pelo menos uma vez por semana, eu compro frutas.' },
+    { contexto: M('Há pouco sentido em comprar lanches de proteína.'), palavras: ["There's", 'little', 'point', 'in', 'buying', 'protein', 'snacks'], isca: ['few'], fim: '.', traducao: 'Há pouco sentido em comprar lanches de proteína.' },
+    { contexto: M('Temos algumas opções aqui.'), palavras: ['We', 'have', 'a', 'few', 'options', 'here'], isca: ['little'], fim: '.', traducao: 'Temos algumas opções aqui.' }
+  ]
+});
+</script>
+</body>
+</html>

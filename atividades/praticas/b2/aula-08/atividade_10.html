@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 · Aula 9 · Achieve, achievement</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 · Class 09 · Gramática (Before They Made It)
+   Alinhado ao Vocabulary (substantivos abstratos e suas famílias: determined / determination,
+   resilient / resilience, achieve / achievement, commit / commitment, satisfy / satisfied /
+   satisfaction, break through / breakthrough), à Useful language de opinião e ao Grammar
+   Point da aula anterior (artigos). Conteúdo NOVO. 24 questões. */
+DysePratica.iniciar({
+  course: 'ativ-b2', aula: 8, num: 10, tipo: 'escolha',
+  instrucao: 'Choose the right answer',
+  itens: [
+    { frase: 'It took years of ___ to finish the project.', opcoes: ['determination', 'determined', 'determine'], certa: 0, traducao: 'Foram necessários anos de determinação para terminar o projeto.' },
+    { frase: 'She is the most ___ person I know. She never gives up.', opcoes: ['determination', 'determined', 'determine'], certa: 1, traducao: 'Ela é a pessoa mais determinada que eu conheço. Ela nunca desiste.' },
+    { frase: 'Children are often more ___ than adults.', opcoes: ['resilience', 'resiliently', 'resilient'], certa: 2, traducao: 'Crianças costumam ser mais resilientes do que adultos.' },
+    { frase: 'That kind of ___ can\'t be taught.', opcoes: ['resilience', 'resilient', 'resiliently'], certa: 0, traducao: 'Esse tipo de resiliência não pode ser ensinado.' },
+    { frase: 'Winning the cup was her greatest ___.', opcoes: ['achieve', 'achievement', 'achieved'], certa: 1, traducao: 'Ganhar a taça foi a maior conquista dela.' },
+    { frase: 'If you work hard, you can ___ almost anything.', opcoes: ['achievement', 'achieving', 'achieve'], certa: 2, traducao: 'Se você trabalhar duro, pode conquistar quase tudo.' },
+    { frase: 'His ___ to the team is impressive.', opcoes: ['commitment', 'commit', 'committed'], certa: 0, traducao: 'O compromisso dele com o time é impressionante.' },
+    { frase: 'She is fully ___ to her studies.', opcoes: ['commitment', 'committed', 'commit'], certa: 1, traducao: 'Ela está totalmente comprometida com os estudos.' },
+    { frase: 'I get a lot of ___ from helping other people.', opcoes: ['satisfied', 'satisfy', 'satisfaction'], certa: 2, traducao: 'Eu sinto muita satisfação em ajudar os outros.' },
+    { frase: 'Are you ___ with your results?', opcoes: ['satisfied', 'satisfaction', 'satisfy'], certa: 0, traducao: 'Você está satisfeito com seus resultados?' },
+    { frase: 'After years of research, scientists made a major ___.', opcoes: ['break', 'breakthrough', 'broken'], certa: 1, traducao: 'Depois de anos de pesquisa, os cientistas fizeram uma grande descoberta.' },
+    { frase: 'She bounced ___ quickly after losing her job.', opcoes: ['up', 'off', 'back'], certa: 2, traducao: 'Ela se recuperou rápido depois de perder o emprego.' },
+    { frase: '___ my opinion, talent is overrated.', opcoes: ['In', 'On', 'At'], certa: 0, traducao: 'Na minha opinião, o talento é superestimado.' },
+    { frase: 'I see your ___, but I disagree.', opcoes: ['opinion', 'point', 'think'], certa: 1, traducao: 'Entendo seu ponto, mas discordo.' },
+    { frase: 'I couldn\'t agree ___. Hard work is everything.', opcoes: ['most', 'better', 'more'], certa: 2, traducao: 'Concordo totalmente. Trabalho duro é tudo.' },
+    { frase: 'I\'d ___ that luck plays a small role.', opcoes: ['argue', 'argument', 'arguing'], certa: 0, traducao: 'Eu diria que a sorte tem um papel pequeno.' },
+    { frase: 'I really ___ that resilience can be learned.', opcoes: ['belief', 'believe', 'believing'], certa: 1, traducao: 'Eu realmente acredito que resiliência pode ser aprendida.' },
+    { frase: 'He feels ___ to do what he loves.', opcoes: ['fortune', 'fortunately', 'fortunate'], certa: 2, traducao: 'Ele se sente sortudo por fazer o que ama.' },
+    { frase: 'Her ___ in herself was stronger than any rejection.', opcoes: ['belief', 'believe', 'believed'], certa: 0, traducao: 'A crença dela em si mesma era mais forte do que qualquer rejeição.' },
+    { frase: '___ commitment is important in every relationship.', opcoes: ['A', '— (no article)', 'An'], certa: 1, completa: 'Commitment is important in every relationship.', traducao: 'Compromisso é importante em todo relacionamento.' },
+    { frase: '___ breakthrough came when nobody expected it.', opcoes: ['An', 'Some', 'The'], certa: 2, traducao: 'A grande virada veio quando ninguém esperava.' },
+    { instrucao: 'Which word describes a person who never gives up?', frase: '___', opcoes: ['determined', 'satisfied', 'fortunate'], certa: 0, traducao: 'Determinado.' },
+    { instrucao: 'Which expression shows that you agree completely?', frase: '___', opcoes: ['I see your point, but...', "I couldn't agree more.", "I'd argue that..."], certa: 1, traducao: 'Concordo totalmente.' },
+    { instrucao: 'Which expression politely introduces a different opinion?', frase: '___', opcoes: ["I couldn't agree more.", 'Exactly.', 'I see your point, but...'], certa: 2, traducao: 'Entendo seu ponto, mas...' }
+  ]
+});
+</script>
+</body>
+</html>

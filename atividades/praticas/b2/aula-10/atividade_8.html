@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 · Aula 11 · Fifteen dollars for snacks</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 · Class 11 · Leitura (Read the Label!)
+   Alinhado ao Speaking & Writing (escolher lanches da semana com $15, explicando com fewer,
+   less, a little, a few, plenty of, hardly any, a great deal of, at least, around, up to,
+   roughly, the majority of), ao Reading (post do iogurte) e ao Vocabulary.
+   Conteúdo NOVO: Ana e Caio escolhem lanches. 20 questões: 12 de "próxima fala" + 8 de
+   compreensão. */
+const D = [
+  ['Caio', 'OK, we have fifteen dollars for snacks this week. Ideas?'],
+  ['Ana', 'What about these protein bars? They have up to twenty grams of protein.'],
+  ['Caio', 'Up to twenty? So some bars have a lot less.'],
+  ['Ana', "Good point. Most of them have roughly fourteen, I think."],
+  ['Caio', "And look, they have plenty of sugar too. Twelve grams!"],
+  ['Ana', "Really? Then let's forget about them."],
+  ['Caio', 'This Greek yoghurt has hardly any fat and no added sugar.'],
+  ['Ana', 'Nice. It has fewer calories than the bars, right?'],
+  ['Caio', 'Yes, around one hundred calories per pot.'],
+  ['Ana', 'How much is it?'],
+  ['Caio', 'Four dollars for a pack of four. So we still have eleven.'],
+  ['Ana', "Let's get a few bananas too. They're cheap."],
+  ['Caio', 'And a little granola? Just a small bag.'],
+  ['Ana', 'OK, but this one has less sugar than the other brand.'],
+  ['Caio', 'Perfect. How much money do we have left?'],
+  ['Ana', 'About five dollars. Should we buy some nuts?'],
+  ['Caio', 'Yes! Nuts have a great deal of protein, and they are real food.'],
+  ['Ana', "The majority of our snacks are healthy now. I'm proud of us!"],
+  ['Caio', "Me too. And we didn't fall for the health halo."],
+  ['Ana', 'From now on, we read the label first. Always!']
+];
+const lado = q => q === 'Caio' ? 'a' : 'b';
+const prox = (k, opcoes, certa, traducao) => ({
+  chat: D.slice(0, k).map(([quem, texto]) => ({ quem, texto, lado: lado(quem) })),
+  quemProximo: D[k][0], ladoProximo: lado(D[k][0]), opcoes, certa, completa: D[k][1], traducao
+});
+DysePratica.iniciar({
+  course: 'ativ-b2', aula: 10, num: 8, tipo: 'escolha',
+  instrucao: 'Read the conversation and choose the next line',
+  itens: [
+    prox(1, ['What about these protein bars? They have up to twenty grams of protein.', 'What about these protein bars? They have up until twenty grams of protein.', 'What about these protein bars? They has up to twenty grams of protein.'], 0, 'Que tal essas barras de proteína? Elas têm até vinte gramas de proteína.'),
+    prox(2, ['Up to twenty? So some bars have a lot fewer.', 'Up to twenty? So some bars have a lot less.', 'Up to twenty? So some bar have a lot less.'], 1, 'Até vinte? Então algumas barras têm bem menos.'),
+    prox(4, ["And look, they have plenty sugar too. Twelve grams!", "And look, they have plenty of sugars too. Twelve gram!", "And look, they have plenty of sugar too. Twelve grams!"], 2, 'E olha, elas têm bastante açúcar também. Doze gramas!'),
+    prox(6, ['This Greek yoghurt has hardly any fat and no added sugar.', 'This Greek yoghurt has hardly no fat and no added sugar.', 'This Greek yoghurt has hard any fat and no added sugar.'], 0, 'Este iogurte grego quase não tem gordura e não tem açúcar adicionado.'),
+    prox(7, ['Nice. It has less calories than the bars, right?', 'Nice. It has fewer calories than the bars, right?', 'Nice. It has fewer calorie than the bars, right?'], 1, 'Legal. Tem menos calorias do que as barras, né?'),
+    prox(9, ['How many is it?', 'How much it is?', 'How much is it?'], 2, 'Quanto custa?'),
+    prox(11, ["Let's get a few bananas too. They're cheap.", "Let's get a little bananas too. They're cheap.", "Let's get few bananas too. They're cheap."], 0, 'Vamos levar umas bananas também. São baratas.'),
+    prox(12, ['And a few granola? Just a small bag.', 'And a little granola? Just a small bag.', 'And little granolas? Just a small bag.'], 1, 'E um pouco de granola? Só um saquinho.'),
+    prox(13, ['OK, but this one has fewer sugar than the other brand.', 'OK, but this one has less sugar that the other brand.', 'OK, but this one has less sugar than the other brand.'], 2, 'Tá, mas esta tem menos açúcar do que a outra marca.'),
+    prox(15, ['About five dollars. Should we buy some nuts?', 'About five dollar. Should we buy some nuts?', 'About five dollars. Should we buying some nuts?'], 0, 'Uns cinco dólares. Vamos comprar castanhas?'),
+    prox(16, ['Yes! Nuts have a great many of protein, and they are real food.', 'Yes! Nuts have a great deal of protein, and they are real food.', 'Yes! Nuts has a great deal of protein, and they are real food.'], 1, 'Sim! Castanhas têm muita proteína, e são comida de verdade.'),
+    prox(17, ["The majority our snacks are healthy now. I'm proud of us!", "The major of our snacks are healthy now. I'm proud of us!", "The majority of our snacks are healthy now. I'm proud of us!"], 2, 'A maioria dos nossos lanches é saudável agora. Estou orgulhosa de nós!'),
+    { instrucao: 'How much money do they have for snacks?', frase: '___', opcoes: ['Fifteen dollars.', 'Fifty dollars.', 'Five dollars.'], certa: 0, traducao: 'Quinze dólares.' },
+    { instrucao: 'Why don\'t they buy the protein bars?', frase: '___', opcoes: ['They are too expensive.', 'They have plenty of sugar.', 'They have no protein.'], certa: 1, traducao: 'Têm bastante açúcar.' },
+    { instrucao: 'How much protein do most bars really have?', frase: '___', opcoes: ['Exactly twenty grams.', 'More than twenty grams.', 'Roughly fourteen grams.'], certa: 2, traducao: 'Mais ou menos catorze gramas.' },
+    { instrucao: 'What is good about the Greek yoghurt?', frase: '___', opcoes: ['Hardly any fat and no added sugar.', 'A lot of chocolate.', 'It is free.'], certa: 0, traducao: 'Quase nada de gordura e sem açúcar adicionado.' },
+    { instrucao: 'How many calories does one pot of yoghurt have?', frase: '___', opcoes: ['Around three hundred.', 'Around one hundred.', 'Exactly fifty.'], certa: 1, traducao: 'Cerca de cem.' },
+    { instrucao: 'Why do they choose that granola?', frase: '___', opcoes: ['It is bigger.', 'It is the cheapest.', 'It has less sugar than the other brand.'], certa: 2, traducao: 'Tem menos açúcar do que a outra marca.' },
+    { instrucao: 'Why does Caio like the nuts?', frase: '___', opcoes: ['A great deal of protein and real food.', 'They are sweet.', 'They have a famous brand.'], certa: 0, traducao: 'Muita proteína e comida de verdade.' },
+    { instrucao: 'What do they decide to do from now on?', frase: '___', opcoes: ['Buy only protein bars.', 'Read the label first.', 'Spend more money.'], certa: 1, traducao: 'Ler o rótulo primeiro.' }
+  ]
+});
+</script>
+</body>
+</html>

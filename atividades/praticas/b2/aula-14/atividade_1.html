@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 · Aula 14 · Was it worth the hype?</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 · Class 14 · Escuta (Worth the Hype)
+   Alinhado ao Warm Up (hype, filas, ceticismo), ao Reading (padaria famosa de Nova York:
+   amizade das fundadoras, pão antes do cookie, "happy accident", lanche de treino) e ao
+   Listening (molten, batter, gooey, hole-in-the-wall, flagship location; resenha positiva,
+   negativa ou mista) e ao Vocabulary (bland, gooey, smooth, overrated, crispy, buttery).
+   Conteúdo NOVO: resenhas inventadas. 24 questões. */
+let n = 0;
+const q = (audioTexto, certa, iscas, icon) => {
+  const pos = n++ % 3;
+  const ns = iscas.slice(0, 2);
+  ns.splice(pos, 0, certa);
+  return { audioTexto, opcoes: ns.map(c => ({ label: c, icon })), certa: pos };
+};
+const W = 'Listen. Which word matches the description?';
+const P = 'Listen. Is the reviewer positive, negative or mixed?';
+const POS = 'positive', NEG = 'negative', MIX = 'mixed';
+const F = 'Listen. Which adjective describes the food?';
+DysePratica.iniciar({
+  course: 'ativ-b2', aula: 14, num: 1, tipo: 'imagem',
+  instrucao: 'Listen and choose the best answer',
+  itens: [
+    { instrucao: 'Listen. What did the speaker do?', ...q('I waited in line for two hours because everyone online said it was the best burger in town.', 'waited in a long line', ['ordered online', 'cooked at home'], 'schedule') },
+    { instrucao: 'Listen. How does the speaker feel about hype?', ...q("When everybody says something is amazing, I'm usually skeptical.", 'skeptical', ['excited', 'jealous'], 'schedule') },
+    { instrucao: W, ...q('A small, simple place that is easy to miss from the street.', 'hole-in-the-wall', ['flagship location', 'batter'], 'storefront') },
+    { instrucao: W, ...q('The original or main shop of a business.', 'flagship location', ['hole-in-the-wall', 'batter'], 'storefront') },
+    { instrucao: W, ...q('The mixture you prepare before baking a cake or cookie.', 'batter', ['molten', 'flagship location'], 'cookie') },
+    { instrucao: W, ...q('Soft, sticky and melting inside.', 'gooey', ['crispy', 'bland'], 'cookie') },
+    { instrucao: W, ...q('So hot that it is almost liquid.', 'molten', ['smooth', 'bland'], 'cookie') },
+    { instrucao: P, ...q('The cheese is still warm and gooey on the inside. Absolutely perfect.', POS, [NEG, MIX], 'reviews') },
+    { instrucao: P, ...q('It was nice, but honestly, not quite the best balance of flavors.', MIX, [POS, NEG], 'reviews') },
+    { instrucao: P, ...q('Way too sweet. A little bit of a sugar overload for me.', NEG, [POS, MIX], 'reviews') },
+    { instrucao: P, ...q("Doesn't that just look like the most epic pizza you've ever seen?", POS, [MIX, NEG], 'reviews') },
+    { instrucao: P, ...q('Everyone talks about this place, but the food was just okay. Totally overrated.', NEG, [POS, MIX], 'reviews') },
+    { instrucao: P, ...q('The coffee was great, but the service was really slow.', MIX, [NEG, POS], 'reviews') },
+    { instrucao: F, ...q('Grilled fish with no salt, no lemon, nothing. It had no flavor at all.', 'bland', ['crispy', 'gooey'], 'restaurant') },
+    { instrucao: F, ...q('These fries are straight out of the oil. Listen to that crunch!', 'crispy', ['smooth', 'bland'], 'restaurant') },
+    { instrucao: F, ...q('The soup is perfectly blended, with no lumps at all.', 'smooth', ['crispy', 'gooey'], 'restaurant') },
+    { instrucao: F, ...q('This croissant has so much butter, in the best possible way.', 'buttery', ['bland', 'smooth'], 'restaurant') },
+    { instrucao: F, ...q('A chocolate lava cake, warm and melting in the middle.', 'gooey', ['bland', 'crispy'], 'restaurant') },
+    { instrucao: 'Listen. How did the two friends meet?', ...q('The two founders met at a swimming club and discovered they both loved baking.', 'at a swimming club', ['at university', 'at work'], 'bakery_dining') },
+    { instrucao: 'Listen. What did the bakery sell first?', ...q('Before the cookies, the bakery made bread for famous restaurants in the city.', 'bread for restaurants', ['cookies for schools', 'coffee'], 'bakery_dining') },
+    { instrucao: 'Listen. Why was the cookie created?', ...q('They were training for triathlons, so they created a big, high-energy cookie to eat after training.', 'as an energy snack for training', ['for a TV show', 'for a birthday party'], 'bakery_dining') },
+    { instrucao: 'Listen. Why is it called a happy accident?', ...q('The cookie was never part of the business plan. It happened almost by chance.', 'It was not planned.', ['It fell on the floor.', 'It was a mistake in the recipe.'], 'bakery_dining') },
+    { instrucao: 'Listen. What has stayed the same?', ...q('The company has grown a lot, but the quality of the ingredients has stayed the same.', 'the quality of the ingredients', ['the number of shops', 'the size of the company'], 'bakery_dining') },
+    { instrucao: 'Listen. Would the speaker recommend the place?', ...q("Was it worth the hype? Absolutely. I'd go back tomorrow.", 'Yes, definitely.', ['No, never.', 'Only for the coffee.'], 'thumb_up') }
+  ]
+});
+</script>
+</body>
+</html>

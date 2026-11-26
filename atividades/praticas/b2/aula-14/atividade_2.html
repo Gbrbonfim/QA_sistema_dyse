@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 · Aula 14 · A delicious crispy croissant</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 · Class 14 · Escrita (Worth the Hype)
+   Alinhado ao Grammar Point (ordem dos adjetivos: opinião antes de fato — OSASCOMP;
+   substantivo como modificador fica no singular — chocolate chip cookie; nomes próprios
+   empilhados — Fifth Avenue Corner Bakery) e ao Vocabulary (comida). Conteúdo NOVO. A palavra
+   extra nunca forma outra frase certa. 20 questões. */
+const M = pt => 'Write the sentence in English: "' + pt + '"';
+DysePratica.iniciar({
+  course: 'ativ-b2', aula: 14, num: 2, tipo: 'montar',
+  instrucao: 'Click the words and make the sentence (one word is extra)',
+  itens: [
+    { contexto: M('Comi um croissant crocante delicioso.'), palavras: ['I', 'had', 'a', 'delicious', 'crispy', 'croissant'], isca: ['crispily'], fim: '.', traducao: 'Comi um croissant crocante delicioso.' },
+    { contexto: M('Eles servem uma sopa fumegante incrível.'), palavras: ['They', 'serve', 'an', 'incredible', 'steaming', 'soup'], isca: ['a'], fim: '.', traducao: 'Eles servem uma sopa fumegante incrível.' },
+    { contexto: M('Eu adoro bolinho de banana com nozes.'), palavras: ['I', 'love', 'banana', 'nut', 'muffins'], isca: ['nuts'], fim: '.', traducao: 'Eu adoro muffins de banana com nozes.' },
+    { contexto: M('Pedi um cookie de gotas de chocolate.'), palavras: ['I', 'ordered', 'a', 'chocolate', 'chip', 'cookie'], isca: ['chips'], fim: '.', traducao: 'Pedi um cookie de gotas de chocolate.' },
+    { contexto: M('Ela comeu uma fatia de bolo de chocolate.'), palavras: ['She', 'had', 'a', 'chocolate', 'cake', 'slice'], isca: ['cakes'], fim: '.', traducao: 'Ela comeu uma fatia de bolo de chocolate.' },
+    { contexto: M('Eu sempre peço o blend de grãos de café deles.'), palavras: ['I', 'always', 'order', 'their', 'coffee', 'bean', 'blend'], isca: ['beans'], fim: '.', traducao: 'Eu sempre peço o blend de grãos de café deles.' },
+    { contexto: M('Fiz panquecas frescas deliciosas.'), palavras: ['I', 'made', 'delicious', 'fresh', 'pancakes'], isca: ['freshly'], fim: '.', traducao: 'Fiz panquecas frescas deliciosas.' },
+    { contexto: M('Comemos sanduíches caseiros incríveis.'), palavras: ['We', 'had', 'amazing', 'homemade', 'sandwiches'], isca: ['amazed'], fim: '.', traducao: 'Comemos sanduíches caseiros incríveis.' },
+    { contexto: M('É uma lanchonetezinha escondida no centro.'), palavras: ["It's", 'a', 'hole-in-the-wall', 'place', 'downtown'], isca: ['an'], fim: '.', traducao: 'É um lugarzinho escondido no centro.' },
+    { contexto: M('A loja principal fica em Nova York.'), palavras: ['The', 'flagship', 'location', 'is', 'in', 'New', 'York'], isca: ['are'], fim: '.', traducao: 'A loja principal fica em Nova York.' },
+    { contexto: M('O cookie ainda estava quente e mole por dentro.'), palavras: ['The', 'cookie', 'was', 'still', 'warm', 'and', 'gooey', 'inside'], isca: ['goo'], fim: '.', traducao: 'O cookie ainda estava quente e mole por dentro.' },
+    { contexto: M('O frango estava totalmente sem graça.'), palavras: ['The', 'chicken', 'was', 'completely', 'bland'], isca: ['blandly'], fim: '.', traducao: 'O frango estava totalmente sem graça.' },
+    { contexto: M('O milkshake estava perfeitamente cremoso.'), palavras: ['The', 'milkshake', 'was', 'perfectly', 'smooth'], isca: ['perfect'], fim: '.', traducao: 'O milkshake estava perfeitamente cremoso.' },
+    { contexto: M('Esse restaurante é muito superestimado.'), palavras: ['That', 'restaurant', 'is', 'really', 'overrated'], isca: ['rated'], fim: '.', traducao: 'Esse restaurante é muito superestimado.' },
+    { contexto: M('Valeu a pena todo o hype?'), palavras: ['Was', 'it', 'worth', 'the', 'hype'], isca: ['worthy'], fim: '?', traducao: 'Valeu a pena todo o hype?' },
+    { contexto: M('Eu fiquei na fila por uma hora.'), palavras: ['I', 'waited', 'in', 'line', 'for', 'an', 'hour'], isca: ['a'], fim: '.', traducao: 'Eu fiquei na fila por uma hora.' },
+    { contexto: M('Comprei uma bolsa de couro marrom linda.'), palavras: ['I', 'bought', 'a', 'beautiful', 'brown', 'leather', 'bag'], isca: ['leathers'], fim: '.', traducao: 'Comprei uma bolsa de couro marrom linda.' },
+    { contexto: M('Eles têm uma mesa de madeira redonda grande.'), palavras: ['They', 'have', 'a', 'big', 'round', 'wooden', 'table'], isca: ['wood'], fim: '.', traducao: 'Eles têm uma mesa redonda grande de madeira.' },
+    { contexto: M('Fomos a uma pequena cafeteria italiana charmosa.'), palavras: ['We', 'went', 'to', 'a', 'charming', 'little', 'Italian', 'café'], isca: ['Italy'], fim: '.', traducao: 'Fomos a uma pequena cafeteria italiana charmosa.' },
+    { contexto: M('É um pouco de excesso de chocolate para mim.'), palavras: ["It's", 'a', 'little', 'bit', 'of', 'a', 'chocolate', 'overload', 'for', 'me'], isca: ['chocolates'], fim: '.', traducao: 'É um pouco de excesso de chocolate para mim.' }
+  ]
+});
+</script>
+</body>
+</html>

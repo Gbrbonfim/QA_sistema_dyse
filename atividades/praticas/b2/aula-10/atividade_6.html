@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 · Aula 11 · Up to or roughly?</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 · Class 11 · Escuta (Read the Label!)
+   Alinhado ao Vocabulary: Quantity and Approximation (at least, around, a little bit, the
+   majority of, all of, up to, roughly), ao Reading (post de um iogurte proteico) e ao Grammar
+   Point (few / a few / little / a little, fewer / less, plenty of, hardly any, a great deal
+   of). Conteúdo NOVO. 24 questões. */
+let n = 0;
+const q = (audioTexto, certa, iscas, icon) => {
+  const pos = n++ % 3;
+  const ns = iscas.slice(0, 2);
+  ns.splice(pos, 0, certa);
+  return { audioTexto, opcoes: ns.map(c => ({ label: c, icon })), certa: pos };
+};
+const H = 'Listen. How much is it?';
+DysePratica.iniciar({
+  course: 'ativ-b2', aula: 10, num: 6, tipo: 'imagem',
+  instrucao: 'Listen and choose the best answer',
+  itens: [
+    { instrucao: H, ...q('This bar has up to fifteen grams of protein.', 'fifteen grams or less, never more', ['exactly fifteen grams', 'more than fifteen grams'], 'scale') },
+    { instrucao: H, ...q('This shake has roughly twenty grams of protein.', 'about twenty grams, a little more or less', ['twenty grams or less, never more', 'exactly twenty grams'], 'scale') },
+    { instrucao: H, ...q('A portion must contain at least ten grams of protein.', 'ten grams or more', ['ten grams or less', 'never ten grams'], 'scale') },
+    { instrucao: H, ...q('Save up to fifty percent on selected products.', 'some products have fifty percent off, others less', ['every product has fifty percent off', 'nothing is on sale'], 'sell') },
+    { instrucao: H, ...q('There are around thirty yoghurts on that shelf.', 'about thirty', ['exactly thirty', 'at least thirty'], 'shelves') },
+    { instrucao: H, ...q('The majority of the snacks in this aisle have added sugar.', 'more than half', ['less than half', 'none of them'], 'shelves') },
+    { instrucao: H, ...q('All of the products on this shelf are gluten-free.', 'every product, one hundred percent', ['most products', 'a few products'], 'shelves') },
+    { instrucao: H, ...q('Add just a little bit of honey to your yoghurt.', 'a small amount', ['a large amount', 'no honey'], 'nutrition') },
+    { instrucao: 'Listen. Is it a lot or a small amount?', ...q('This yoghurt has plenty of protein for a small snack.', 'a lot', ['a small amount', 'none'], 'nutrition') },
+    { instrucao: 'Listen. Is it a lot or a small amount?', ...q('There is hardly any fat in this yoghurt.', 'almost none', ['a lot', 'a normal amount'], 'nutrition') },
+    { instrucao: 'Listen. Is it a lot or a small amount?', ...q('The brand puts a great deal of emphasis on being simple.', 'a lot', ['almost none', 'a little'], 'nutrition') },
+    { instrucao: 'Listen. Is it a lot or a small amount?', ...q('It has a little natural sugar from the fruit, but nothing added.', 'a small amount', ['a lot', 'none at all'], 'nutrition') },
+    { instrucao: 'Listen. Is the speaker positive or negative?', ...q('I have a few friends who read every label. They help me a lot.', 'positive: some friends', ['negative: almost no friends', 'negative: no friends'], 'sentiment_satisfied') },
+    { instrucao: 'Listen. Is the speaker positive or negative?', ...q('Few people actually read the full label before buying.', 'negative: almost nobody', ['positive: many people', 'positive: some people'], 'sentiment_dissatisfied') },
+    { instrucao: 'Listen. Is the speaker positive or negative?', ...q("There's little point in buying protein snacks if you eat well.", 'negative: almost no point', ['positive: a good idea', 'positive: a small advantage'], 'sentiment_dissatisfied') },
+    { instrucao: 'Listen. Is the speaker positive or negative?', ...q('I still have a little money left, so we can buy some fruit.', 'positive: some money', ['negative: no money', 'negative: almost no money'], 'sentiment_satisfied') },
+    { instrucao: 'Listen. Which product is the speaker describing?', ...q('It has fewer calories and less sugar than regular yoghurt.', 'a light yoghurt', ['a chocolate cake', 'a fizzy drink'], 'icecream') },
+    { instrucao: 'Listen. Which product has less sugar?', ...q('Bar A has twelve grams of sugar. Bar B has only five.', 'Bar B', ['Bar A', 'They are the same.'], 'icecream') },
+    { instrucao: 'Listen. Which product has fewer calories?', ...q('The granola has three hundred calories. The fruit salad has around one hundred.', 'the fruit salad', ['the granola', 'They are the same.'], 'icecream') },
+    { instrucao: 'Listen. Why did the company write "up to"?', ...q('Most bars have about fourteen grams, but the box says up to twenty, because twenty sounds more impressive.', 'to show the highest number', ['to show the average', 'because it is the law'], 'campaign') },
+    { instrucao: 'Listen. What does the yoghurt post highlight?', ...q('High protein, low fat, no added sugar, calcium and live cultures. Simple, healthy and convenient.', 'health and convenience', ['only the taste', 'only the low price'], 'campaign') },
+    { instrucao: 'Listen. What does the speaker decide to buy?', ...q('I have fifteen dollars, so I will buy a few bananas, some natural yoghurt and a little granola.', 'bananas, yoghurt and granola', ['protein bars only', 'chocolate and soda'], 'shopping_cart') },
+    { instrucao: 'Listen. How often does the speaker check labels?', ...q('Roughly three times a week, I check the label before buying something new.', 'about three times a week', ['never', 'every single day'], 'shopping_cart') },
+    { instrucao: 'Listen. How much would the speaker pay?', ...q('I would pay up to twenty reais for a snack that really keeps me full.', 'twenty reais at most', ['at least twenty reais', 'exactly ten reais'], 'shopping_cart') }
+  ]
+});
+</script>
+</body>
+</html>

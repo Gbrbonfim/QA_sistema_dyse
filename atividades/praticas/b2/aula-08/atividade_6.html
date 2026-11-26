@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 · Aula 9 · An interview with a champion</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 · Class 09 · Escuta (Before They Made It)
+   Alinhado ao Vocabulary (substantivos abstratos: breakthrough, determination, resilience,
+   satisfaction, achievement, commitment) e ao Listening (entrevista de um campeão: a vida
+   parece especial de fora, fazer o que ama, família, problemas em perspectiva).
+   Conteúdo NOVO: entrevista inventada com uma atleta de vôlei, em primeira pessoa.
+   24 questões. */
+let n = 0;
+const q = (audioTexto, certa, iscas, icon) => {
+  const pos = n++ % 3;
+  const ns = iscas.slice(0, 2);
+  ns.splice(pos, 0, certa);
+  return { audioTexto, opcoes: ns.map(c => ({ label: c, icon })), certa: pos };
+};
+const W = 'Listen. Which word matches the definition?';
+DysePratica.iniciar({
+  course: 'ativ-b2', aula: 8, num: 6, tipo: 'imagem',
+  instrucao: 'Listen and choose the best answer',
+  itens: [
+    { instrucao: W, ...q('A feeling of pleasure when you complete something you wanted.', 'satisfaction', ['commitment', 'resilience'], 'menu_book') },
+    { instrucao: W, ...q('Something impressive that someone has done, often after a lot of effort.', 'achievement', ['satisfaction', 'breakthrough'], 'menu_book') },
+    { instrucao: W, ...q('A promise or strong intention to keep doing something.', 'commitment', ['achievement', 'determination'], 'menu_book') },
+    { instrucao: W, ...q('The ability to recover quickly after something bad happens.', 'resilience', ['commitment', 'satisfaction'], 'menu_book') },
+    { instrucao: W, ...q('An important discovery or success that comes after a long time of trying.', 'breakthrough', ['resilience', 'commitment'], 'menu_book') },
+    { instrucao: W, ...q('The quality of continuing to try, even when it is very difficult.', 'determination', ['satisfaction', 'achievement'], 'menu_book') },
+    { instrucao: 'Listen. Which word completes the idea?', ...q('After ten years of research, the team finally made an important discovery. It was a real...', 'breakthrough', ['commitment', 'satisfaction'], 'lightbulb') },
+    { instrucao: 'Listen. Which word completes the idea?', ...q('She lost her job, her house and her car, but she bounced back in one year. That shows great...', 'resilience', ['achievement', 'satisfaction'], 'lightbulb') },
+    { instrucao: 'Listen. Which word completes the idea?', ...q('He trains every morning at five, even in winter. Nobody can question his...', 'commitment', ['breakthrough', 'satisfaction'], 'lightbulb') },
+    { instrucao: 'Listen. Which word completes the idea?', ...q('Finishing my first marathon gave me an enormous feeling of...', 'satisfaction', ['resilience', 'breakthrough'], 'lightbulb') },
+    { instrucao: 'Listen. Which word completes the idea?', ...q('Winning an Olympic medal is the greatest... of her career.', 'achievement', ['determination', 'resilience'], 'lightbulb') },
+    { instrucao: 'Listen. Which word completes the idea?', ...q('Nobody believed in him, but he kept trying with incredible...', 'determination', ['satisfaction', 'achievement'], 'lightbulb') },
+    { instrucao: 'Listen. Does the player think her life is special?', ...q("From the outside, my life looks special. But honestly, it's a normal life with a lot of hard work.", 'It only looks special from the outside.', ['Yes, it is very special.', 'She has never thought about it.'], 'sports_volleyball') },
+    { instrucao: 'Listen. What does the player say about doing what you love?', ...q('Very few people get to do what they love as a job. I know how lucky I am.', 'It is rare, and she feels lucky.', ['Everybody can do it.', 'It is boring after a while.'], 'sports_volleyball') },
+    { instrucao: 'Listen. How does the player feel about her age?', ...q("I'm twenty-eight, and people say I've achieved a lot. To be honest, age doesn't matter much to me.", "Age doesn't matter much to her.", ['She feels too old.', 'She feels too young.'], 'sports_volleyball') },
+    { instrucao: 'Listen. What does the player say about her family?', ...q('My family is very close and stable. These days, that is not so common.', 'A stable family is not common today.', ['Her family is not close.', 'She never sees her family.'], 'sports_volleyball') },
+    { instrucao: 'Listen. How does the player see her problems?', ...q('I have problems, of course. They only feel big because I compare them to my own life, not to the lives of other people.', 'They feel big only compared to her own life.', ['They are worse than anyone else\'s.', "She doesn't have any problems."], 'sports_volleyball') },
+    { instrucao: 'Listen. What was the player\'s breakthrough?', ...q('My breakthrough came at nineteen, when the national coach called me for the first time.', 'being called by the national coach', ['winning a medal at nineteen', 'signing with a big club'], 'sports_volleyball') },
+    { instrucao: 'Listen. What helped the player after a bad injury?', ...q('After my knee injury, it was resilience, not talent, that brought me back to the court.', 'resilience', ['talent', 'luck'], 'sports_volleyball') },
+    { instrucao: 'Listen. How does the player sound?', ...q("I'm grateful for every single day. I never forget where I came from.", 'grateful and humble', ['proud and arrogant', 'angry and tired'], 'sports_volleyball') },
+    { instrucao: 'Listen. Does the speaker agree or disagree?', ...q("I couldn't agree more. Hard work beats talent every time.", 'agrees completely', ['disagrees', 'is not sure'], 'forum') },
+    { instrucao: 'Listen. Does the speaker agree or disagree?', ...q("I see your point, but I'd argue that talent matters too.", 'partly disagrees', ['agrees completely', 'has no opinion'], 'forum') },
+    { instrucao: 'Listen. What is the speaker giving?', ...q('In my opinion, resilience can be taught, especially to children.', 'a personal opinion', ['a scientific fact', 'a question'], 'forum') },
+    { instrucao: 'Listen. What does the speaker really believe?', ...q('I really believe that commitment matters more in relationships than in work.', 'Commitment matters more in relationships.', ['Commitment matters more at work.', 'Commitment is not important.'], 'forum') }
+  ]
+});
+</script>
+</body>
+</html>

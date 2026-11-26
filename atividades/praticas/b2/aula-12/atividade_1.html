@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 · Aula 12 · Life on a fishing boat</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 · Class 12 · Escuta (All in the Same Boat)
+   Alinhado ao Warm Up (trabalhos difíceis), ao Vocabulary (vida num barco de pesca de
+   caranguejo: deckhands, greenhorn, crab pot, offload, capsize, haul the pots, bait the
+   traps, stack crab, Dutch Harbor) e ao Reading (onda gigante, capitão exausto, "running on
+   empty", passar o comando ao irmão, zona proibida). Conteúdo NOVO: falas inventadas de
+   uma tripulação. 24 questões. */
+let n = 0;
+const q = (audioTexto, certa, iscas, icon) => {
+  const pos = n++ % 3;
+  const ns = iscas.slice(0, 2);
+  ns.splice(pos, 0, certa);
+  return { audioTexto, opcoes: ns.map(c => ({ label: c, icon })), certa: pos };
+};
+const W = 'Listen. Which word matches the description?';
+DysePratica.iniciar({
+  course: 'ativ-b2', aula: 12, num: 1, tipo: 'imagem',
+  instrucao: 'Listen and choose the best answer',
+  itens: [
+    { instrucao: 'Listen. Why is this job hard?', ...q('Firefighters work long shifts and run into buildings that everyone else is running out of.', 'It is dangerous.', ['It is boring.', 'It pays too much.'], 'local_fire_department') },
+    { instrucao: 'Listen. Why is this job hard?', ...q('On an oil platform, you spend weeks far from your family, in the middle of the ocean.', 'You are far from home for weeks.', ['You work only one hour a day.', 'You work from home.'], 'oil_barrel') },
+    { instrucao: 'Listen. Why is this job hard?', ...q('Crab fishermen work in freezing water, huge waves and almost no sleep.', 'The conditions are brutal.', ['The weather is always nice.', 'They sleep a lot.'], 'phishing') },
+    { instrucao: W, ...q('The newest member of the crew, who does the hardest job on deck.', 'greenhorn', ['deckhand', 'captain'], 'sailing') },
+    { instrucao: W, ...q('Crew members who haul the pots, bait the traps and stack the crab.', 'deckhands', ['greenhorns', 'captains'], 'sailing') },
+    { instrucao: W, ...q('A big metal cage that fishermen drop into the sea to catch crab.', 'crab pot', ['harbor', 'deck'], 'sailing') },
+    { instrucao: W, ...q('To take the crab off the boat when you arrive at the port.', 'offload', ['capsize', 'bait'], 'sailing') },
+    { instrucao: W, ...q('When a boat turns over in the water.', 'capsize', ['offload', 'haul'], 'sailing') },
+    { instrucao: W, ...q('To pull something heavy out of the water, like a pot full of crab.', 'haul', ['bait', 'stack'], 'sailing') },
+    { instrucao: W, ...q('To put food inside a trap to attract the animals.', 'bait', ['haul', 'offload'], 'sailing') },
+    { instrucao: 'Listen. What is the relationship?', ...q('Mia runs the boat with her father. He taught her everything she knows about the sea.', 'father and daughter', ['brothers', 'husband and wife'], 'family_restroom') },
+    { instrucao: 'Listen. What is the relationship?', ...q('Tom and Jack grew up on the same boat. Now they are both captains, and brothers, of course.', 'brothers', ['father and son', 'cousins'], 'family_restroom') },
+    { instrucao: 'Listen. What happens to the boat?', ...q('Without any warning, a rogue wave slammed into the boat.', 'A huge wave hit it.', ['It hit a rock.', 'It ran out of fuel.'], 'tsunami') },
+    { instrucao: 'Listen. What does the captain do first?', ...q('The captain rushed below deck to check that everyone was safe.', 'checks on the crew', ['calls the harbor', 'goes to sleep'], 'tsunami') },
+    { instrucao: 'Listen. How does the captain feel?', ...q("After three weeks of storms and almost no sleep, I'm running on empty.", 'completely exhausted', ['full of energy', 'very excited'], 'battery_alert') },
+    { instrucao: 'Listen. What does the captain decide?', ...q("I can't drive the boat safely anymore. I'm calling my brother to take over.", 'to let the brother take over', ['to keep driving', 'to go back home alone'], 'battery_alert') },
+    { instrucao: 'Listen. How does the brother see the decision?', ...q("It isn't weakness. I'm proud that he knew his limits and made the call.", 'He is proud of it.', ['He thinks it is weak.', 'He is angry about it.'], 'handshake') },
+    { instrucao: 'Listen. What problem does the new captain find?', ...q('Then I found out we had thirty pots in a restricted zone. That could cost the whole crew.', 'pots in a restricted zone', ['a broken engine', 'a missing crew member'], 'report') },
+    { instrucao: 'Listen. Who could pay for the mistake?', ...q('A mistake like that could cost the whole crew, not just the captain.', 'the whole crew', ['only the captain', 'nobody'], 'report') },
+    { instrucao: 'Listen. How will the brothers solve the problem?', ...q("We'll sort it out the same way we always do: as a team, and as family.", 'together, as a team', ['each one alone', 'with lawyers'], 'groups') },
+    { instrucao: 'Listen. Where does the boat go to offload the crab?', ...q('After two weeks at sea, we finally sailed into Dutch Harbor to offload the crab.', 'Dutch Harbor', ['New York', 'Rio de Janeiro'], 'anchor') },
+    { instrucao: 'Listen. What is the speaker\'s opinion?', ...q('Working with your sibling is great, until you have to give them orders.', 'It is good, but giving orders is hard.', ['It is always easy.', 'It is impossible.'], 'forum') },
+    { instrucao: 'Listen. What is the speaker\'s opinion?', ...q('A crisis can make a family stronger, because you learn who you can count on.', 'A crisis can make a family stronger.', ['A crisis always destroys a family.', 'Families never have crises.'], 'forum') },
+    { instrucao: 'Listen. Would the speaker take this job?', ...q('High risk, high reward? No, thank you. I prefer my quiet office.', 'No, it is too risky.', ['Yes, immediately.', 'Yes, for the money.'], 'forum') }
+  ]
+});
+</script>
+</body>
+</html>

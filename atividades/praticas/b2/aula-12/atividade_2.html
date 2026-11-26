@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 · Aula 12 · Running on empty</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 · Class 12 · Escrita (All in the Same Boat)
+   Alinhado ao Vocabulary (crew roles, crab pot, offload, capsize) e ao Reading (rogue wave,
+   running on empty, step back / step in, take over, restricted zone, sort it out) e aos
+   pronomes reflexivos do Grammar Point (He can feel himself reaching his limit; Keith himself).
+   Conteúdo NOVO. A palavra extra nunca forma outra frase certa. 20 questões. */
+const M = pt => 'Write the sentence in English: "' + pt + '"';
+DysePratica.iniciar({
+  course: 'ativ-b2', aula: 12, num: 2, tipo: 'montar',
+  instrucao: 'Click the words and make the sentence (one word is extra)',
+  itens: [
+    { contexto: M('O novato faz o trabalho mais pesado no convés.'), palavras: ['The', 'greenhorn', 'does', 'the', 'hardest', 'job', 'on', 'deck'], isca: ['harder'], fim: '.', traducao: 'O novato faz o trabalho mais pesado no convés.' },
+    { contexto: M('Os marinheiros puxam as armadilhas e colocam a isca.'), palavras: ['The', 'deckhands', 'haul', 'the', 'pots', 'and', 'bait', 'the', 'traps'], isca: ['hauls'], fim: '.', traducao: 'Os marinheiros puxam as armadilhas e colocam a isca.' },
+    { contexto: M('Uma onda gigante atingiu o barco sem aviso.'), palavras: ['A', 'rogue', 'wave', 'slammed', 'into', 'the', 'boat', 'without', 'warning'], isca: ['slam'], fim: '.', traducao: 'Uma onda gigante atingiu o barco sem aviso.' },
+    { contexto: M('O barco quase virou durante a tempestade.'), palavras: ['The', 'boat', 'almost', 'capsized', 'during', 'the', 'storm'], isca: ['capsize'], fim: '.', traducao: 'O barco quase virou durante a tempestade.' },
+    { contexto: M('Eles descarregaram o caranguejo no porto.'), palavras: ['They', 'offloaded', 'the', 'crab', 'at', 'the', 'harbor'], isca: ['offload'], fim: '.', traducao: 'Eles descarregaram o caranguejo no porto.' },
+    { contexto: M('O capitão desceu correndo para ver se todos estavam bem.'), palavras: ['The', 'captain', 'rushed', 'below', 'deck', 'to', 'check', 'on', 'everyone'], isca: ['rush'], fim: '.', traducao: 'O capitão desceu correndo para ver se todos estavam bem.' },
+    { contexto: M('Ele estava completamente esgotado.'), palavras: ['He', 'was', 'running', 'on', 'empty'], isca: ['emptied'], fim: '.', traducao: 'Ele estava completamente esgotado (rodando no vazio).' },
+    { contexto: M('Ele conseguia sentir que estava chegando ao limite.'), palavras: ['He', 'could', 'feel', 'himself', 'reaching', 'his', 'limit'], isca: ['herself'], fim: '.', traducao: 'Ele conseguia sentir que estava chegando ao limite.' },
+    { contexto: M('O próprio capitão estava exausto.'), palavras: ['The', 'captain', 'himself', 'was', 'exhausted'], isca: ['themselves'], fim: '.', traducao: 'O próprio capitão estava exausto.' },
+    { contexto: M('Um capitão se afasta e o outro assume.'), palavras: ['One', 'captain', 'steps', 'back,', 'and', 'the', 'other', 'steps', 'in'], isca: ['another'], fim: '.', traducao: 'Um capitão se afasta e o outro assume.' },
+    { contexto: M('Ele pediu para o irmão assumir o comando.'), palavras: ['He', 'asked', 'his', 'brother', 'to', 'take', 'over'], isca: ['took'], fim: '.', traducao: 'Ele pediu para o irmão assumir o comando.' },
+    { contexto: M('Ele conhecia os próprios limites.'), palavras: ['He', 'knew', 'his', 'own', 'limits'], isca: ['knows'], fim: '.', traducao: 'Ele conhecia os próprios limites.' },
+    { contexto: M('Havia cinquenta armadilhas numa zona proibida.'), palavras: ['There', 'were', 'fifty', 'pots', 'in', 'a', 'restricted', 'zone'], isca: ['was'], fim: '.', traducao: 'Havia cinquenta armadilhas numa zona proibida.' },
+    { contexto: M('Esse erro poderia custar caro para a tripulação inteira.'), palavras: ['That', 'mistake', 'could', 'cost', 'the', 'whole', 'crew'], isca: ['costs'], fim: '.', traducao: 'Esse erro poderia custar caro para a tripulação inteira.' },
+    { contexto: M('Eles vão resolver isso juntos.'), palavras: ['They', 'will', 'sort', 'it', 'out', 'together'], isca: ['sorts'], fim: '.', traducao: 'Eles vão resolver isso juntos.' },
+    { contexto: M('Eu me forço mais quando as condições ficam difíceis.'), palavras: ['I', 'push', 'myself', 'harder', 'when', 'conditions', 'get', 'difficult'], isca: ['me'], fim: '.', traducao: 'Eu me forço mais quando as condições ficam difíceis.' },
+    { contexto: M('A tripulação disse a si mesma que tudo ficaria bem.'), palavras: ['The', 'crew', 'told', 'themselves', 'everything', 'would', 'be', 'fine'], isca: ['himself'], fim: '.', traducao: 'A tripulação disse a si mesma que tudo ficaria bem.' },
+    { contexto: M('O próprio barco tremia na tempestade.'), palavras: ['The', 'boat', 'itself', 'was', 'shaking', 'in', 'the', 'storm'], isca: ['himself'], fim: '.', traducao: 'O próprio barco tremia na tempestade.' },
+    { contexto: M('Você gostaria de um trabalho de alto risco?'), palavras: ['Would', 'you', 'like', 'a', 'high-risk', 'job'], isca: ['an'], fim: '?', traducao: 'Você gostaria de um trabalho de alto risco?' },
+    { contexto: M('Empresas familiares são comuns no mundo todo.'), palavras: ['Family', 'businesses', 'are', 'common', 'all', 'over', 'the', 'world'], isca: ['is'], fim: '.', traducao: 'Empresas familiares são comuns no mundo todo.' }
+  ]
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 · Aula 9 · Determination and resilience</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 · Class 09 · Escrita (Before They Made It)
+   Alinhado ao Vocabulary & Speaking (substantivos abstratos: breakthrough, determination,
+   resilience, satisfaction, achievement, commitment; Useful language: In my opinion... /
+   I really believe that... / I'd argue that... / I see your point, but... / I couldn't agree
+   more.). Conteúdo NOVO. A palavra extra nunca forma outra frase certa. 20 questões. */
+const M = pt => 'Write the sentence in English: "' + pt + '"';
+DysePratica.iniciar({
+  course: 'ativ-b2', aula: 8, num: 7, tipo: 'montar',
+  instrucao: 'Click the words and make the sentence (one word is extra)',
+  itens: [
+    { contexto: M('Foram necessários anos de determinação para continuar.'), palavras: ['It', 'took', 'years', 'of', 'determination', 'to', 'keep', 'going'], isca: ['determined'], fim: '.', traducao: 'Foram necessários anos de determinação para continuar.' },
+    { contexto: M('Esse tipo de resiliência não pode ser ensinado.'), palavras: ['That', 'kind', 'of', 'resilience', "can't", 'be', 'taught'], isca: ['resilient'], fim: '.', traducao: 'Esse tipo de resiliência não pode ser ensinado.' },
+    { contexto: M('Perder o emprego virou a grande virada da carreira dele.'), palavras: ['Losing', 'his', 'job', 'became', 'the', 'breakthrough', 'in', 'his', 'career'], isca: ['broke'], fim: '.', traducao: 'Perder o emprego virou a grande virada da carreira dele.' },
+    { contexto: M('Terminar o curso me deu muita satisfação.'), palavras: ['Finishing', 'the', 'course', 'gave', 'me', 'a', 'lot', 'of', 'satisfaction'], isca: ['satisfied'], fim: '.', traducao: 'Terminar o curso me deu muita satisfação.' },
+    { contexto: M('Essa medalha é a maior conquista da vida dela.'), palavras: ['This', 'medal', 'is', 'the', 'greatest', 'achievement', 'of', 'her', 'life'], isca: ['achieve'], fim: '.', traducao: 'Essa medalha é a maior conquista da vida dela.' },
+    { contexto: M('O compromisso dele com o time é impressionante.'), palavras: ['His', 'commitment', 'to', 'the', 'team', 'is', 'impressive'], isca: ['committed'], fim: '.', traducao: 'O compromisso dele com o time é impressionante.' },
+    { contexto: M('Você precisa de determinação para praticar todos os dias.'), palavras: ['You', 'need', 'determination', 'to', 'practise', 'every', 'single', 'day'], isca: ['determine'], fim: '.', traducao: 'Você precisa de determinação para praticar todos os dias.' },
+    { contexto: M('Na minha opinião, resiliência pode ser ensinada.'), palavras: ['In', 'my', 'opinion,', 'resilience', 'can', 'be', 'taught'], isca: ['teach'], fim: '.', traducao: 'Na minha opinião, resiliência pode ser ensinada.' },
+    { contexto: M('Eu realmente acredito que trabalho duro vence o talento.'), palavras: ['I', 'really', 'believe', 'that', 'hard', 'work', 'beats', 'talent'], isca: ['beat'], fim: '.', traducao: 'Eu realmente acredito que trabalho duro vence o talento.' },
+    { contexto: M('Eu diria que o talento importa mais.'), palavras: ["I'd", 'argue', 'that', 'talent', 'matters', 'more'], isca: ['most'], fim: '.', traducao: 'Eu diria que o talento importa mais.' },
+    { contexto: M('Entendo seu ponto, mas não concordo.'), palavras: ['I', 'see', 'your', 'point,', 'but', 'I', "don't", 'agree'], isca: ['agreed'], fim: '.', traducao: 'Entendo seu ponto, mas não concordo.' },
+    { contexto: M('Eu não poderia concordar mais.'), palavras: ['I', "couldn't", 'agree', 'more'], isca: ['most'], fim: '.', traducao: 'Eu não poderia concordar mais. (Concordo totalmente.)' },
+    { contexto: M('Ela se recuperou rapidamente da má notícia.'), palavras: ['She', 'bounced', 'back', 'quickly', 'from', 'the', 'bad', 'news'], isca: ['quickness'], fim: '.', traducao: 'Ela se recuperou rapidamente da má notícia.' },
+    { contexto: M('Uma grande virada pode acontecer devagar, sem ninguém perceber.'), palavras: ['A', 'breakthrough', 'can', 'build', 'up', 'slowly', 'without', 'anyone', 'noticing'], isca: ['slow'], fim: '.', traducao: 'Uma grande virada pode acontecer devagar, sem ninguém perceber.' },
+    { contexto: M('A resiliência é construída com o tempo.'), palavras: ['Resilience', 'is', 'built', 'over', 'time'], isca: ['build'], fim: '.', traducao: 'A resiliência é construída com o tempo.' },
+    { contexto: M('Ele parece humilde e grato.'), palavras: ['He', 'sounds', 'humble', 'and', 'grateful'], isca: ['humbly'], fim: '.', traducao: 'Ele parece humilde e grato.' },
+    { contexto: M('Pouquíssimas pessoas conseguem fazer o que amam como trabalho.'), palavras: ['Very', 'few', 'people', 'get', 'to', 'do', 'what', 'they', 'love', 'as', 'a', 'job'], isca: ['little'], fim: '.', traducao: 'Pouquíssimas pessoas conseguem fazer o que amam como trabalho.' },
+    { contexto: M('Eu me sinto feliz por fazer o que amo.'), palavras: ['I', 'feel', 'fortunate', 'to', 'do', 'what', 'I', 'love'], isca: ['fortune'], fim: '.', traducao: 'Eu me sinto feliz (sortudo) por fazer o que amo.' },
+    { contexto: M('Você não consegue entender o sucesso de alguém olhando de fora.'), palavras: ['You', "can't", 'understand', "someone's", 'success', 'from', 'the', 'outside'], isca: ['successful'], fim: '.', traducao: 'Você não consegue entender o sucesso de alguém olhando de fora.' },
+    { contexto: M('Uma família estável não é tão comum hoje em dia.'), palavras: ['A', 'stable', 'family', "isn't", 'so', 'common', 'these', 'days'], isca: ['commonly'], fim: '.', traducao: 'Uma família estável não é tão comum hoje em dia.' }
+  ]
+});
+</script>
+</body>
+</html>

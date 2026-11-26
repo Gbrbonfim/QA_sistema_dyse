@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 · Aula 14 · The famous burger place</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 · Class 14 · Leitura (Worth the Hype)
+   Alinhado ao Warm Up (fila por causa do hype), ao Listening (resenhas: gooey, molten,
+   overload, "not quite the best balance"), ao Vocabulary (bland, crispy, smooth, buttery,
+   overrated) e ao Speaking (entrevista: valeu o hype?). Conteúdo NOVO: Marina conta para o
+   Gabriel como foi a hamburgueria famosa. 20 questões: 12 de "próxima fala" + 8 de
+   compreensão. */
+const D = [
+  ['Gabriel', 'So, did you finally go to that famous burger place?'],
+  ['Marina', 'I did! I waited in line for almost two hours.'],
+  ['Gabriel', 'Two hours? Was it worth the hype?'],
+  ['Marina', "Honestly? Yes and no. Let me tell you."],
+  ['Gabriel', 'OK. What is the place like?'],
+  ['Marina', "It's a tiny hole-in-the-wall place, but it's always full."],
+  ['Gabriel', 'Is that the flagship location?'],
+  ['Marina', 'Yes, the original one. Now they have six shops in the city.'],
+  ['Gabriel', 'Wow. And what did you order?'],
+  ['Marina', 'A classic cheeseburger and some sweet potato fries.'],
+  ['Gabriel', 'How was the burger?'],
+  ['Marina', 'Amazing! The cheese was still molten, and the bun was buttery.'],
+  ['Gabriel', 'Sounds great. And the fries?'],
+  ['Marina', 'Crispy outside, soft inside. Perfect.'],
+  ['Gabriel', 'So what was the problem?'],
+  ['Marina', 'The milkshake. It was way too sweet, a total sugar overload.'],
+  ['Gabriel', 'Ha! And the service?'],
+  ['Marina', 'Slow, but the staff were really friendly.'],
+  ['Gabriel', 'Would you recommend it?'],
+  ['Marina', "For the burger, yes. But skip the milkshake and go on a weekday!"]
+];
+const lado = q => q === 'Gabriel' ? 'a' : 'b';
+const prox = (k, opcoes, certa, traducao) => ({
+  chat: D.slice(0, k).map(([quem, texto]) => ({ quem, texto, lado: lado(quem) })),
+  quemProximo: D[k][0], ladoProximo: lado(D[k][0]), opcoes, certa, completa: D[k][1], traducao
+});
+DysePratica.iniciar({
+  course: 'ativ-b2', aula: 14, num: 3, tipo: 'escolha',
+  instrucao: 'Read the conversation and choose the next line',
+  itens: [
+    prox(1, ['I did! I waited in line for almost two hours.', 'I did! I waited on line for almost two hour.', 'I did! I wait in line for almost two hours.'], 0, 'Fui! Esperei na fila por quase duas horas.'),
+    prox(2, ['Two hours? Was it worthy the hype?', 'Two hours? Was it worth the hype?', 'Two hours? Did it worth the hype?'], 1, 'Duas horas? Valeu o hype?'),
+    prox(5, ["It's a tiny hole-in-the-wall place, but it's always fully.", "It's a hole-in-the-wall tiny place, but it's always full.", "It's a tiny hole-in-the-wall place, but it's always full."], 2, 'É um lugarzinho minúsculo e escondido, mas está sempre lotado.'),
+    prox(7, ['Yes, the original one. Now they have six shops in the city.', 'Yes, the original one. Now they has six shops in the city.', 'Yes, the original. Now they have six shop in the city.'], 0, 'Sim, a original. Agora eles têm seis lojas na cidade.'),
+    prox(9, ['A cheeseburger classic and some fries sweet potato.', 'A classic cheeseburger and some sweet potato fries.', 'A classic cheeseburger and some sweet potatoes fries.'], 1, 'Um cheeseburger clássico e umas batatas-doces fritas.'),
+    prox(11, ['Amazing! The cheese was still molten, and the bun was butter.', 'Amazing! The cheese was still melt, and the bun was buttery.', 'Amazing! The cheese was still molten, and the bun was buttery.'], 2, 'Incrível! O queijo ainda estava derretido, e o pão estava amanteigado.'),
+    prox(13, ['Crispy outside, soft inside. Perfect.', 'Crisp outsides, soft insides. Perfect.', 'Crispily outside, soft inside. Perfect.'], 0, 'Crocantes por fora, macias por dentro. Perfeitas.'),
+    prox(14, ['So what were the problem?', 'So what was the problem?', 'So what the problem was?'], 1, 'Então, qual foi o problema?'),
+    prox(15, ['The milkshake. It was way too sweet, a total sugars overload.', 'The milkshake. It was way too much sweet, a total sugar overload.', 'The milkshake. It was way too sweet, a total sugar overload.'], 2, 'O milkshake. Estava doce demais, um excesso total de açúcar.'),
+    prox(16, ['Ha! And the service?', 'Ha! And the services was?', 'Ha! And how the service?'], 0, 'Ha! E o atendimento?'),
+    prox(17, ['Slow, but the staff were really friend.', 'Slow, but the staff were really friendly.', 'Slowly, but the staff were really friendly.'], 1, 'Lento, mas os funcionários eram muito simpáticos.'),
+    prox(19, ['For the burger, yes. But skip the milkshake and go in a weekday!', 'For the burger, yes. But skipping the milkshake and go on a weekday!', 'For the burger, yes. But skip the milkshake and go on a weekday!'], 2, 'Pelo hambúrguer, sim. Mas pule o milkshake e vá num dia de semana!'),
+    { instrucao: 'How long did Marina wait in line?', frase: '___', opcoes: ['Almost two hours.', 'Twenty minutes.', 'All day.'], certa: 0, traducao: 'Quase duas horas.' },
+    { instrucao: 'What is the place like?', frase: '___', opcoes: ['Huge and empty.', 'A tiny hole-in-the-wall, always full.', 'A fancy restaurant.'], certa: 1, traducao: 'Um lugarzinho escondido, sempre lotado.' },
+    { instrucao: 'How many shops do they have now?', frase: '___', opcoes: ['One.', 'Two.', 'Six.'], certa: 2, traducao: 'Seis.' },
+    { instrucao: 'What did Marina order?', frase: '___', opcoes: ['A cheeseburger, fries and a milkshake.', 'A salad and a coffee.', 'Only a milkshake.'], certa: 0, traducao: 'Um cheeseburger, batatas fritas e um milkshake.' },
+    { instrucao: 'How was the cheese?', frase: '___', opcoes: ['Bland.', 'Still molten.', 'Cold.'], certa: 1, traducao: 'Ainda derretido.' },
+    { instrucao: 'What was the problem with the milkshake?', frase: '___', opcoes: ['It was bland.', 'It was too cold.', 'It was way too sweet.'], certa: 2, traducao: 'Estava doce demais.' },
+    { instrucao: 'How was the service?', frase: '___', opcoes: ['Slow but friendly.', 'Fast and rude.', 'Perfect.'], certa: 0, traducao: 'Lento, mas simpático.' },
+    { instrucao: 'What is Marina\'s final opinion?', frase: '___', opcoes: ['It is totally overrated.', 'The burger is worth it, but skip the milkshake.', 'Everything was perfect.'], certa: 1, traducao: 'O hambúrguer vale a pena, mas pule o milkshake.' }
+  ]
+});
+</script>
+</body>
+</html>

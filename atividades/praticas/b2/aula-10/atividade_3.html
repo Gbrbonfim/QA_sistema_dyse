@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 · Aula 10 · At the supermarket</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 · Class 10 · Leitura (Read the Label!)
+   Alinhado ao Warm Up (comprar produtos com proteína), ao Listening (alegações nos rótulos,
+   gray area, "vibes", sundae, a maioria já come proteína suficiente) e ao Talking Point
+   (health halo, ética). Conteúdo NOVO: Duda e Theo fazem compras juntos.
+   20 questões: 12 de "próxima fala" + 8 de compreensão. */
+const D = [
+  ['Theo', 'Look, Duda! Protein pancakes. Should we buy them?'],
+  ['Duda', 'Wait. Let me read the label first.'],
+  ['Theo', 'Why? The box says protein in huge letters.'],
+  ['Duda', "That's exactly the problem. It could be just marketing."],
+  ['Theo', 'What do you mean?'],
+  ['Duda', "\"High in protein\" is legally defined, but this box just says \"protein\". It's pure vibes."],
+  ['Theo', 'Ha! So they are pushing their luck?'],
+  ['Duda', 'Exactly. They want to see what they can get away with.'],
+  ['Theo', 'And these cookies? They say "packed with protein".'],
+  ['Duda', "That's a gray area. They only need to justify the claim."],
+  ['Theo', 'How much protein do they have, then?'],
+  ['Duda', 'Only four grams, and a lot of sugar. Not great.'],
+  ['Theo', 'But I go to the gym four times a week. I need protein!'],
+  ['Duda', 'Most people already eat enough protein. Training is the important part.'],
+  ['Theo', 'So protein is just the cherry on top?'],
+  ['Duda', 'Right. And quality matters more than quantity.'],
+  ['Theo', "OK, so what should we buy instead?"],
+  ['Duda', 'Some eggs, beans and natural yoghurt. Real food.'],
+  ['Theo', "They're cheaper too. I'm starting to like this label thing."],
+  ['Duda', "Welcome to the club! Now you'll never shop the same way again."]
+];
+const lado = q => q === 'Theo' ? 'a' : 'b';
+const prox = (k, opcoes, certa, traducao) => ({
+  chat: D.slice(0, k).map(([quem, texto]) => ({ quem, texto, lado: lado(quem) })),
+  quemProximo: D[k][0], ladoProximo: lado(D[k][0]), opcoes, certa, completa: D[k][1], traducao
+});
+DysePratica.iniciar({
+  course: 'ativ-b2', aula: 10, num: 3, tipo: 'escolha',
+  instrucao: 'Read the conversation and choose the next line',
+  itens: [
+    prox(1, ['Wait. Let me read the label first.', 'Wait. Let me to read the label first.', 'Wait. Let me reading the label first.'], 0, 'Espera. Deixa eu ler o rótulo primeiro.'),
+    prox(2, ['Why? The box say protein in huge letters.', 'Why? The box says protein in huge letters.', 'Why? The box says protein on huge letters.'], 1, 'Por quê? A caixa diz proteína em letras enormes.'),
+    prox(3, ["That's exactly the problem. It could being just marketing.", "That's exact the problem. It could be just marketing.", "That's exactly the problem. It could be just marketing."], 2, 'Esse é exatamente o problema. Pode ser só marketing.'),
+    prox(6, ['Ha! So they are pushing their luck?', 'Ha! So they are pushing they luck?', 'Ha! So they push their lucky?'], 0, 'Ha! Então eles estão abusando da sorte?'),
+    prox(7, ['Exactly. They want to see what they can get away.', 'Exactly. They want to see what they can get away with.', 'Exactly. They want see what they can get away with.'], 1, 'Exatamente. Querem ver até onde conseguem ir.'),
+    prox(9, ["That's a gray area. They only needs to justify the claim.", "That's a gray area. They only need justify the claim.", "That's a gray area. They only need to justify the claim."], 2, 'Isso é uma área cinzenta. Eles só precisam justificar a alegação.'),
+    prox(10, ['How much protein do they have, then?', 'How many protein do they have, then?', 'How much protein they have, then?'], 0, 'Quanta proteína eles têm, então?'),
+    prox(11, ['Only four grams, and a lot of sugars. Not great.', 'Only four grams, and a lot of sugar. Not great.', 'Only four gram, and a lot of sugar. Not great.'], 1, 'Só quatro gramas, e muito açúcar. Nada bom.'),
+    prox(13, ['Most people already eats enough protein. Training is the important part.', 'Most of people already eat enough protein. Training is the important part.', 'Most people already eat enough protein. Training is the important part.'], 2, 'A maioria das pessoas já come proteína suficiente. O treino é a parte importante.'),
+    prox(15, ['Right. And quality matters more than quantity.', 'Right. And quality matter more than quantity.', 'Right. And quality matters most than quantity.'], 0, 'Isso. E qualidade importa mais do que quantidade.'),
+    prox(17, ['Some egg, bean and natural yoghurt. Real food.', 'Some eggs, beans and natural yoghurt. Real food.', 'Some eggs, beans and natural yoghurts. A real food.'], 1, 'Uns ovos, feijão e iogurte natural. Comida de verdade.'),
+    prox(18, ["They're cheapest too. I'm starting to like this label thing.", "They're more cheaper too. I'm starting to like this label thing.", "They're cheaper too. I'm starting to like this label thing."], 2, 'E são mais baratos também. Estou começando a gostar dessa história de rótulo.'),
+    { instrucao: 'What does Theo want to buy first?', frase: '___', opcoes: ['Protein pancakes.', 'Protein water.', 'Natural yoghurt.'], certa: 0, traducao: 'Panquecas de proteína.' },
+    { instrucao: 'Why does Duda say the pancake box is "pure vibes"?', frase: '___', opcoes: ['It has a legally defined claim.', 'It just says "protein", with no defined claim.', 'It has no protein at all.'], certa: 1, traducao: 'Só diz "proteína", sem uma alegação definida.' },
+    { instrucao: 'Which claim is on the cookies?', frase: '___', opcoes: ['High in protein.', 'Source of protein.', 'Packed with protein.'], certa: 2, traducao: 'Cheio de proteína.' },
+    { instrucao: 'What does a company need for a gray area claim?', frase: '___', opcoes: ['To justify the claim.', 'A doctor\'s signature.', 'Nothing at all.'], certa: 0, traducao: 'Justificar a alegação.' },
+    { instrucao: 'What is the problem with the cookies?', frase: '___', opcoes: ['They are too expensive.', 'Little protein and a lot of sugar.', 'They have no label.'], certa: 1, traducao: 'Pouca proteína e muito açúcar.' },
+    { instrucao: 'How often does Theo go to the gym?', frase: '___', opcoes: ['Every day.', 'Twice a week.', 'Four times a week.'], certa: 2, traducao: 'Quatro vezes por semana.' },
+    { instrucao: 'According to Duda, what is the important part?', frase: '___', opcoes: ['Training.', 'Protein shakes.', 'Sugar.'], certa: 0, traducao: 'O treino.' },
+    { instrucao: 'What do they decide to buy?', frase: '___', opcoes: ['Protein cookies and pancakes.', 'Eggs, beans and natural yoghurt.', 'Nothing.'], certa: 1, traducao: 'Ovos, feijão e iogurte natural.' }
+  ]
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 · Aula 8 · A, an, the or nothing?</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 · Class 08 · Gramática (Before They Made It)
+   Alinhado ao Grammar Point: a / an / the / sem artigo com substantivos abstratos (geral =
+   sem artigo; específico = the; "um tipo de" = a / an) e ao Reading (depoimentos).
+   Conteúdo NOVO. "—" = sem artigo. 24 questões. */
+const Z = '— (no article)';
+DysePratica.iniciar({
+  course: 'ativ-b2', aula: 8, num: 5, tipo: 'escolha',
+  instrucao: 'Choose the right answer',
+  itens: [
+    { frase: '___ success is not only about money.', opcoes: [Z, 'A', 'The'], certa: 0, completa: 'Success is not only about money.', traducao: 'Sucesso não é só dinheiro.' },
+    { frase: 'He finally found ___ sense of purpose that matched his ambition.', opcoes: ['an', 'a', Z], certa: 1, traducao: 'Ele finalmente encontrou um sentido de propósito à altura da ambição dele.' },
+    { frase: '___ ambition she had as a child never went away.', opcoes: ['An', Z, 'The'], certa: 2, traducao: 'A ambição que ela tinha quando criança nunca foi embora.' },
+    { frase: 'A job like that requires ___ patience.', opcoes: [Z, 'a', 'an'], certa: 0, completa: 'A job like that requires patience.', traducao: 'Um trabalho assim exige paciência.' },
+    { frase: 'She showed ___ resilience that surprised her coach.', opcoes: ['an', 'a', 'these'], certa: 1, traducao: 'Ela mostrou uma resiliência que surpreendeu o técnico.' },
+    { frase: '___ motivation behind the decision was never explained.', opcoes: [Z, 'A', 'The'], certa: 2, traducao: 'A motivação por trás da decisão nunca foi explicada.' },
+    { frase: 'It takes ___ special kind of person to start again at fifty.', opcoes: ['a', 'an', Z], certa: 0, traducao: 'É preciso um tipo especial de pessoa para recomeçar aos cinquenta.' },
+    { frase: 'I worked as ___ architect for ten years.', opcoes: ['a', 'an', Z], certa: 1, traducao: 'Trabalhei como arquiteto por dez anos.' },
+    { frase: '___ rejection is part of every creative career.', opcoes: ['The', 'An', Z], certa: 2, completa: 'Rejection is part of every creative career.', traducao: 'Rejeição faz parte de toda carreira criativa.' },
+    { frase: '___ rejection he got from that label changed everything.', opcoes: ['The', 'A', Z], certa: 0, traducao: 'A rejeição que ele recebeu daquela gravadora mudou tudo.' },
+    { frase: 'It was ___ honest mistake.', opcoes: ['a', 'an', Z], certa: 1, traducao: 'Foi um erro honesto.' },
+    { frase: 'She was ___ first person in her family to go to university.', opcoes: ['a', 'an', 'the'], certa: 2, traducao: 'Ela foi a primeira pessoa da família a entrar na universidade.' },
+    { frase: '___ determination is more important than talent.', opcoes: [Z, 'A', 'The'], certa: 0, completa: 'Determination is more important than talent.', traducao: 'Determinação é mais importante do que talento.' },
+    { frase: '___ determination she showed in the final was incredible.', opcoes: [Z, 'The', 'A'], certa: 1, traducao: 'A determinação que ela mostrou na final foi incrível.' },
+    { frase: 'He has ___ unusual way of dealing with failure.', opcoes: ['a', Z, 'an'], certa: 2, traducao: 'Ele tem um jeito incomum de lidar com o fracasso.' },
+    { frase: 'For me, ___ happiness matters more than fame.', opcoes: [Z, 'a', 'the'], certa: 0, completa: 'For me, happiness matters more than fame.', traducao: 'Para mim, felicidade importa mais do que fama.' },
+    { frase: 'That was ___ best advice anyone ever gave me.', opcoes: ['a', 'the', Z], certa: 1, traducao: 'Foi o melhor conselho que alguém já me deu.' },
+    { frase: 'I felt ___ strange mix of fear and excitement.', opcoes: ['an', Z, 'a'], certa: 2, traducao: 'Senti uma mistura estranha de medo e empolgação.' },
+    { instrucao: 'Which sentence is correct?', frase: '___', opcoes: ['Confidence comes with practice.', 'The confidence comes with practice.', 'A confidence comes with practice.'], certa: 0, traducao: 'Confiança vem com a prática.' },
+    { instrucao: 'Which sentence is correct?', frase: '___', opcoes: ['I worked as engineer for years.', 'I worked as an engineer for years.', 'I worked as a engineer for years.'], certa: 1, traducao: 'Trabalhei como engenheiro por anos.' },
+    { instrucao: 'Which sentence is correct?', frase: '___', opcoes: ['A resilience I needed was not glamorous.', 'Resilience I needed was not glamorous.', 'The resilience I needed was not glamorous.'], certa: 2, traducao: 'A resiliência de que precisei não foi glamourosa.' },
+    { instrucao: 'Why is there NO article in "Success takes time"?', frase: '___', opcoes: ['We talk about success in general.', 'We talk about one specific success.', 'Success is a person.'], certa: 0, traducao: 'Falamos de sucesso em geral.' },
+    { instrucao: 'Why do we use "the" in "The success I had was luck"?', frase: '___', opcoes: ['It is success in general.', 'It is a specific success, defined by "I had".', 'Success always needs "the".'], certa: 1, traducao: 'É um sucesso específico, definido por "I had".' },
+    { instrucao: 'Why do we use "a" in "She showed a resilience that surprised everyone"?', frase: '___', opcoes: ['Resilience is always countable.', 'It is resilience in general.', 'It means "a kind of" resilience.'], certa: 2, traducao: 'Significa "um tipo de" resiliência.' }
+  ]
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 · Aula 13 · Planning a family business</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 · Class 13 · Leitura (All in the Same Boat)
+   Alinhado ao Role-Play (planejar uma empresa familiar e escolher quem da família faz cada
+   papel), ao Vocabulary (look out for, rely on, back each other up, compete with, hand over,
+   get along) e ao Grammar Point (each other / one another; other / another / the other /
+   others). Conteúdo NOVO: os primos Bruno e Lívia planejam uma pizzaria.
+   20 questões: 12 de "próxima fala" + 8 de compreensão. */
+const D = [
+  ['Bruno', 'So, should our family open a pizza restaurant or a YouTube channel?'],
+  ['Lívia', 'Pizza, definitely! Everyone in our family loves cooking.'],
+  ['Bruno', 'OK. Who would be the manager?'],
+  ['Lívia', 'Aunt Clara. Everyone relies on her, and she stays calm under pressure.'],
+  ['Bruno', 'Good choice. She always looks out for us when things get stressful.'],
+  ['Lívia', 'And the chef? You and your brother both want that role, right?'],
+  ['Bruno', 'Yes, we always compete with each other in the kitchen!'],
+  ['Lívia', 'But can your brother accept feedback without getting defensive?'],
+  ['Bruno', 'Not really. He takes every comment personally.'],
+  ['Lívia', 'Then you should be the chef, and he can do another job.'],
+  ['Bruno', 'What about front of house? That person talks to customers all day.'],
+  ['Lívia', "My mom! She gets along with everyone, even difficult people."],
+  ['Bruno', "Perfect. And Grandpa? He can't work long hours anymore."],
+  ['Lívia', 'He could hand over his old recipes to you. They are amazing.'],
+  ['Bruno', 'Great idea. Then we all back each other up.'],
+  ['Lívia', 'Exactly. In a family business, everyone depends on one another.'],
+  ['Bruno', 'There are five of us. Three have jobs now. What about the others?'],
+  ['Lívia', 'One can deliver the pizzas, and the other can do the social media.'],
+  ['Bruno', "I think we're ready. Let's present our plan to the family!"],
+  ['Lívia', "And let's hope nobody argues with each other at dinner!"]
+];
+const lado = q => q === 'Bruno' ? 'a' : 'b';
+const prox = (k, opcoes, certa, traducao) => ({
+  chat: D.slice(0, k).map(([quem, texto]) => ({ quem, texto, lado: lado(quem) })),
+  quemProximo: D[k][0], ladoProximo: lado(D[k][0]), opcoes, certa, completa: D[k][1], traducao
+});
+DysePratica.iniciar({
+  course: 'ativ-b2', aula: 12, num: 8, tipo: 'escolha',
+  instrucao: 'Read the conversation and choose the next line',
+  itens: [
+    prox(1, ['Pizza, definitely! Everyone in our family loves cooking.', 'Pizza, definitely! Everyone in our family love cooking.', 'Pizza, definitely! Everyone in our family loves to cooking.'], 0, 'Pizza, com certeza! Todo mundo na nossa família ama cozinhar.'),
+    prox(3, ['Aunt Clara. Everyone relies her, and she stays calm under pressure.', 'Aunt Clara. Everyone relies on her, and she stays calm under pressure.', 'Aunt Clara. Everyone rely on her, and she stays calm under pressure.'], 1, 'A tia Clara. Todo mundo confia nela, e ela fica calma sob pressão.'),
+    prox(4, ['Good choice. She always looks for us out when things get stressful.', 'Good choice. She always look out for us when things get stressful.', 'Good choice. She always looks out for us when things get stressful.'], 2, 'Boa escolha. Ela sempre cuida da gente quando as coisas ficam estressantes.'),
+    prox(6, ['Yes, we always compete with each other in the kitchen!', 'Yes, we always compete with ourselves each other in the kitchen!', 'Yes, we always competes with each other in the kitchen!'], 0, 'Sim, a gente sempre compete um com o outro na cozinha!'),
+    prox(8, ['Not really. He take every comment personally.', 'Not really. He takes every comment personally.', 'Not really. He takes every comments personally.'], 1, 'Na verdade, não. Ele leva todo comentário para o lado pessoal.'),
+    prox(9, ['Then you should be the chef, and he can do other job.', 'Then you should be the chef, and he can do the others job.', 'Then you should be the chef, and he can do another job.'], 2, 'Então você deveria ser o chef, e ele pode fazer outro trabalho.'),
+    prox(11, ['My mom! She gets along with everyone, even difficult people.', 'My mom! She gets along everyone, even difficult people.', 'My mom! She get along with everyone, even difficult people.'], 0, 'Minha mãe! Ela se dá bem com todo mundo, até com gente difícil.'),
+    prox(13, ['He could hand his old recipes over you. They are amazing.', 'He could hand over his old recipes to you. They are amazing.', 'He could hands over his old recipes to you. They are amazing.'], 1, 'Ele poderia passar as receitas antigas dele para você. São incríveis.'),
+    prox(14, ['Great idea. Then we all back up each others.', 'Great idea. Then we all backs each other up.', 'Great idea. Then we all back each other up.'], 2, 'Ótima ideia. Aí todos nós nos apoiamos.'),
+    prox(15, ['Exactly. In a family business, everyone depends on one another.', 'Exactly. In a family business, everyone depend on one another.', 'Exactly. In a family business, everyone depends on themselves one another.'], 0, 'Exatamente. Numa empresa familiar, todos dependem uns dos outros.'),
+    prox(17, ['One can deliver the pizzas, and another can do the social media.', 'One can deliver the pizzas, and the other can do the social media.', 'One can deliver the pizzas, and other can do the social media.'], 1, 'Um pode entregar as pizzas, e o outro pode cuidar das redes sociais.'),
+    prox(19, ["And let's hope nobody argues with each others at dinner!", "And let's hope nobody argue with each other at dinner!", "And let's hope nobody argues with each other at dinner!"], 2, 'E vamos torcer para ninguém brigar no jantar!'),
+    { instrucao: 'Which business do they choose?', frase: '___', opcoes: ['A pizza restaurant.', 'A YouTube channel.', 'A fishing boat.'], certa: 0, traducao: 'Uma pizzaria.' },
+    { instrucao: 'Why is Aunt Clara a good manager?', frase: '___', opcoes: ['She is the best cook.', 'Everyone relies on her and she stays calm.', 'She loves talking to customers.'], certa: 1, traducao: 'Todos confiam nela e ela fica calma.' },
+    { instrucao: 'Why shouldn\'t Bruno\'s brother be the chef?', frase: '___', opcoes: ['He can\'t cook.', 'He is too young.', 'He can\'t accept feedback.'], certa: 2, traducao: 'Ele não aceita críticas.' },
+    { instrucao: 'Who will work in front of house?', frase: '___', opcoes: ["Lívia's mom.", 'Aunt Clara.', 'Grandpa.'], certa: 0, traducao: 'A mãe da Lívia.' },
+    { instrucao: 'Why is she good for front of house?', frase: '___', opcoes: ['She is very quiet.', 'She gets along with everyone.', 'She makes great pizza.'], certa: 1, traducao: 'Ela se dá bem com todo mundo.' },
+    { instrucao: 'What can Grandpa do?', frase: '___', opcoes: ['Work long hours.', 'Deliver the pizzas.', 'Hand over his old recipes.'], certa: 2, traducao: 'Passar as receitas antigas.' },
+    { instrucao: 'How many people are in their group?', frase: '___', opcoes: ['Five.', 'Three.', 'Two.'], certa: 0, traducao: 'Cinco.' },
+    { instrucao: 'What will the last two people do?', frase: '___', opcoes: ['Cook and clean.', 'Deliver pizzas and do social media.', 'Manage the money.'], certa: 1, traducao: 'Entregar pizzas e cuidar das redes sociais.' }
+  ]
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 · Aula 10 · The protein craze</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 · Class 10 · Escuta (Read the Label!)
+   Alinhado ao Warm Up (produtos com proteína), ao Listening (a febre da proteína: rótulo,
+   termos definidos por lei, "capitalizing", alegações high in / source of / boosted /
+   packed with, as três "buckets", EUA x Reino Unido, vendas, sundae) e ao Talking Point
+   (health halo, regulamentação, ética). Conteúdo NOVO: falas inventadas de consumidores e
+   de uma nutricionista. 24 questões. */
+let n = 0;
+const q = (audioTexto, certa, iscas, icon) => {
+  const pos = n++ % 3;
+  const ns = iscas.slice(0, 2);
+  ns.splice(pos, 0, certa);
+  return { audioTexto, opcoes: ns.map(c => ({ label: c, icon })), certa: pos };
+};
+const W = 'Listen. Which word or expression matches the definition?';
+const B = 'Listen. Which kind of claim is it?';
+const LD = 'a legally defined term', GA = 'a gray area claim', NC = 'no real claim, just vibes';
+DysePratica.iniciar({
+  course: 'ativ-b2', aula: 10, num: 1, tipo: 'imagem',
+  instrucao: 'Listen and choose the best answer',
+  itens: [
+    { instrucao: 'Listen. What do all the products have in common?', ...q('Protein pancakes, protein coffee, protein cereal, even protein water. They all say protein on the box.', 'They all contain protein.', ['They are all sugar-free.', 'They are all vegan.'], 'shopping_cart') },
+    { instrucao: 'Listen. How does protein make the speaker feel?', ...q('When a snack says protein on the label, I feel less guilty about eating it, even if it is not healthy.', 'less guilty', ['more tired', 'more hungry'], 'shopping_cart') },
+    { instrucao: 'Listen. What happened in supermarkets?', ...q('Ten years ago, you found protein in the sports section. Now it is in almost every aisle of the supermarket.', 'Protein is now almost everywhere.', ['Protein products disappeared.', 'Only gyms sell protein now.'], 'shopping_cart') },
+    { instrucao: W, ...q('The information printed on a package, such as the ingredients and nutrition facts.', 'label', ['capitalizing', 'legally defined term'], 'menu_book') },
+    { instrucao: W, ...q('Taking advantage of a trend to make money from it.', 'capitalizing', ['label', 'legally defined term'], 'menu_book') },
+    { instrucao: W, ...q('Words with an official meaning set by law, which a company can only use if the product meets certain rules.', 'legally defined term', ['capitalizing', 'label'], 'menu_book') },
+    { instrucao: B, ...q('This cereal is high in protein.', LD, [GA, NC], 'gavel') },
+    { instrucao: B, ...q('These crackers are an excellent source of protein.', LD, [NC, GA], 'gavel') },
+    { instrucao: B, ...q('Try our new protein boosted granola.', GA, [LD, NC], 'gavel') },
+    { instrucao: B, ...q('Our cookies are packed with protein.', GA, [NC, LD], 'gavel') },
+    { instrucao: B, ...q('The box just says the word protein in big letters. Nothing else.', NC, [LD, GA], 'gavel') },
+    { instrucao: B, ...q('Now with extra protein, compared to our old recipe.', GA, [LD, NC], 'gavel') },
+    { instrucao: 'Listen. Why is the gray area good for companies?', ...q('They only need to justify the claim, for example, by showing that the new version has more protein than the old one.', 'They only need to justify the claim.', ['They need a government test.', 'They can never use these words.'], 'gavel') },
+    { instrucao: 'Listen. What happens to sales when the word protein is on the package?', ...q('The data is clear: sales go up, no matter which kind of claim the company uses.', 'Sales go up.', ['Sales go down.', 'Sales stay the same.'], 'trending_up') },
+    { instrucao: 'Listen. Do most people need more protein?', ...q('Most people in Western countries already eat enough protein. They do not need protein biscuits.', 'No, most already eat enough.', ['Yes, almost everybody.', 'Only children do.'], 'nutrition') },
+    { instrucao: 'Listen. What matters more, according to the nutritionist?', ...q('Stop counting grams all day. The quality of your protein matters much more than the quantity.', 'quality', ['quantity', 'price'], 'nutrition') },
+    { instrucao: 'Listen. In the analogy, what is exercise?', ...q('Think of an ice cream sundae. Exercise is the ice cream. Protein is just the cherry on top.', 'the ice cream, the main part', ['the cherry on top', 'the spoon'], 'icecream') },
+    { instrucao: 'Listen. In the analogy, what is protein?', ...q('Protein is the cherry and the cream on top. Nice, but it cannot replace the training.', 'a small extra on top', ['the most important part', 'the whole dessert'], 'icecream') },
+    { instrucao: 'Listen. What is the difference between the two countries?', ...q('In one country, the rule counts grams of protein. In the other, it counts how much of the energy comes from protein.', 'They measure "high in protein" differently.', ['They use the same rule.', 'Only one country sells protein.'], 'public') },
+    { instrucao: 'Listen. Why can the rule be a problem?', ...q('A chocolate bar full of calories can still be called high in protein. That is the problem.', 'Unhealthy products can still look healthy.', ['Protein becomes too expensive.', 'Nobody can read the label.'], 'public') },
+    { instrucao: 'Listen. What is the speaker talking about?', ...q("I bought it because the package looked healthy, green and natural. Later I saw it had loads of sugar.", 'a health halo', ['a legally defined term', 'a government rule'], 'forum') },
+    { instrucao: 'Listen. What is the speaker\'s opinion?', ...q('In my opinion, governments should regulate food labels much more strictly.', 'Labels need stricter rules.', ['Labels have too many rules.', 'Labels are not important.'], 'forum') },
+    { instrucao: 'Listen. What does the speaker think is unethical?', ...q('Adding a tiny bit of protein just to charge more and look healthier is not ethical.', 'adding a little protein to charge more', ['selling yoghurt', 'printing nutrition facts'], 'forum') },
+    { instrucao: 'Listen. What does the speaker do now?', ...q('These days, I always turn the package around and read the nutrition facts before I buy anything.', 'reads the label before buying', ['buys only protein products', 'never goes to the supermarket'], 'forum') }
+  ]
+});
+</script>
+</body>
+</html>

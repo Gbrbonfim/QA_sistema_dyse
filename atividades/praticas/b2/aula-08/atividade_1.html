@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 · Aula 8 · Stories of not giving up</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 · Class 08 · Escuta (Before They Made It)
+   Alinhado ao Warm Up (frases sobre fracasso e tentar), ao Reading (depoimentos de famosos
+   antes do sucesso: rejeição, demissão, contrato cancelado, não entrar no time) e ao Grammar
+   Point (a / an / the / sem artigo com substantivos abstratos). Conteúdo NOVO: depoimentos
+   inventados em primeira pessoa. 24 questões. */
+let n = 0;
+const q = (audioTexto, certa, iscas, icon) => {
+  const pos = n++ % 3;
+  const ns = iscas.slice(0, 2);
+  ns.splice(pos, 0, certa);
+  return { audioTexto, opcoes: ns.map(c => ({ label: c, icon })), certa: pos };
+};
+const A = w => 'Listen. Which article do you hear before "' + w + '"?';
+DysePratica.iniciar({
+  course: 'ativ-b2', aula: 8, num: 1, tipo: 'imagem',
+  instrucao: 'Listen and choose the best answer',
+  itens: [
+    { instrucao: 'Listen. What happened to the speaker?', ...q('I sent my first novel to twelve publishers, and every single one of them said no.', 'The book was rejected many times.', ['The book won a prize.', 'The book was never finished.'], 'menu_book') },
+    { instrucao: 'Listen. What kept the speaker going?', ...q("It wasn't talent that kept me going. It was pure stubbornness.", 'stubbornness', ['talent', 'money'], 'menu_book') },
+    { instrucao: 'Listen. How did the speaker lose the job?', ...q('I was working at a bank when they fired me, with almost no warning.', 'The speaker was fired suddenly.', ['The speaker retired.', 'The speaker quit happily.'], 'work') },
+    { instrucao: 'Listen. How did the speaker feel after losing the job?', ...q('For a few months, I had no plan at all, and I wondered if I had made a huge mistake.', 'lost and unsure', ['proud and confident', 'calm and relaxed'], 'work') },
+    { instrucao: 'Listen. What happened with the record label?', ...q('The label signed me in January and dropped me in April. Nobody told me why.', 'The singer was dropped without an explanation.', ['The singer became famous in April.', 'The singer refused to sign.'], 'mic') },
+    { instrucao: 'Listen. Where did the singer perform after that?', ...q('After that, I sang in tiny cafés, sometimes for only three or four people.', 'in tiny cafés', ['in big stadiums', 'on television'], 'mic') },
+    { instrucao: 'Listen. Why did the speaker cry?', ...q("At fifteen, I didn't make the school volleyball team. I went home and cried.", "The speaker didn't make the team.", ['The speaker lost a final.', 'The speaker hurt a knee.'], 'sports_volleyball') },
+    { instrucao: 'Listen. What did that failure become?', ...q('That failure became the reason I trained harder than anyone else.', 'a source of motivation', ['the end of the dream', 'a reason to quit'], 'sports_volleyball') },
+    { instrucao: 'Listen. How did success feel when it finally came?', ...q('When success finally came, it felt less like winning and more like relief.', 'like relief', ['like a party', 'like a surprise gift'], 'emoji_events') },
+    { instrucao: 'Listen. What does the speaker say about a breakthrough?', ...q("A breakthrough doesn't feel like a movie moment. It feels like relief mixed with disbelief.", "It isn't like a movie moment.", ['It is just like in the movies.', 'It never really happens.'], 'emoji_events') },
+    { instrucao: 'Listen. What does the speaker accept?', ...q("I can accept failure, but I can't accept not trying.", 'failure', ['not trying', 'giving up'], 'format_quote') },
+    { instrucao: 'Listen. What does the speaker love?', ...q('Some people hate obstacles. I actually love them, because they make me stronger.', 'obstacles', ['easy days', 'free time'], 'format_quote') },
+    { instrucao: A("engineer"), ...q('I worked as an engineer for six years.', 'an', ['a', 'the'], 'rule') },
+    { instrucao: A("rejection"), ...q('The rejection he got from that company changed his life.', 'The', ['A', 'An'], 'rule') },
+    { instrucao: A("sense of purpose"), ...q('She finally found a sense of purpose.', 'a', ['an', 'the'], 'rule') },
+    { instrucao: A("success"), ...q('The success I had at twenty was pure luck.', 'The', ['A', 'An'], 'rule') },
+    { instrucao: A("actor"), ...q('He was an actor before he became a director.', 'an', ['a', 'the'], 'rule') },
+    { instrucao: A("special kind"), ...q('It takes a special kind of courage to start again.', 'a', ['an', 'the'], 'rule') },
+    { instrucao: A("ambition"), ...q('The ambition she had as a child never went away.', 'The', ['An', 'A'], 'rule') },
+    { instrucao: A("best decision"), ...q('That was the best decision of my career.', 'the', ['a', 'an'], 'rule') },
+    { instrucao: 'Listen. Is the noun general or specific?', ...q('Resilience is something you build over time.', 'general (no article)', ['specific (the)', 'one of many (a)'], 'lightbulb') },
+    { instrucao: 'Listen. Is the noun general or specific?', ...q('The resilience she showed after the accident surprised everyone.', 'specific (the)', ['general (no article)', 'one of many (a)'], 'lightbulb') },
+    { instrucao: 'Listen. Is the noun general or specific?', ...q('Motivation comes and goes, but habits stay.', 'general (no article)', ['specific (the)', 'one of many (a)'], 'lightbulb') },
+    { instrucao: 'Listen. Is the noun general or specific?', ...q('The motivation behind his decision was never explained.', 'specific (the)', ['one of many (a)', 'general (no article)'], 'lightbulb') }
+  ]
+});
+</script>
+</body>
+</html>

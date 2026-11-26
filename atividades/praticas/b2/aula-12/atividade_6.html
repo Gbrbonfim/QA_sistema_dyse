@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 · Aula 13 · We look out for each other</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 · Class 13 · Escuta (All in the Same Boat)
+   Alinhado ao Grammar Point (pronomes recíprocos each other / one another; other / another /
+   the other / others), ao Vocabulary (look out for, rely on, back each other up, compete
+   with, hand over, get along) e ao Role-Play (empresa familiar: pizzaria, canal de YouTube,
+   barco de pesca). Conteúdo NOVO. 24 questões. */
+let n = 0;
+const q = (audioTexto, certa, iscas, icon) => {
+  const pos = n++ % 3;
+  const ns = iscas.slice(0, 2);
+  ns.splice(pos, 0, certa);
+  return { audioTexto, opcoes: ns.map(c => ({ label: c, icon })), certa: pos };
+};
+const E = 'Listen. What does the expression mean?';
+const R = 'Listen. Which role is the speaker describing?';
+DysePratica.iniciar({
+  course: 'ativ-b2', aula: 12, num: 6, tipo: 'imagem',
+  instrucao: 'Listen and choose the best answer',
+  itens: [
+    { instrucao: E, ...q('My older sister has always looked out for me.', 'protected and cared for me', ['looked through the window', 'ignored me'], 'family_restroom') },
+    { instrucao: E, ...q('You can always rely on my dad. He never lets you down.', 'trust and depend on him', ['argue with him', 'run away from him'], 'family_restroom') },
+    { instrucao: E, ...q('In a good team, everyone backs each other up when things get difficult.', 'support each other', ['leave each other', 'compete with each other'], 'family_restroom') },
+    { instrucao: E, ...q('My brother and I compete with each other to catch the most fish.', 'try to win against each other', ['help each other', 'avoid each other'], 'family_restroom') },
+    { instrucao: E, ...q('She was too tired, so she decided to hand over the responsibility to her cousin.', 'give it to someone else', ['keep it forever', 'forget about it'], 'family_restroom') },
+    { instrucao: E, ...q('My cousins get along well, even after an argument.', 'have a good relationship', ['fight all the time', 'never meet'], 'family_restroom') },
+    { instrucao: 'Listen. How many people are there?', ...q('The two sisters always help each other.', 'two people', ['three or more people', 'one person'], 'groups') },
+    { instrucao: 'Listen. How many people are there?', ...q('All the captains in the fleet compete with one another.', 'three or more people', ['two people', 'one person'], 'groups') },
+    { instrucao: 'Listen. Is it reflexive or reciprocal?', ...q('Mia and Leo looked at each other and laughed.', 'reciprocal: Mia looked at Leo, and Leo at Mia', ['reflexive: each one looked at a mirror', 'neither'], 'groups') },
+    { instrucao: 'Listen. Is it reflexive or reciprocal?', ...q('Mia and Leo looked at themselves in the mirror.', 'reflexive: each one looked at their own reflection', ['reciprocal: they looked at each other', 'neither'], 'groups') },
+    { instrucao: 'Listen. Which word do you hear?', ...q("There's always another storm coming.", 'another', ['the other', 'others'], 'hearing') },
+    { instrucao: 'Listen. Which word do you hear?', ...q('One brother drives the boat, and the other cooks.', 'the other', ['another', 'others'], 'hearing') },
+    { instrucao: 'Listen. Which word do you hear?', ...q('Some people love the sea; others hate it.', 'others', ['the other', 'another'], 'hearing') },
+    { instrucao: 'Listen. Which word do you hear?', ...q('Five boats are safe, but the others are still at sea.', 'the others', ['others', 'another'], 'hearing') },
+    { instrucao: 'Listen. Which word do you hear?', ...q('Every other captain went home early.', 'other', ['another', 'others'], 'hearing') },
+    { instrucao: R, ...q('I handle the money, the schedules and the orders, and I must stay calm when everything goes wrong.', 'the manager', ['the chef', 'the editor'], 'restaurant') },
+    { instrucao: R, ...q('I make the food and create new recipes, and I need to accept feedback without getting defensive.', 'the chef', ['the manager', 'front of house'], 'restaurant') },
+    { instrucao: R, ...q('I talk to customers all day and solve their complaints.', 'front of house', ['the chef', 'the strategist'], 'restaurant') },
+    { instrucao: R, ...q('I film and edit every video. Hours of work for a few minutes of content.', 'the editor', ['the face of the channel', 'the strategist'], 'smart_display') },
+    { instrucao: R, ...q('I appear on camera and talk to the audience. Strangers judge me all the time.', 'the face of the channel', ['the editor', 'the strategist'], 'smart_display') },
+    { instrucao: R, ...q('I plan the content, check the numbers and find trends.', 'the strategist', ['the editor', 'the face of the channel'], 'smart_display') },
+    { instrucao: R, ...q('I make the final decisions and I am responsible for everyone on the boat.', 'the captain', ['the greenhorn', 'the deck boss'], 'sailing') },
+    { instrucao: R, ...q('I manage the crew and give hard orders, even to my own family.', 'the deck boss', ['the greenhorn', 'the captain'], 'sailing') },
+    { instrucao: R, ...q("I'm learning the ropes and doing the hardest physical work. I need to prove myself.", 'the greenhorn', ['the captain', 'the deck boss'], 'sailing') }
+  ]
+});
+</script>
+</body>
+</html>

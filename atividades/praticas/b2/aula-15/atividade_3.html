@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 · Aula 15 · Catching up after five years</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 · Class 15 · Leitura (Review 1 — Classes 1-14)
+   Alinhado ao Speaking da revisão (daqui a 5 anos, metas, como a vida mudou, hábitos,
+   alguém em quem confiar, descrever um lugar, a maior mudança do ano) e a todo o conteúdo do
+   B2 (tempos verbais, futuro, comparativos fortes, artigos, quantificadores, recíprocos,
+   other, ordem dos adjetivos). Conteúdo NOVO: os ex-colegas Júlia e Caetano se reencontram.
+   20 questões: 12 de "próxima fala" + 8 de compreensão. */
+const D = [
+  ['Caetano', 'Júlia? I can\'t believe it! How long has it been?'],
+  ['Júlia', 'Five years, at least! You look great.'],
+  ['Caetano', 'Thanks! So, how different is your life now?'],
+  ['Júlia', 'Completely different. Five years ago, I was studying law.'],
+  ['Caetano', 'And now? Are you a lawyer?'],
+  ['Júlia', 'No! I was working at a law firm when I realised I hated it.'],
+  ['Caetano', 'Wow. What did you do?'],
+  ['Júlia', 'I quit and opened a little bakery with my sister.'],
+  ['Caetano', 'That takes a lot of determination.'],
+  ['Júlia', 'And resilience! We had very few customers at first.'],
+  ['Caetano', 'And now?'],
+  ['Júlia', "The bakery is far busier than we expected. People wait in line!"],
+  ['Caetano', 'So it is worth the hype?'],
+  ['Júlia', "Come and see! Our warm gooey cinnamon rolls are famous."],
+  ['Caetano', 'I will! Do you and your sister get along well?'],
+  ['Júlia', 'Mostly. We argue sometimes, but we always back each other up.'],
+  ['Caetano', 'And where do you see yourself five years from now?'],
+  ['Júlia', "I'm going to open another shop next year, so maybe three or four shops."],
+  ['Caetano', 'The more you tell me, the more impressed I am!'],
+  ['Júlia', 'Ha! Come on Saturday. The first coffee is on me.']
+];
+const lado = q => q === 'Caetano' ? 'a' : 'b';
+const prox = (k, opcoes, certa, traducao) => ({
+  chat: D.slice(0, k).map(([quem, texto]) => ({ quem, texto, lado: lado(quem) })),
+  quemProximo: D[k][0], ladoProximo: lado(D[k][0]), opcoes, certa, completa: D[k][1], traducao
+});
+DysePratica.iniciar({
+  course: 'ativ-b2', aula: 15, num: 3, tipo: 'escolha',
+  instrucao: 'Read the conversation and choose the next line',
+  itens: [
+    prox(1, ['Five years, at least! You look great.', 'Five years, at last! You look great.', 'Five year, at least! You look great.'], 0, 'Cinco anos, no mínimo! Você está ótimo.'),
+    prox(3, ['Completely different. Five years ago, I studied law since.', 'Completely different. Five years ago, I was studying law.', 'Completely different. Five years ago, I am studying law.'], 1, 'Totalmente diferente. Cinco anos atrás, eu estava estudando direito.'),
+    prox(5, ['No! I worked at a law firm when I was realising I hated it.', 'No! I was working at a law firm when I was realise I hated it.', 'No! I was working at a law firm when I realised I hated it.'], 2, 'Não! Eu estava trabalhando num escritório de advocacia quando percebi que odiava aquilo.'),
+    prox(7, ['I quit and opened a little bakery with my sister.', 'I quit and opened a bakery little with my sister.', 'I quitted and opened a little bakery with my sister.'], 0, 'Larguei e abri uma padariazinha com a minha irmã.'),
+    prox(9, ['And resilience! We had very little customers at first.', 'And resilience! We had very few customers at first.', 'And a resilience! We had very few customers at first.'], 1, 'E resiliência! A gente tinha pouquíssimos clientes no começo.'),
+    prox(11, ['The bakery is far busiest than we expected. People wait in line!', 'The bakery is far more busy that we expected. People wait in line!', 'The bakery is far busier than we expected. People wait in line!'], 2, 'A padaria está muito mais movimentada do que esperávamos. As pessoas fazem fila!'),
+    prox(13, ['Come and see! Our warm gooey cinnamon rolls are famous.', 'Come and see! Our cinnamon gooey warm rolls are famous.', 'Come and see! Our warm gooey cinnamons rolls are famous.'], 0, 'Venha ver! Nossos rolinhos de canela quentinhos e macios são famosos.'),
+    prox(14, ['I will! Do you and your sister get well along?', 'I will! Do you and your sister get along well?', 'I will! Does you and your sister get along well?'], 1, 'Vou! Você e sua irmã se dão bem?'),
+    prox(15, ['Mostly. We argue sometimes, but we always back ourselves each other up.', 'Mostly. We argue sometimes, but we always backs each other up.', 'Mostly. We argue sometimes, but we always back each other up.'], 2, 'Quase sempre. Às vezes brigamos, mas sempre nos apoiamos.'),
+    prox(16, ['And where do you see yourself five years from now?', 'And where do you see you five years from now?', 'And where you see yourself five years from now?'], 0, 'E onde você se vê daqui a cinco anos?'),
+    prox(17, ["I'm going to open other shop next year, so maybe three or four shops.", "I'm going to open another shop next year, so maybe three or four shops.", "I'm going to open another shops next year, so maybe three or four shops."], 1, 'Vou abrir mais uma loja ano que vem, então talvez três ou quatro lojas.'),
+    prox(18, ['The more you tell me, the most impressed I am!', 'More you tell me, more impressed I am!', 'The more you tell me, the more impressed I am!'], 2, 'Quanto mais você me conta, mais impressionado eu fico!'),
+    { instrucao: 'How long has it been since they last met?', frase: '___', opcoes: ['At least five years.', 'One year.', 'Ten years.'], certa: 0, traducao: 'Pelo menos cinco anos.' },
+    { instrucao: 'What was Júlia doing five years ago?', frase: '___', opcoes: ['Running a bakery.', 'Studying law.', 'Living abroad.'], certa: 1, traducao: 'Estudando direito.' },
+    { instrucao: 'What happened while she was working at the law firm?', frase: '___', opcoes: ['She got a promotion.', 'She met her husband.', 'She realised she hated it.'], certa: 2, traducao: 'Ela percebeu que odiava aquilo.' },
+    { instrucao: 'Who did she open the bakery with?', frase: '___', opcoes: ['Her sister.', 'Caetano.', 'Her mother.'], certa: 0, traducao: 'Com a irmã.' },
+    { instrucao: 'How was the bakery at first?', frase: '___', opcoes: ['Always full.', 'It had very few customers.', 'It was closed.'], certa: 1, traducao: 'Tinha pouquíssimos clientes.' },
+    { instrucao: 'What is the bakery famous for?', frase: '___', opcoes: ['Its coffee.', 'Its bread.', 'Its warm gooey cinnamon rolls.'], certa: 2, traducao: 'Pelos rolinhos de canela quentinhos e macios.' },
+    { instrucao: 'How do the sisters deal with problems?', frase: '___', opcoes: ['They back each other up.', 'They never talk.', 'They call a lawyer.'], certa: 0, traducao: 'Elas se apoiam.' },
+    { instrucao: 'What is Júlia\'s plan for next year?', frase: '___', opcoes: ['To close the bakery.', 'To open another shop.', 'To go back to law.'], certa: 1, traducao: 'Abrir mais uma loja.' }
+  ]
+});
+</script>
+</body>
+</html>

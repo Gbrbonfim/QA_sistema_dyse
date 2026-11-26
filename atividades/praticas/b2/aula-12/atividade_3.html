@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 · Aula 12 · Mayday on the Northern Star</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 · Class 12 · Leitura (All in the Same Boat)
+   Alinhado ao Vocabulary (crew roles, crab pots, offload, capsize, Dutch Harbor), ao Reading
+   (onda gigante, capitão no limite, passar o comando ao irmão, zona proibida) e ao Talking
+   Point (trabalhar com irmãos, empresa familiar). Conteúdo NOVO: barco e personagens
+   inventados — a capitã Rosa e o irmão Diego conversam pelo rádio.
+   20 questões: 12 de "próxima fala" + 8 de compreensão. */
+const D = [
+  ['Diego', 'Rosa, are you OK? I heard a wave hit the Northern Star.'],
+  ['Rosa', 'A rogue wave slammed into us. Two deckhands are hurt.'],
+  ['Diego', 'Is it serious?'],
+  ['Rosa', 'One of them is fine. The other has a broken arm.'],
+  ['Diego', 'And you? You sound exhausted.'],
+  ['Rosa', "Honestly, I'm running on empty. I haven't slept in two days."],
+  ['Diego', 'Then you need to step back. Let me take over.'],
+  ['Rosa', "I hate asking for help, but I can't drive the boat safely like this."],
+  ['Diego', "It isn't weakness, Rosa. Knowing your limits is what good captains do."],
+  ['Rosa', "Thanks. I can feel myself making bad decisions."],
+  ['Diego', "I'll be there in an hour. Is there anything else I should know?"],
+  ['Rosa', 'Yes. I set twenty pots near the restricted zone yesterday.'],
+  ['Diego', 'Near it or inside it? That could cost the whole crew.'],
+  ['Rosa', "I'm not sure. I was too tired to check."],
+  ['Diego', "Don't worry. We'll sort it out together, like always."],
+  ['Rosa', "You've always looked out for me, little brother."],
+  ['Diego', 'And you taught me everything about this boat.'],
+  ['Rosa', 'When this season ends, I want to offload the crab and sleep for a week.'],
+  ['Diego', 'Deal. But first, let me get you and the crew home safely.'],
+  ['Rosa', "OK, captain. The Northern Star is all yours."]
+];
+const lado = q => q === 'Diego' ? 'a' : 'b';
+const prox = (k, opcoes, certa, traducao) => ({
+  chat: D.slice(0, k).map(([quem, texto]) => ({ quem, texto, lado: lado(quem) })),
+  quemProximo: D[k][0], ladoProximo: lado(D[k][0]), opcoes, certa, completa: D[k][1], traducao
+});
+DysePratica.iniciar({
+  course: 'ativ-b2', aula: 12, num: 3, tipo: 'escolha',
+  instrucao: 'Read the conversation and choose the next line',
+  itens: [
+    prox(1, ['A rogue wave slammed into us. Two deckhands are hurt.', 'A rogue wave slam into us. Two deckhands are hurt.', 'A rogue wave slammed into us. Two deckhand are hurt.'], 0, 'Uma onda gigante nos atingiu. Dois marinheiros estão feridos.'),
+    prox(3, ['One of them is fine. Another has a broken arm.', 'One of them is fine. The other has a broken arm.', 'One of them is fine. The other have a broken arm.'], 1, 'Um deles está bem. O outro está com o braço quebrado.'),
+    prox(5, ["Honestly, I'm running in empty. I haven't slept in two days.", "Honestly, I'm running on empty. I didn't sleep in two days ago.", "Honestly, I'm running on empty. I haven't slept in two days."], 2, 'Sinceramente, estou esgotada. Não durmo há dois dias.'),
+    prox(6, ['Then you need to step back. Let me take over.', 'Then you need step back. Let me take over.', 'Then you need to step back. Let me to take over.'], 0, 'Então você precisa se afastar. Deixa eu assumir.'),
+    prox(7, ["I hate asking for help, but I can't drive the boat safe like this.", "I hate asking for help, but I can't drive the boat safely like this.", "I hate ask for help, but I can't drive the boat safely like this."], 1, 'Odeio pedir ajuda, mas não consigo pilotar o barco com segurança assim.'),
+    prox(9, ['Thanks. I can feel me making bad decisions.', 'Thanks. I can feel myself make bad decisions yesterday.', 'Thanks. I can feel myself making bad decisions.'], 2, 'Obrigada. Sinto que estou tomando decisões ruins.'),
+    prox(10, ["I'll be there in an hour. Is there anything else I should know?", "I'll be there in a hour. Is there anything else I should know?", "I'll be there in an hour. Is there anything other I should know?"], 0, 'Chego aí em uma hora. Tem mais alguma coisa que eu deveria saber?'),
+    prox(11, ['Yes. I set twenty pot near the restricted zone yesterday.', 'Yes. I set twenty pots near the restricted zone yesterday.', 'Yes. I setted twenty pots near the restricted zone yesterday.'], 1, 'Sim. Coloquei vinte armadilhas perto da zona proibida ontem.'),
+    prox(14, ["Don't worry. We'll sort out it together, like always.", "Don't worry. We'll sort it together out, like always.", "Don't worry. We'll sort it out together, like always."], 2, 'Não se preocupe. A gente resolve isso juntos, como sempre.'),
+    prox(15, ["You've always looked out for me, little brother.", "You've always looked out to me, little brother.", "You always looked out for myself, little brother."], 0, 'Você sempre cuidou de mim, irmãozinho.'),
+    prox(17, ['When this season ends, I want offload the crab and sleep for a week.', 'When this season ends, I want to offload the crab and sleep for a week.', 'When this season will end, I want to offload the crab and sleep for a week.'], 1, 'Quando esta temporada acabar, quero descarregar o caranguejo e dormir por uma semana.'),
+    prox(18, ['Deal. But first, let me get you and the crew home safe and safely.', 'Deal. But first, let me getting you and the crew home safely.', 'Deal. But first, let me get you and the crew home safely.'], 2, 'Combinado. Mas antes, deixa eu levar você e a tripulação para casa em segurança.'),
+    { instrucao: 'What hit the Northern Star?', frase: '___', opcoes: ['A rogue wave.', 'Another boat.', 'A rock.'], certa: 0, traducao: 'Uma onda gigante.' },
+    { instrucao: 'How many deckhands are hurt?', frase: '___', opcoes: ['One.', 'Two.', 'Twenty.'], certa: 1, traducao: 'Dois.' },
+    { instrucao: 'Why can\'t Rosa drive the boat safely?', frase: '___', opcoes: ['The engine is broken.', 'She has a broken arm.', 'She has not slept in two days.'], certa: 2, traducao: 'Ela não dorme há dois dias.' },
+    { instrucao: 'What does Diego offer to do?', frase: '___', opcoes: ['Take over the boat.', 'Call the police.', 'Buy a new boat.'], certa: 0, traducao: 'Assumir o barco.' },
+    { instrucao: 'How does Diego see Rosa\'s decision?', frase: '___', opcoes: ['As weakness.', 'As what good captains do.', 'As a big mistake.'], certa: 1, traducao: 'Como algo que bons capitães fazem.' },
+    { instrucao: 'What is the problem with the pots?', frase: '___', opcoes: ['They are broken.', 'They are empty.', 'They may be in the restricted zone.'], certa: 2, traducao: 'Podem estar na zona proibida.' },
+    { instrucao: 'What is the relationship between Rosa and Diego?', frase: '___', opcoes: ['Sister and brother.', 'Mother and son.', 'Friends.'], certa: 0, traducao: 'Irmã e irmão.' },
+    { instrucao: 'What does Rosa want to do when the season ends?', frase: '___', opcoes: ['Buy more pots.', 'Offload the crab and sleep for a week.', 'Sell the boat.'], certa: 1, traducao: 'Descarregar o caranguejo e dormir por uma semana.' }
+  ]
+});
+</script>
+</body>
+</html>

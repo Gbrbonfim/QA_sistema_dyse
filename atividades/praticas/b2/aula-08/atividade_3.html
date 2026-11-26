@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 · Aula 8 · Rejected again?</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 · Class 08 · Leitura (Before They Made It)
+   Alinhado ao Reading (rejeição, teimosia, recomeço, "relief mixed with disbelief"), ao
+   Talking Point (sonho x carreira segura; o fracasso é necessário?) e ao Grammar Point
+   (artigos com substantivos abstratos). Conteúdo NOVO: Bia levou um "não" de uma editora e
+   conversa com o amigo Leo. 20 questões: 12 de "próxima fala" + 8 de compreensão. */
+const D = [
+  ['Leo', 'Hey, Bia. You look upset. What happened?'],
+  ['Bia', 'Another publisher rejected my book. That makes eight.'],
+  ['Leo', "Eight? That's tough. But you know J.K. Rowling was rejected twelve times, right?"],
+  ['Bia', "I know, but right now I'm not feeling like J.K. Rowling."],
+  ['Leo', 'Did they explain why they said no?'],
+  ['Bia', 'Not really. Just a polite email saying it was not the right fit.'],
+  ['Leo', "Honestly, that says more about them than about the book."],
+  ['Bia', "Maybe. Sometimes I think I should just get a safe job as an accountant."],
+  ['Leo', 'Would that really make you happy?'],
+  ['Bia', 'No. Writing is the only thing I can imagine doing.'],
+  ['Leo', "Then the answer is simple. You keep sending it."],
+  ['Bia', "It's not about talent anymore. It's about stubbornness."],
+  ['Leo', 'Exactly. Success usually comes after a lot of rejection.'],
+  ['Bia', 'The rejection I got today really hurt, though.'],
+  ['Leo', "Of course it did. But that pain can become the reason you work harder."],
+  ['Bia', "You sound like a motivational speaker!"],
+  ['Leo', "Ha! I'm just a friend who believes in you."],
+  ['Bia', 'Thanks, Leo. I needed to hear that.'],
+  ['Leo', 'So, which publisher are you sending it to next?'],
+  ['Bia', "A small one in Porto Alegre. Fingers crossed!"]
+];
+const lado = q => q === 'Leo' ? 'a' : 'b';
+const prox = (k, opcoes, certa, traducao) => ({
+  chat: D.slice(0, k).map(([quem, texto]) => ({ quem, texto, lado: lado(quem) })),
+  quemProximo: D[k][0], ladoProximo: lado(D[k][0]), opcoes, certa, completa: D[k][1], traducao
+});
+DysePratica.iniciar({
+  course: 'ativ-b2', aula: 8, num: 3, tipo: 'escolha',
+  instrucao: 'Read the conversation and choose the next line',
+  itens: [
+    prox(1, ['Another publisher rejected my book. That makes eight.', 'Another publisher rejected the my book. That makes eight.', 'Another publisher rejects my book yesterday. That makes eight.'], 0, 'Mais uma editora recusou meu livro. Já são oito.'),
+    prox(2, ["Eight? That's tough. But you know J.K. Rowling was rejected twelve time, right?", "Eight? That's tough. But you know J.K. Rowling was rejected twelve times, right?", "Eight? That's tough. But you know J.K. Rowling rejected twelve times, right?"], 1, 'Oito? Que difícil. Mas você sabe que a J.K. Rowling foi recusada doze vezes, né?'),
+    prox(4, ['Did they explained why they said no?', 'Do they explain why they said no yesterday?', 'Did they explain why they said no?'], 2, 'Eles explicaram por que disseram não?'),
+    prox(5, ['Not really. Just a polite email saying it was not the right fit.', 'Not really. Just an polite email saying it was not the right fit.', 'Not really. Just a polite email saying it was not a right fit for the.'], 0, 'Na verdade, não. Só um e-mail educado dizendo que não era o perfil deles.'),
+    prox(7, ['Maybe. Sometimes I think I should just get a safe job as a accountant.', 'Maybe. Sometimes I think I should just get a safe job as an accountant.', 'Maybe. Sometimes I think I should just get the safe job as accountant.'], 1, 'Talvez. Às vezes acho que devia arranjar um emprego seguro de contadora.'),
+    prox(9, ['No. Writing is a only thing I can imagine doing.', 'No. The writing is the only thing I can imagine to do.', 'No. Writing is the only thing I can imagine doing.'], 2, 'Não. Escrever é a única coisa que consigo me imaginar fazendo.'),
+    prox(11, ["It's not about talent anymore. It's about stubbornness.", "It's not about the talent anymore. It's about a stubbornness.", "It's not about talent anymore. It's about an stubbornness."], 0, 'Não é mais questão de talento. É questão de teimosia.'),
+    prox(12, ['Exactly. The success usually comes after a lot of rejection.', 'Exactly. Success usually comes after a lot of rejection.', 'Exactly. Success usually come after a lot of rejection.'], 1, 'Exatamente. O sucesso geralmente vem depois de muita rejeição.'),
+    prox(13, ['A rejection I got today really hurt, though.', 'The rejection I get today really hurt, though.', 'The rejection I got today really hurt, though.'], 2, 'Mas a rejeição que recebi hoje doeu de verdade.'),
+    prox(14, ['Of course it did. But that pain can become the reason you work harder.', 'Of course it did. But that pain can become a reason you work hardest.', 'Of course it does. But that pain can becomes the reason you work harder.'], 0, 'Claro que doeu. Mas essa dor pode virar o motivo de você trabalhar mais.'),
+    prox(16, ["Ha! I'm just friend who believes in you.", "Ha! I'm just a friend who believes in you.", "Ha! I'm just a friend who believe in you."], 1, 'Ha! Sou só um amigo que acredita em você.'),
+    prox(18, ['So, which publisher are you send it to next?', 'So, which publisher you are sending it to next?', 'So, which publisher are you sending it to next?'], 2, 'E aí, para qual editora você vai mandar agora?'),
+    { instrucao: 'How many publishers have rejected Bia\'s book?', frase: '___', opcoes: ['Eight.', 'Twelve.', 'Two.'], certa: 0, traducao: 'Oito.' },
+    { instrucao: 'How did the publisher say no?', frase: '___', opcoes: ['By phone.', 'In a polite email.', 'In a meeting.'], certa: 1, traducao: 'Num e-mail educado.' },
+    { instrucao: 'Which "safe job" does Bia think about?', frase: '___', opcoes: ['Teacher.', 'Engineer.', 'Accountant.'], certa: 2, traducao: 'Contadora.' },
+    { instrucao: 'Why doesn\'t Bia want a safe job?', frase: '___', opcoes: ['Writing is the only thing she can imagine doing.', 'Safe jobs pay too little.', 'She already has a job.'], certa: 0, traducao: 'Escrever é a única coisa que ela consegue se imaginar fazendo.' },
+    { instrucao: 'According to Bia, what matters now?', frase: '___', opcoes: ['Talent.', 'Stubbornness.', 'Luck.'], certa: 1, traducao: 'Teimosia.' },
+    { instrucao: 'What does Leo say about success?', frase: '___', opcoes: ['It comes quickly to talented people.', 'It depends only on luck.', 'It usually comes after a lot of rejection.'], certa: 2, traducao: 'Geralmente vem depois de muita rejeição.' },
+    { instrucao: 'What can the pain of rejection become, according to Leo?', frase: '___', opcoes: ['A reason to work harder.', 'A reason to quit.', 'A good story for a book.'], certa: 0, traducao: 'Um motivo para trabalhar mais.' },
+    { instrucao: 'Where will Bia send her book next?', frase: '___', opcoes: ['To a big publisher in London.', 'To a small publisher in Porto Alegre.', 'To J.K. Rowling.'], certa: 1, traducao: 'Para uma editora pequena em Porto Alegre.' }
+  ]
+});
+</script>
+</body>
+</html>
