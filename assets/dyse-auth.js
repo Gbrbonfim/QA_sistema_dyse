@@ -3647,7 +3647,7 @@ async function dyseDeleteDescontoProfessor(id){
    Speaking Club / bônus de coordenação / retroativo. Vigência por mês:
    mes_inicio até mes_fim (null = todo mês até encerrar). Meses no formato
    'YYYY-MM-01', então comparar como string já ordena certo. */
-const DYSE_EXTRA_TIPO_LABELS = { speaking_club: 'Speaking Club', bonus_coordenadora: 'Bônus coordenadora', pagamento_retroativo: 'Pagamento retroativo' };
+const DYSE_EXTRA_TIPO_LABELS = { speaking_club: 'Speaking Club', bonus_coordenadora: 'Bônus coordenadora', pagamento_retroativo: 'Pagamento retroativo', outro: 'Outros' };
 
 function dyseExtraVigenteNoMes(extra, mes){
   const ini = String(extra.mes_inicio || '').slice(0, 10);

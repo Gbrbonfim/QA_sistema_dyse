@@ -4363,7 +4363,7 @@ on conflict (materia_slug, numero) do nothing;
 create table if not exists public.extras_professor (
   id bigint generated always as identity primary key,
   professor_id uuid not null references auth.users(id) on delete cascade,
-  tipo text not null check (tipo in ('speaking_club','bonus_coordenadora','pagamento_retroativo')),
+  tipo text not null check (tipo in ('speaking_club','bonus_coordenadora','pagamento_retroativo','outro')),
   valor numeric(10,2) not null check (valor >= 0),
   descricao text,
   mes_inicio date not null,
@@ -5396,3 +5396,10 @@ as $$
 $$;
 revoke all on function public.aluno_acessos(uuid) from public, anon;
 grant execute on function public.aluno_acessos(uuid) to authenticated;
+
+-- ======================================================================
+-- 45) PAGAMENTOS EXTRAS — tipo "Outros" (seção 34). Idempotente.
+-- ======================================================================
+alter table public.extras_professor drop constraint if exists extras_professor_tipo_check;
+alter table public.extras_professor add constraint extras_professor_tipo_check
+  check (tipo in ('speaking_club','bonus_coordenadora','pagamento_retroativo','outro'));
