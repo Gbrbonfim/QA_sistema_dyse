@@ -5129,9 +5129,12 @@ body.dyse-modal-open{overflow:hidden;}
         '<div class="gestao-field"><label>Professor responsável</label><select id="finProfessor">' + professorOptions + '</select></div>' +
         '<div class="gestao-field"><label>Valor mensal pago pelo aluno (R$)</label><input type="number" step="0.01" min="0" id="finValorAluno" value="' + (aberto ? aberto.valor_mensal_aluno : '') + '" required></div>' +
         '<div class="gestao-field" id="finValorCustomWrap" style="display:' + (mostraValorCustom ? 'block' : 'none') + ';"><label>Valor pago ao professor (modalidade personalizada)</label><input type="number" step="0.01" min="0" id="finValorProfessorCustom" value="' + (aberto && aberto.valor_professor_customizado != null ? aberto.valor_professor_customizado : '') + '"></div>' +
-        '<div class="gestao-field"><label>Situação</label><select id="finSituacao">' +
+        '<div class="gestao-field"><label>Situação</label><select id="finSituacao" onchange="onFinSituacaoChange()">' +
           ['ativo','pausado','cancelado','encerrado'].map(s => '<option value="' + s + '"' + (aberto && aberto.situacao === s ? ' selected' : '') + '>' + capitalize(s) + '</option>').join('') +
         '</select></div>' +
+        '<div class="gestao-field" id="finDataCancelamentoWrap" style="display:' + (situacaoEhSaida(aberto && aberto.situacao) ? 'block' : 'none') + ';"><label>Data de cancelamento</label>' +
+          '<input type="date" id="finDataCancelamento" max="' + dyseHoje() + '" value="' + dataCancelamentoAtual(historico, aberto) + '"></div>' +
+        '<p class="gestao-hint" id="finDataCancelamentoHint" style="display:' + (situacaoEhSaida(aberto && aberto.situacao) ? 'block' : 'none') + ';">O professor recebe proporcionalmente as aulas da turma até o dia anterior a esta data.</p>' +
         '<div class="gestao-field"><label>Data de início com o professor</label><input type="date" id="finDataInicio" value="' + (aberto ? aberto.data_inicio : dyseHoje()) + '" oninput="onFinParcelasChange()"></div>' +
         '<div class="gestao-field"><label>Quantidade de parcelas (meses que o professor recebe)</label><input type="number" step="1" min="1" id="finParcelas" placeholder="Deixe em branco pra sem prazo definido" value="' + (aberto && aberto.quantidade_parcelas ? aberto.quantidade_parcelas : '') + '" oninput="onFinParcelasChange()"></div>' +
         '<p class="gestao-hint" id="finParcelasHint">' + finParcelasHintTexto(aberto) + '</p>' +
@@ -5183,6 +5186,27 @@ body.dyse-modal-open{overflow:hidden;}
       : '<p class="report-line" style="opacity:.6;">Nenhuma observação registrada ainda.</p>';
   }
 
+  function situacaoEhSaida(s){ return s === 'cancelado' || s === 'encerrado'; }
+
+  /* Data de cancelamento já registrada = dia seguinte ao fim do período
+     anterior ao cancelado aberto (é como dyseSetAlunoFinanceiro grava). */
+  function dataCancelamentoAtual(historico, aberto){
+    if(!aberto || !situacaoEhSaida(aberto.situacao)) return '';
+    const anterior = historico.find(h => h.data_fim && h.id !== aberto.id && dyseSituacaoGeraMensalidade(h.situacao));
+    if(!anterior) return '';
+    const [y, m, d] = anterior.data_fim.split('-').map(Number);
+    return new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10);
+  }
+
+  function onFinSituacaoChange(){
+    const saida = situacaoEhSaida(document.getElementById('finSituacao').value);
+    document.getElementById('finDataCancelamentoWrap').style.display = saida ? 'block' : 'none';
+    document.getElementById('finDataCancelamentoHint').style.display = saida ? 'block' : 'none';
+    const input = document.getElementById('finDataCancelamento');
+    input.required = saida;
+    if(saida && !input.value) input.value = dyseHoje();
+  }
+
   function onFinModalidadeChange(){
     const sel = document.getElementById('finModalidade');
     const modalidade = MODALIDADES.find(m => m.id === sel.value);
@@ -5222,6 +5246,9 @@ body.dyse-modal-open{overflow:hidden;}
       contrato_fim: document.getElementById('finContratoFim').value || null,
       observacao: document.getElementById('finObservacao').value.trim() || null
     };
+    const dataCancelamento = situacaoEhSaida(situacao) ? (document.getElementById('finDataCancelamento').value || null) : null;
+    if(situacaoEhSaida(situacao) && !dataCancelamento){ alert('Informe a data de cancelamento.'); return false; }
+    campos.data_cancelamento = dataCancelamento;
     const { error } = await dyseSetAlunoFinanceiro(CURRENT_ALUNO_FIN_ID, campos);
     if(error){ alert('Não foi possível salvar: ' + error.message); return false; }
 
@@ -5240,6 +5267,15 @@ body.dyse-modal-open{overflow:hidden;}
     STUDENTS = await dyseListProfilesByRole('student');
     ALUNO_FIN_HISTORICO = await dyseListAlunoFinanceiroHistorico();
     await dyseGerarMensalidadesDoMes(dyseMesCompetencia()); // reflete o vínculo novo no mês corrente na hora, sem esperar a gestão abrir Pagamentos/Relatório
+    // Cancelamento com data num mês anterior: recalcula também os meses entre
+    // ele e o atual (mês já fechado é ignorado por dyseGerarMensalidadesDoMes).
+    if(dataCancelamento){
+      for(let m = dataCancelamento.slice(0, 7) + '-01'; m < dyseMesCompetencia(); ){
+        await dyseGerarMensalidadesDoMes(m);
+        const [y, mm] = m.split('-').map(Number);
+        m = (mm === 12 ? (y + 1) + '-01' : y + '-' + String(mm + 1).padStart(2, '0')) + '-01';
+      }
+    }
     renderAlunoFinModalBody();
     renderAlunoFinObsList();
     renderAlunosTable();

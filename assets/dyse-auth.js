@@ -1435,6 +1435,40 @@ async function dyseSetAlunoFinanceiro(alunoId, campos){
     aberto.situacao !== situacaoNova
   );
 
+  /* Data de cancelamento (cancelado/encerrado): o período que deixa de gerar
+     pagamento fecha no dia ANTERIOR a ela e o período cancelado começa nela —
+     o rateio do professor (fatorProporcionalPeriodo) conta as aulas até
+     data_fim. Sem a data, mantém o comportamento antigo (fecha ontem). */
+  const ehSaida = situacaoNova === 'cancelado' || situacaoNova === 'encerrado';
+  const dataCancelamento = ehSaida ? (campos.data_cancelamento || null) : null;
+  const diaAnterior = (iso) => {
+    const [y, m, d] = iso.split('-').map(Number);
+    return new Date(Date.UTC(y, m - 1, d - 1)).toISOString().slice(0, 10);
+  };
+  // Já estava cancelado/encerrado: a data se refere ao fim do período ANTERIOR
+  // (o que gerava pagamento), não ao período de saída aberto.
+  const jaEstavaFora = !!aberto && (aberto.situacao === 'cancelado' || aberto.situacao === 'encerrado');
+  if(dataCancelamento){
+    if(dataCancelamento > dyseHoje()) return { error: { message: 'A data de cancelamento não pode ser no futuro.' } };
+    // Período que "termina" com o cancelamento: o aberto (se está saindo agora)
+    // ou o anterior a ele (se já estava cancelado e a data está sendo corrigida).
+    const periodoQueFecha = (aberto && !jaEstavaFora)
+      ? aberto
+      : historico.filter(h => h.data_fim && (!aberto || h.id !== aberto.id) && dyseSituacaoGeraMensalidade(h.situacao))[0] || null;
+    if(periodoQueFecha && dataCancelamento < periodoQueFecha.data_inicio){
+      return { error: { message: 'A data de cancelamento não pode ser antes do início do vínculo (' + periodoQueFecha.data_inicio.split('-').reverse().join('/') + ').' } };
+    }
+    if(jaEstavaFora && periodoQueFecha && periodoQueFecha.data_fim !== diaAnterior(dataCancelamento)){
+      const { error: fixError } = await sb
+        .from('aluno_financeiro_historico')
+        .update({ data_fim: diaAnterior(dataCancelamento) })
+        .eq('id', periodoQueFecha.id);
+      if(fixError) return { error: fixError };
+      await dyseLogAlunoFinanceiroEvento(alunoId, aberto.id, 'Data de cancelamento ajustada para ' + dataCancelamento.split('-').reverse().join('/') + '.', userId);
+    }
+    campos = Object.assign({}, campos, { data_inicio: dataCancelamento });
+  }
+
   if(aberto && !abreNovoPeriodo){
     const { error } = await sb
       .from('aluno_financeiro_historico')
@@ -1456,11 +1490,9 @@ async function dyseSetAlunoFinanceiro(alunoId, campos){
   }
 
   if(aberto && abreNovoPeriodo){
-    const ontem = new Date();
-    ontem.setDate(ontem.getDate() - 1);
     const { error: closeError } = await sb
       .from('aluno_financeiro_historico')
-      .update({ data_fim: ontem.toISOString().slice(0, 10) })
+      .update({ data_fim: diaAnterior((dataCancelamento && !jaEstavaFora) ? dataCancelamento : dyseHoje()) })
       .eq('id', aberto.id);
     if(closeError) return { error: closeError };
   }
@@ -1490,7 +1522,8 @@ async function dyseSetAlunoFinanceiro(alunoId, campos){
       await dyseLogAlunoFinanceiroEvento(
         alunoId,
         data ? data.id : null,
-        'Situação alterada de "' + situacaoAnterior + '" para "' + situacaoNova + '".',
+        'Situação alterada de "' + situacaoAnterior + '" para "' + situacaoNova + '"' +
+          (dataCancelamento ? ' em ' + dataCancelamento.split('-').reverse().join('/') : '') + '.',
         userId
       );
       if(situacaoNova === 'pausado'){
