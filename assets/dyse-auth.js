@@ -1250,6 +1250,27 @@ async function dyseCreateNivelAula(materiaSlug, numero, topico, materialUrl){
   return { data, error };
 }
 
+/* Material extra: inserir no número N quando ele já existe empurra N, N+1...
+   uma posição pra baixo (1-a 2-b 3-c + "1-E" = 1-E 2-a 3-b 4-c). Renumera do
+   maior pro menor, um por vez, pra nunca bater na unique (materia_slug, numero).
+   As ligações por turma (turma_aula_material) usam o id do item, não o número,
+   então links/ativo/ministrada de cada item acompanham o item. Só pra material
+   extra: nos níveis o número da aula amarra atividades e Registro de Classe. */
+async function dyseInserirItemMaterialExtra(materiaSlug, numero, topico, materialUrl){
+  const { data: seguintes, error: listError } = await sb
+    .from('nivel_aulas')
+    .select('id, numero')
+    .eq('materia_slug', materiaSlug)
+    .gte('numero', numero)
+    .order('numero', { ascending: false });
+  if(listError) return { error: listError };
+  for(const item of (seguintes || [])){
+    const { error } = await sb.from('nivel_aulas').update({ numero: item.numero + 1 }).eq('id', item.id);
+    if(error){ dyseLimparCacheNivelAulas(); return { error }; }
+  }
+  return dyseCreateNivelAula(materiaSlug, numero, topico, materialUrl);
+}
+
 /* ---------- [Gestão] criar um MATERIAL EXTRA ----------
    Material extra (ex: "Material Black Friday") é uma matéria com itens
    numerados (nivel_aulas: título + link do slide), igual a um nível — mesma

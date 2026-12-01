@@ -2783,14 +2783,26 @@ body.dyse-modal-open{overflow:hidden;}
     const topico = topicoInput.value.trim();
     const msg = document.getElementById('curriculoAddMsg');
     if(!numero || !topico) return false;
-    const { data, error } = await dyseCreateNivelAula(slug, numero, topico, urlInput.value.trim() || null);
-    if(error){
-      msg.textContent = 'Não foi possível adicionar: ' + error.message;
+    const materia = MATERIAS.find(x => x.slug === slug) || {};
+    const extra = !!materia.sem_registro;
+    const jaExiste = (CURRICULO_AULAS_CACHE[slug] || []).some(a => a.numero === numero);
+    if(jaExiste && !extra){
+      msg.textContent = 'Já existe uma aula com o número ' + numero + '. Escolha outro número.';
       msg.style.color = 'var(--bad)';
       return false;
     }
-    (CURRICULO_AULAS_CACHE[slug] = CURRICULO_AULAS_CACHE[slug] || []).push(data);
-    CURRICULO_AULAS_CACHE[slug].sort((a, b) => a.numero - b.numero);
+    const url = urlInput.value.trim() || null;
+    const { error } = extra
+      ? await dyseInserirItemMaterialExtra(slug, numero, topico, url)
+      : await dyseCreateNivelAula(slug, numero, topico, url);
+    if(error){
+      console.error('Adicionar item de material', error);
+      msg.textContent = 'Não foi possível adicionar. Tente de novo.';
+      msg.style.color = 'var(--bad)';
+      return false;
+    }
+    // Recarrega do banco: no material extra os números dos itens seguintes mudaram.
+    CURRICULO_AULAS_CACHE[slug] = await dyseListNivelAulas(slug, true);
     renderCurriculoModalBody(slug);
     return false;
   }
