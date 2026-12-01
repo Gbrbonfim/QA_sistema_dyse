@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 · Aula 4 · Correct the mistakes</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 · Class 04 · Gramática (The Art of Not Giving Up)
+   Alinhado ao Vocabulary: Progress And Effort (get, nail, hit, make, keep, put in) e ao
+   Grammar Point (Correct the mistakes / Make sentences: present perfect simple x
+   continuous, for/since, verbos de estado). Conteúdo NOVO. 24 questões. */
+const C = 'Choose the correct sentence';
+const S = 'Make the sentence (use the present perfect continuous if possible): ';
+DysePratica.iniciar({
+  course: 'ativ-b2', aula: 3, num: 10, tipo: 'escolha',
+  instrucao: 'Choose the right answer',
+  itens: [
+    { frase: 'You just have to ___ at it.', opcoes: ['keep', 'make', 'put'], certa: 0, traducao: 'Você só precisa continuar firme.' },
+    { frase: "I'm starting to ___ the hang of it.", opcoes: ['make', 'get', 'put'], certa: 1, traducao: 'Estou começando a pegar o jeito.' },
+    { frase: 'If you want results, you need to ___ in the hours.', opcoes: ['keep', 'make', 'put'], certa: 2, traducao: 'Se você quer resultados, precisa dedicar as horas.' },
+    { frase: "I've finally ___ my presentation. Everyone loved it!", opcoes: ['nailed', 'hit', 'kept'], certa: 0, traducao: 'Finalmente arrasei na minha apresentação. Todo mundo amou!' },
+    { frase: "I'm finally ___ progress with my Italian.", opcoes: ['doing', 'making', 'getting'], certa: 1, traducao: 'Finalmente estou progredindo no meu italiano.' },
+    { frase: 'For months, I ___ a plateau and nothing changed.', opcoes: ['made', 'got', 'hit'], certa: 2, traducao: 'Por meses, eu estagnei e nada mudou.' },
+    { frase: 'Have you ever ___ a plateau with your English?', opcoes: ['hit', 'put', 'kept'], certa: 0, traducao: 'Você já estagnou no seu inglês?' },
+    { frase: "She's been ___ in the hours at the gym.", opcoes: ['making', 'putting', 'getting'], certa: 1, traducao: 'Ela vem dedicando muitas horas na academia.' },
+    { frase: 'It took me a week to ___ the hang of the new software.', opcoes: ['make', 'put', 'get'], certa: 2, traducao: 'Levei uma semana para pegar o jeito do programa novo.' },
+    { instrucao: 'Which sentence means "I am getting better"?', frase: '___', opcoes: ["I'm making progress.", "I've hit a plateau.", "I've given up."], certa: 0, traducao: 'Estou progredindo.' },
+    { instrucao: C, frase: '___', opcoes: ["He's been a student for two years ago.", "He's been a student for two years now.", "He's being a student for two years."], certa: 1, traducao: 'Ele é estudante há dois anos.' },
+    { instrucao: C, frase: '___', opcoes: ["I'm living here since 2021.", 'I live here since 2021.', "I've lived here since 2021."], certa: 2, traducao: 'Moro aqui desde 2021.' },
+    { instrucao: C, frase: '___', opcoes: ['How long have you been working here?', 'How long are you working here?', 'How long you have been working here?'], certa: 0, traducao: 'Há quanto tempo você trabalha aqui?' },
+    { instrucao: C, frase: '___', opcoes: ["We haven't seen him since a month.", "We haven't seen him for a month.", "We don't see him for a month."], certa: 1, traducao: 'Não o vemos há um mês.' },
+    { instrucao: C, frase: '___', opcoes: ['She has been knowing the coach for years.', 'She is knowing the coach for years.', 'She has known the coach for years.'], certa: 2, traducao: 'Ela conhece o treinador há anos.' },
+    { instrucao: C, frase: '___', opcoes: ["My brother hasn't called me since Christmas.", "My brother didn't call me since Christmas.", "My brother hasn't call me since Christmas."], certa: 0, traducao: 'Meu irmão não me liga desde o Natal.' },
+    { instrucao: C, frase: '___', opcoes: ["They're practicing since the morning.", "They've been practicing since the morning.", "They've been practice since the morning."], certa: 1, traducao: 'Eles estão praticando desde a manhã.' },
+    { instrucao: C, frase: '___', opcoes: ["I haven't had any news for last week.", "I didn't have any news since last week.", "I haven't had any news since last week."], certa: 2, traducao: 'Não tenho notícias desde a semana passada.' },
+    { instrucao: S + 'I / practice / three weeks', frase: '___', opcoes: ["I've been practicing for three weeks.", "I'm practicing since three weeks.", 'I practiced since three weeks.'], certa: 0, traducao: 'Venho praticando há três semanas.' },
+    { instrucao: S + 'we / know each other / we were kids', frase: '___', opcoes: ["We've been knowing each other since we were kids.", "We've known each other since we were kids.", 'We know each other for we were kids.'], certa: 1, traducao: 'Nós nos conhecemos desde crianças.' },
+    { instrucao: S + "she / study / eight o'clock", frase: '___', opcoes: ["She's studying for eight o'clock.", "She studies since eight o'clock.", "She's been studying since eight o'clock."], certa: 2, traducao: 'Ela está estudando desde as oito.' },
+    { instrucao: S + 'how long / you / learn / Korean?', frase: '___', opcoes: ['How long have you been learning Korean?', 'How long are you learning Korean?', 'How long have you been learn Korean?'], certa: 0, traducao: 'Há quanto tempo você está aprendendo coreano?' },
+    { instrucao: S + 'he / not give up / he started', frase: '___', opcoes: ["He hasn't been gave up since he started.", "He hasn't given up since he started.", "He doesn't give up since he started."], certa: 1, traducao: 'Ele não desistiu desde que começou.' },
+    { instrucao: S + 'I / be a teacher / ten years', frase: '___', opcoes: ["I'm a teacher since ten years.", "I've been being a teacher for ten years.", "I've been a teacher for ten years."], certa: 2, traducao: 'Sou professor há dez anos.' }
+  ]
+});
+</script>
+</body>
+</html>

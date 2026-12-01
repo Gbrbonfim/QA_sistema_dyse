@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 · Aula 3 · Meet Mike Boyd</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 · Class 03 · Escuta (The Art of Not Giving Up)
+   Alinhado ao Reading (biografia do Mike Boyd / Learn Quick), ao Listening (o desafio do
+   cubo mágico) e ao Grammar Point: present perfect continuous (processo, duração) x
+   present perfect simple (resultado). Conteúdo NOVO. 24 questões. */
+let n = 0;
+const q = (audioTexto, certa, iscas, icon) => {
+  const pos = n++ % 3;
+  const ns = iscas.slice(0, 2);
+  ns.splice(pos, 0, certa);
+  return { audioTexto, opcoes: ns.map(c => ({ label: c, icon })), certa: pos };
+};
+const T = 'Listen. Is it true or false, according to the lesson?', V = 'True.', F = 'False.', O = "It's an opinion.";
+const U = 'Listen. What is the focus of this sentence?';
+const PROC = 'the process or how long', RES = 'the result or achievement', FUT = 'a plan for the future', PAS = 'a finished time in the past';
+const Q = 'Listen and choose the best answer';
+DysePratica.iniciar({
+  course: 'ativ-b2', aula: 3, num: 1, tipo: 'imagem',
+  instrucao: 'Listen and choose the best answer',
+  itens: [
+    { instrucao: T, ...q('Mike Boyd is a YouTuber from Scotland.', V, [F, O], 'fact_check') },
+    { instrucao: T, ...q('Before YouTube, Mike worked as a mechanical engineer.', V, [F, O], 'fact_check') },
+    { instrucao: T, ...q('His first viral video showed him learning to kickflip a skateboard.', V, [F, O], 'fact_check') },
+    { instrucao: T, ...q('Mike made his first video to teach people how to skate.', F, [V, O], 'fact_check') },
+    { instrucao: T, ...q("Mike's channel is called Learn Quick.", V, [F, O], 'fact_check') },
+    { instrucao: T, ...q('Mike runs the channel alone, without any help.', F, [V, O], 'fact_check') },
+    { instrucao: T, ...q('The first time Mike tried, he needed more than twenty minutes to solve the cube.', V, [F, O], 'fact_check') },
+    { instrucao: T, ...q('Mike says there is a secret shortcut to solve the cube.', F, [V, O], 'fact_check') },
+    { instrucao: T, ...q('In the end, Mike solved the cube in one minute and thirty seconds.', V, [F, O], 'fact_check') },
+    { instrucao: T, ...q('Learning skills from zero is the best way to become famous.', O, [V, F], 'fact_check') },
+    { instrucao: U, ...q("I've been practicing the guitar for months.", PROC, [FUT, PAS], 'rule') },
+    { instrucao: U, ...q("She's finally passed her driving test!", RES, [FUT, PAS], 'rule') },
+    { instrucao: U, ...q("We've been studying for the exam since eight o'clock.", PROC, [RES, FUT], 'rule') },
+    { instrucao: U, ...q("He's learned all the algorithms.", RES, [PROC, FUT], 'rule') },
+    { instrucao: U, ...q("They've been training for the marathon all year.", PROC, [FUT, PAS], 'rule') },
+    { instrucao: U, ...q("I've just finished my first painting.", RES, [FUT, PAS], 'rule') },
+    { instrucao: U, ...q('My brother has been trying to bake bread since Sunday.', PROC, [RES, PAS], 'rule') },
+    { instrucao: U, ...q("Look! I've solved the puzzle!", RES, [PROC, FUT], 'rule') },
+    { instrucao: Q, ...q('How long have you been learning Spanish?', "I've been learning it for two years.", ["I'm learning it since two years.", "I've been learn it for two years."], 'forum') },
+    { instrucao: Q, ...q('Why are you so tired?', "I've been running all morning.", ['I run all morning since today.', "I've been ran all morning."], 'forum') },
+    { instrucao: Q, ...q('Have you finished the book?', "Yes, I've just finished it.", ["Yes, I've just finish it.", 'Yes, I just finishing it.'], 'forum') },
+    { instrucao: Q, ...q('How long have you known your teacher?', "I've known her since 2022.", ["I've been knowing her since 2022.", 'I know her since 2022.'], 'forum') },
+    { instrucao: Q, ...q("Have you ever tried to solve a Rubik's Cube?", "Yes, but I've never managed it.", ["Yes, but I've never manage it.", "Yes, but I never have managing it."], 'forum') },
+    { instrucao: Q, ...q('What have you been doing lately?', "I've been learning to play chess.", ["I've been learn to play chess.", "I'm learned to play chess."], 'forum') }
+  ]
+});
+</script>
+</body>
+</html>

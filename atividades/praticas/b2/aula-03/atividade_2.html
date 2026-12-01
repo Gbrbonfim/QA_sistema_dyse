@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 · Aula 3 · I've finally managed it</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 · Class 03 · Escrita (The Art of Not Giving Up)
+   Alinhado ao Grammar Point: present perfect continuous (have/has + been + verb-ing) x
+   present perfect simple (have/has + particípio), for/since e verbos de estado. Conteúdo
+   NOVO. A palavra extra nunca forma outra frase certa. 20 questões. */
+const M = pt => 'Write the sentence in English: "' + pt + '"';
+DysePratica.iniciar({
+  course: 'ativ-b2', aula: 3, num: 2, tipo: 'montar',
+  instrucao: 'Click the words and make the sentence (one word is extra)',
+  itens: [
+    { contexto: M('Eu venho praticando há três semanas.'), palavras: ['I', 'have', 'been', 'practicing', 'for', 'three', 'weeks'], isca: ['practices'], fim: '.', traducao: 'Eu venho praticando há três semanas.' },
+    { contexto: M('Ele finalmente conseguiu.'), palavras: ['He', 'has', 'finally', 'managed', 'it'], isca: ['manage'], fim: '.', traducao: 'Ele finalmente conseguiu.' },
+    { contexto: M('Eles vêm tentando melhorar o tempo deles.'), palavras: ['They', 'have', 'been', 'trying', 'to', 'improve', 'their', 'time'], isca: ['tries'], fim: '.', traducao: 'Eles vêm tentando melhorar o tempo deles.' },
+    { contexto: M('Nós nos conhecemos desde que começamos este curso.'), palavras: ['We', 'have', 'known', 'each', 'other', 'since', 'we', 'started', 'this', 'course'], isca: ['knowing'], fim: '.', traducao: 'Nós nos conhecemos desde que começamos este curso.' },
+    { contexto: M('Há quanto tempo você está aprendendo essa habilidade?'), palavras: ['How', 'long', 'have', 'you', 'been', 'learning', 'this', 'skill'], isca: ['learns'], fim: '?', traducao: 'Há quanto tempo você está aprendendo essa habilidade?' },
+    { contexto: M('O Mike resolveu o cubo em menos de dois minutos.'), palavras: ['Mike', 'has', 'solved', 'the', 'cube', 'in', 'under', 'two', 'minutes'], isca: ['solving'], fim: '.', traducao: 'O Mike resolveu o cubo em menos de dois minutos.' },
+    { contexto: M('Eu ainda não terminei a minha tese.'), palavras: ['I', "haven't", 'finished', 'my', 'thesis', 'yet'], isca: ['finish'], fim: '.', traducao: 'Eu ainda não terminei a minha tese.' },
+    { contexto: M('Ela estuda japonês desde 2020.'), palavras: ['She', 'has', 'been', 'studying', 'Japanese', 'since', '2020'], isca: ['studies'], fim: '.', traducao: 'Ela estuda japonês desde 2020.' },
+    { contexto: M('Eu não durmo direito desde segunda.'), palavras: ['I', "haven't", 'slept', 'properly', 'since', 'Monday'], isca: ['sleeps'], fim: '.', traducao: 'Eu não durmo direito desde segunda.' },
+    { contexto: M('Você já tentou aprender um instrumento?'), palavras: ['Have', 'you', 'ever', 'tried', 'to', 'learn', 'an', 'instrument'], isca: ['tries'], fim: '?', traducao: 'Você já tentou aprender um instrumento?' },
+    { contexto: M('A minha irmã vem treinando para a maratona o ano todo.'), palavras: ['My', 'sister', 'has', 'been', 'training', 'for', 'the', 'marathon', 'all', 'year'], isca: ['trains'], fim: '.', traducao: 'A minha irmã vem treinando para a maratona o ano todo.' },
+    { contexto: M('Eu conheço o método há meses.'), palavras: ["I've", 'known', 'the', 'method', 'for', 'months'], isca: ['been'], fim: '.', traducao: 'Eu conheço o método há meses.' },
+    { contexto: M('Ele já aprendeu os algoritmos.'), palavras: ['He', 'has', 'already', 'learned', 'the', 'algorithms'], isca: ['learning'], fim: '.', traducao: 'Ele já aprendeu os algoritmos.' },
+    { contexto: M('Nós estamos assistindo aos vídeos dele o dia todo.'), palavras: ['We', 'have', 'been', 'watching', 'his', 'videos', 'all', 'day'], isca: ['watches'], fim: '.', traducao: 'Nós estamos assistindo aos vídeos dele o dia todo.' },
+    { contexto: M('Ela acabou de postar um vídeo novo.'), palavras: ['She', 'has', 'just', 'posted', 'a', 'new', 'video'], isca: ['posting'], fim: '.', traducao: 'Ela acabou de postar um vídeo novo.' },
+    { contexto: M('Há quanto tempo você conhece o seu treinador?'), palavras: ['How', 'long', 'have', 'you', 'known', 'your', 'coach'], isca: ['knowing'], fim: '?', traducao: 'Há quanto tempo você conhece o seu treinador?' },
+    { contexto: M('Eles fazem aulas online desde que se mudaram.'), palavras: ['They', 'have', 'been', 'taking', 'online', 'classes', 'since', 'they', 'moved'], isca: ['takes'], fim: '.', traducao: 'Eles fazem aulas online desde que se mudaram.' },
+    { contexto: M('Eu não recebo nenhum feedback desde sexta passada.'), palavras: ['I', "haven't", 'had', 'any', 'feedback', 'since', 'last', 'Friday'], isca: ['for'], fim: '.', traducao: 'Eu não recebo nenhum feedback desde sexta passada.' },
+    { contexto: M('O progresso dele não melhorou recentemente.'), palavras: ['His', 'progress', "hasn't", 'improved', 'recently'], isca: ['improve'], fim: '.', traducao: 'O progresso dele não melhorou recentemente.' },
+    { contexto: M('Eu sou estudante há três anos.'), palavras: ["I've", 'been', 'a', 'student', 'for', 'three', 'years'], isca: ['since'], fim: '.', traducao: 'Eu sou estudante há três anos.' }
+  ]
+});
+</script>
+</body>
+</html>

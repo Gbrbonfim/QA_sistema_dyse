@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 · Aula 4 · Progress and effort</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 · Class 04 · Escuta (The Art of Not Giving Up)
+   Alinhado ao Vocabulary: Progress And Effort (keep at it, get the hang of, put in the
+   hours, nail, make progress, hit a plateau), ao Grammar Point (present perfect simple x
+   continuous) e ao role-play The Progress Podcast. Conteúdo NOVO. 24 questões. */
+let n = 0;
+const q = (audioTexto, certa, iscas, icon) => {
+  const pos = n++ % 3;
+  const ns = iscas.slice(0, 2);
+  ns.splice(pos, 0, certa);
+  return { audioTexto, opcoes: ns.map(c => ({ label: c, icon })), certa: pos };
+};
+const M = 'Listen. What does the expression in the sentence mean?';
+const STOP = 'stop improving', CONT = 'continue and not give up', HANG = 'start to understand how to do something',
+  HOURS = 'spend a lot of time practicing', NAIL = 'do something perfectly', PROG = 'get better';
+const L = 'Listen. Which sentence do you hear?';
+const Q = 'Listen to the podcast host and choose the best answer';
+DysePratica.iniciar({
+  course: 'ativ-b2', aula: 3, num: 6, tipo: 'imagem',
+  instrucao: 'Listen and choose the best answer',
+  itens: [
+    { instrucao: M, ...q('I hit a plateau with my French last year.', STOP, [NAIL, HANG], 'lightbulb') },
+    { instrucao: M, ...q("It's hard, but you just have to keep at it.", CONT, [STOP, NAIL], 'lightbulb') },
+    { instrucao: M, ...q('After a week, I started to get the hang of the new camera.', HANG, [STOP, HOURS], 'lightbulb') },
+    { instrucao: M, ...q('If you want to be a great dancer, you have to put in the hours.', HOURS, [STOP, NAIL], 'lightbulb') },
+    { instrucao: M, ...q('She nailed her presentation at work.', NAIL, [STOP, CONT], 'lightbulb') },
+    { instrucao: M, ...q("My English is improving. I'm finally making progress.", PROG, [STOP, CONT], 'lightbulb') },
+    { instrucao: M, ...q('For two months, my running times hit a plateau.', STOP, [PROG, NAIL], 'lightbulb') },
+    { instrucao: M, ...q('He nailed the high note at the end of the song.', NAIL, [STOP, HANG], 'lightbulb') },
+    { instrucao: L, ...q("She's been practicing every day.", "She's been practicing every day.", ["She's practiced every day.", 'She practiced every day.'], 'hearing') },
+    { instrucao: L, ...q("I've learned a lot.", "I've learned a lot.", ["I've been learning a lot.", 'I learned a lot.'], 'hearing') },
+    { instrucao: L, ...q("They've been training since May.", "They've been training since May.", ["They've trained since May.", 'They trained in May.'], 'hearing') },
+    { instrucao: L, ...q("He hasn't given up.", "He hasn't given up.", ["He hasn't been giving up.", "He didn't give up."], 'hearing') },
+    { instrucao: L, ...q("We've talked for hours.", "We've talked for hours.", ["We've been talking for hours.", 'We talked for hours.'], 'hearing') },
+    { instrucao: L, ...q('Have you finished yet?', 'Have you finished yet?', ['Have you been finishing it?', 'Did you finish it?'], 'hearing') },
+    { instrucao: L, ...q("I've known him for years.", "I've known him for years.", ['I knew him for years.', "I've known them for years."], 'hearing') },
+    { instrucao: L, ...q('How long have you been at it?', 'How long have you been at it?', ['How long have you had it?', 'How long were you at it?'], 'hearing') },
+    { instrucao: Q, ...q('So, what have you been learning lately?', "I've been learning to surf.", ["I've been learn to surf.", "I'm learned to surf."], 'podcasts') },
+    { instrucao: Q, ...q('How long have you been at it?', 'For about six months.', ['Since about six months.', 'During six months ago.'], 'podcasts') },
+    { instrucao: Q, ...q('Have you hit any plateaus?', 'Yes, I hit a plateau in March, but I kept at it.', ['Yes, I hit a plateau in March, but I kept on at.', 'Yes, I hitted a plateau in March, but I kept at it.'], 'podcasts') },
+    { instrucao: Q, ...q("What's the hardest part of the process?", 'Keeping at it when nothing improves.', ['Keeping on it when nothing improves.', 'Keep at it when nothing is improve.'], 'podcasts') },
+    { instrucao: Q, ...q('Have you nailed anything recently?', "Yes! I've just nailed my first big wave.", ["Yes! I've just nail my first big wave.", 'Yes! I just nailing my first big wave.'], 'podcasts') },
+    { instrucao: Q, ...q('Are you still keeping at it?', "Yes, I've been practicing every weekend.", ["Yes, I've been practice every weekend.", "Yes, I'm practicing since every weekend."], 'podcasts') },
+    { instrucao: Q, ...q("What's your next goal?", 'I want to start making progress with my turns.', ['I want to start doing progress with my turns.', 'I want to start make progress with my turns.'], 'podcasts') },
+    { instrucao: Q, ...q('Are you getting the hang of it?', "Yes, I'm starting to get the hang of it.", ["Yes, I'm starting to take the hang of it.", "Yes, I'm starting to get the hang on it."], 'podcasts') }
+  ]
+});
+</script>
+</body>
+</html>

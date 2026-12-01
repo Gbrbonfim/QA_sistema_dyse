@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 · Aula 4 · The Progress Podcast</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 · Class 04 · Leitura (The Art of Not Giving Up)
+   Alinhado ao Speaking: Role-Play (The Progress Podcast: host entrevista um convidado sobre
+   a jornada de aprendizado), ao Vocabulary: Progress And Effort e ao present perfect simple
+   x continuous. Conteúdo NOVO: Nina entrevista o Tom, que está aprendendo a surfar.
+   20 questões: 12 de "próxima fala" + 8 de compreensão. */
+const D = [
+  ['Nina', 'Welcome to The Progress Podcast! So, Tom, what have you been learning lately?'],
+  ['Tom', "I've been learning to surf. I started last summer."],
+  ['Nina', 'Wow! How long have you been at it?'],
+  ['Tom', 'For about eight months now. I go to the beach every weekend.'],
+  ['Nina', 'Was it easy to get the hang of it?'],
+  ['Tom', 'Not at all. For the first month, I spent more time in the water than on the board.'],
+  ['Nina', 'Have you hit any plateaus?'],
+  ['Tom', "Yes, a big one. In March, I didn't make any progress for weeks."],
+  ['Nina', 'How did you deal with it?'],
+  ['Tom', 'I took lessons with a coach and kept at it.'],
+  ['Nina', "What's the hardest part of the process?"],
+  ['Tom', 'Waking up at five in the morning! But you have to put in the hours.'],
+  ['Nina', "Have you nailed anything recently that you're proud of?"],
+  ['Tom', 'Yes! Last Sunday I nailed my first big wave. It was amazing.'],
+  ['Nina', 'Congratulations! Have you ever thought about giving up?'],
+  ['Tom', "Many times. But I've been enjoying the process, so I'm still here."],
+  ['Nina', "That's the spirit. What's your next goal?"],
+  ['Tom', "I want to surf in Portugal next year. I've been saving money for the trip."],
+  ['Nina', 'Great! Thanks for being on the show, Tom.'],
+  ['Tom', 'Thanks for having me, Nina!']
+];
+const lado = q => q === 'Nina' ? 'a' : 'b';
+const prox = (k, opcoes, certa, traducao) => ({
+  chat: D.slice(0, k).map(([quem, texto]) => ({ quem, texto, lado: lado(quem) })),
+  quemProximo: D[k][0], ladoProximo: lado(D[k][0]), opcoes, certa, completa: D[k][1], traducao
+});
+DysePratica.iniciar({
+  course: 'ativ-b2', aula: 3, num: 8, tipo: 'escolha',
+  instrucao: 'Read the conversation and choose the next line',
+  itens: [
+    prox(1, ["I've been learning to surf. I started last summer.", "I've been learn to surf. I started last summer.", "I've been learning to surf. I've started last summer."], 0, 'Estou aprendendo a surfar. Comecei no verão passado.'),
+    prox(2, ['Wow! How long are you at it?', 'Wow! How long have you been at it?', 'Wow! How long have you been on it?'], 1, 'Uau! Há quanto tempo você está nessa?'),
+    prox(3, ['Since about eight months now. I go to the beach every weekend.', 'For about eight months now. I am go to the beach every weekend.', 'For about eight months now. I go to the beach every weekend.'], 2, 'Há uns oito meses. Vou à praia todo fim de semana.'),
+    prox(5, ['Not at all. For the first month, I spent more time in the water than on the board.', 'Not at all. Since the first month, I spent more time in the water than on the board.', 'Not at all. For the first month, I spended more time in the water than on the board.'], 0, 'Nem um pouco. No primeiro mês, passei mais tempo na água do que na prancha.'),
+    prox(7, ["Yes, a big one. In March, I didn't do any progress for weeks.", "Yes, a big one. In March, I didn't make any progress for weeks.", "Yes, a big one. In March, I haven't made any progress for weeks."], 1, 'Sim, um grande. Em março, não progredi nada por semanas.'),
+    prox(9, ['I took lessons with a coach and kept on at.', 'I taked lessons with a coach and kept at it.', 'I took lessons with a coach and kept at it.'], 2, 'Fiz aulas com um treinador e continuei firme.'),
+    prox(11, ['Waking up at five in the morning! But you have to put in the hours.', 'Waking up at five in the morning! But you have to make in the hours.', 'Wake up at five in the morning! But you have to put in the hour.'], 0, 'Acordar às cinco da manhã! Mas você tem que dedicar as horas.'),
+    prox(13, ["Yes! Last Sunday I've nailed my first big wave. It was amazing.", 'Yes! Last Sunday I nailed my first big wave. It was amazing.', 'Yes! Last Sunday I nail my first big wave. It was amazing.'], 1, 'Sim! Domingo passado eu mandei bem na minha primeira onda grande. Foi incrível.'),
+    prox(14, ['Congratulations! Have you ever thought about give up?', 'Congratulations! Did you ever thought about giving up?', 'Congratulations! Have you ever thought about giving up?'], 2, 'Parabéns! Você já pensou em desistir?'),
+    prox(15, ["Many times. But I've been enjoying the process, so I'm still here.", "Many times. But I've been enjoy the process, so I'm still here.", "Many times. But I'm enjoying the process since, so I'm still here."], 0, 'Muitas vezes. Mas venho curtindo o processo, então continuo aqui.'),
+    prox(17, ["I want to surf in Portugal next year. I'm saving money since the trip.", "I want to surf in Portugal next year. I've been saving money for the trip.", "I want to surf in Portugal next year. I've been save money for the trip."], 1, 'Quero surfar em Portugal no ano que vem. Venho juntando dinheiro para a viagem.'),
+    prox(19, ['Thanks for have me, Nina!', 'Thanks for had me, Nina!', 'Thanks for having me, Nina!'], 2, 'Obrigado por me receber, Nina!'),
+    { instrucao: 'What has Tom been learning?', frase: '___', opcoes: ['To surf.', 'To swim.', 'To skate.'], certa: 0, traducao: 'A surfar.' },
+    { instrucao: 'How long has Tom been learning?', frase: '___', opcoes: ['Since March.', 'For about eight months.', 'For two years.'], certa: 1, traducao: 'Há uns oito meses.' },
+    { instrucao: 'What happened in his first month?', frase: '___', opcoes: ['He nailed a big wave.', 'He bought a new board.', 'He spent more time in the water than on the board.'], certa: 2, traducao: 'Ele passou mais tempo na água do que na prancha.' },
+    { instrucao: 'When did Tom hit a plateau?', frase: '___', opcoes: ['In March.', 'Last Sunday.', 'Last summer.'], certa: 0, traducao: 'Em março.' },
+    { instrucao: 'How did Tom deal with the plateau?', frase: '___', opcoes: ['He stopped for a month.', 'He took lessons with a coach and kept at it.', 'He watched videos online.'], certa: 1, traducao: 'Fez aulas com um treinador e continuou firme.' },
+    { instrucao: 'What is the hardest part for Tom?', frase: '___', opcoes: ['The cold water.', 'Paying for lessons.', 'Waking up at five in the morning.'], certa: 2, traducao: 'Acordar às cinco da manhã.' },
+    { instrucao: "What is Tom proud of?", frase: '___', opcoes: ['He nailed his first big wave.', 'He won a competition.', 'He surfed in Portugal.'], certa: 0, traducao: 'Ele mandou bem na primeira onda grande.' },
+    { instrucao: "What is Tom's next goal?", frase: '___', opcoes: ['To become a coach.', 'To surf in Portugal next year.', 'To start a podcast.'], certa: 1, traducao: 'Surfar em Portugal no ano que vem.' }
+  ]
+});
+</script>
+</body>
+</html>

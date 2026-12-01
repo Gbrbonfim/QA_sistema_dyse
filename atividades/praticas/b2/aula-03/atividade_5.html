@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 · Aula 3 · Process or result?</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 · Class 03 · Gramática (The Art of Not Giving Up)
+   Alinhado ao Grammar Point: Present Perfect Simple x Present Perfect Continuous (forma,
+   uso, for/since, already/yet/just/finally/ever, verbos de estado). Conteúdo NOVO.
+   Distratores sempre agramaticais ou incompatíveis com a pista. 24 questões. */
+DysePratica.iniciar({
+  course: 'ativ-b2', aula: 3, num: 5, tipo: 'escolha',
+  instrucao: 'Choose the right answer',
+  itens: [
+    { frase: 'My cousin ___ the violin for six months.', opcoes: ['has been studying', 'is studying', 'studies'], certa: 0, traducao: 'Meu primo estuda violino há seis meses.' },
+    { frase: 'How long ___ your neighbours?', opcoes: ['are you knowing', 'have you known', 'have you been knowing'], certa: 1, traducao: 'Há quanto tempo você conhece seus vizinhos?' },
+    { frase: 'I ___ my French for ages!', opcoes: ["don't practice", "am not practicing", "haven't practiced"], certa: 2, traducao: 'Não pratico meu francês há séculos!' },
+    { frase: "It hasn't rained ___ three weeks.", opcoes: ['for', 'since', 'ago'], certa: 0, traducao: 'Não chove há três semanas.' },
+    { frase: "We haven't heard from him ___ last summer.", opcoes: ['for', 'since', 'ago'], certa: 1, traducao: 'Não temos notícias dele desde o verão passado.' },
+    { frase: 'They ___ yoga classes since they moved to the beach.', opcoes: ["'re taking", 'take', "'ve been taking"], certa: 2, traducao: 'Eles fazem aulas de ioga desde que se mudaram para a praia.' },
+    { frase: 'How long have you been ___ for the test?', opcoes: ['preparing', 'prepare', 'prepared'], certa: 0, traducao: 'Há quanto tempo você está se preparando para a prova?' },
+    { frase: 'She ___ four videos this month.', opcoes: ['has been posting', 'has posted', 'is posting'], certa: 1, traducao: 'Ela postou quatro vídeos este mês.' },
+    { frase: "I've ___ this song for years. It's my favourite!", opcoes: ['been loving', 'loving', 'loved'], certa: 2, traducao: 'Amo essa música há anos. É a minha favorita!' },
+    { frase: "Your clothes are wet! What ___?", opcoes: ['have you been doing', 'are you do', 'do you doing'], certa: 0, traducao: 'Suas roupas estão molhadas! O que você estava fazendo?' },
+    { frase: 'He ___ a teacher for ten years now.', opcoes: ['is', 'has been', 'has been being'], certa: 1, traducao: 'Ele é professor há dez anos.' },
+    { frase: 'I ___ this car since 2019.', opcoes: ['have been having', 'am having', 'have had'], certa: 2, traducao: 'Tenho este carro desde 2019.' },
+    { frase: "We've been working ___ nine o'clock this morning.", opcoes: ['since', 'for', 'during'], certa: 0, traducao: 'Estamos trabalhando desde as nove da manhã.' },
+    { frase: "She's been learning to draw ___ two months.", opcoes: ['since', 'for', 'during'], certa: 1, traducao: 'Ela está aprendendo a desenhar há dois meses.' },
+    { frase: "I haven't finished my homework ___.", opcoes: ['already', 'just', 'yet'], certa: 2, traducao: 'Ainda não terminei meu dever de casa.' },
+    { frase: "He has ___ painted the wall. Don't touch it!", opcoes: ['just', 'yet', 'ever'], certa: 0, traducao: 'Ele acabou de pintar a parede. Não encoste!' },
+    { frase: 'Have you ___ been to a magic show?', opcoes: ['yet', 'ever', 'since'], certa: 1, traducao: 'Você já foi a um show de mágica?' },
+    { frase: "After months of practice, I've ___ managed it!", opcoes: ['yet', 'ever', 'finally'], certa: 2, traducao: 'Depois de meses de prática, finalmente consegui!' },
+    { instrucao: 'Which sentence focuses on the process?', frase: '___', opcoes: ["I've been learning the dance for weeks.", "I've learned the dance.", 'I learned the dance last year.'], certa: 0, traducao: 'Venho aprendendo a dança há semanas.' },
+    { instrucao: 'Which sentence focuses on the result?', frase: '___', opcoes: ["She's been trying to fix it.", "She's fixed it.", "She's been fixing it all day."], certa: 1, traducao: 'Ela consertou.' },
+    { instrucao: 'Which sentence is correct?', frase: '___', opcoes: ["I've been knowing the answer for days.", "I'm knowing the answer for days.", "I've known the answer for days."], certa: 2, traducao: 'Sei a resposta há dias.' },
+    { frase: 'Present perfect continuous: have / has + ___ + verb-ing.', opcoes: ['been', 'be', 'being'], certa: 0, traducao: 'Present perfect continuous: have / has + been + verbo com -ing.' },
+    { frase: 'Present perfect simple: have / has + ___.', opcoes: ['verb-ing', 'past participle', 'base form'], certa: 1, traducao: 'Present perfect simple: have / has + particípio passado.' },
+    { frase: 'We use "since" with ___.', opcoes: ['a period of time', 'a number of times', 'a starting point'], certa: 2, traducao: 'Usamos "since" com um ponto de partida.' }
+  ]
+});
+</script>
+</body>
+</html>

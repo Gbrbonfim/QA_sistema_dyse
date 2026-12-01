@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 · Aula 3 · Three balls in the air</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 · Class 03 · Leitura (The Art of Not Giving Up)
+   Alinhado ao Reading / Listening (Learn Quick: aprender uma habilidade do zero) e ao
+   Grammar Point (present perfect continuous x simple, for/since). Conteúdo NOVO: Rita e
+   Daniel conversam sobre ele aprender malabarismo e ela aprender piano.
+   20 questões: 12 de "próxima fala" + 8 de compreensão. */
+const D = [
+  ['Rita', 'Daniel, you look tired. What have you been doing?'],
+  ['Daniel', "I've been practicing juggling all afternoon."],
+  ['Rita', 'Juggling? How long have you been learning?'],
+  ['Daniel', 'For about three weeks. I started after watching a Learn Quick video.'],
+  ['Rita', "Oh, Mike Boyd's channel! I've seen some of his videos."],
+  ['Daniel', 'He learns a new skill from zero in every video. It really motivates me.'],
+  ['Rita', 'So, can you juggle three balls now?'],
+  ['Daniel', "Yes! I've finally managed it. Yesterday I did twenty catches in a row."],
+  ['Rita', "That's great! Was it hard at the beginning?"],
+  ['Daniel', "Very. For a whole week I didn't improve at all."],
+  ['Rita', 'And what did you do?'],
+  ['Daniel', "I didn't give up. I've been practicing for thirty minutes every day."],
+  ['Rita', "I've been trying to learn the piano since January, but it's so slow."],
+  ['Daniel', 'Have you been practicing every day?'],
+  ['Rita', "Not really. I've only practiced twice this month."],
+  ['Daniel', "That's the problem! You need to practice more often."],
+  ['Rita', "You're right. Maybe I should film my progress, like Mike."],
+  ['Daniel', "Good idea! You'll see the difference after a few weeks."],
+  ['Rita', "OK, I'll start tonight. And you? What's your next goal?"],
+  ['Daniel', "Four balls. I haven't managed it yet, but I've been trying hard."]
+];
+const lado = q => q === 'Rita' ? 'a' : 'b';
+const prox = (k, opcoes, certa, traducao) => ({
+  chat: D.slice(0, k).map(([quem, texto]) => ({ quem, texto, lado: lado(quem) })),
+  quemProximo: D[k][0], ladoProximo: lado(D[k][0]), opcoes, certa, completa: D[k][1], traducao
+});
+DysePratica.iniciar({
+  course: 'ativ-b2', aula: 3, num: 3, tipo: 'escolha',
+  instrucao: 'Read the conversation and choose the next line',
+  itens: [
+    prox(1, ["I've been practicing juggling all afternoon.", "I've been practice juggling all afternoon.", "I'm practicing juggling since all afternoon."], 0, 'Estou praticando malabarismo a tarde toda.'),
+    prox(2, ['Juggling? How long are you learning?', 'Juggling? How long have you been learning?', 'Juggling? How long have you been learn?'], 1, 'Malabarismo? Há quanto tempo você está aprendendo?'),
+    prox(3, ['Since about three weeks. I started after watching a Learn Quick video.', 'For about three weeks. I have started after watching a Learn Quick video yesterday.', 'For about three weeks. I started after watching a Learn Quick video.'], 2, 'Há umas três semanas. Comecei depois de ver um vídeo do Learn Quick.'),
+    prox(5, ['He learns a new skill from zero in every video. It really motivates me.', 'He learn a new skill from zero in every video. It really motivates me.', 'He learns a new skill from zero in every video. It really motivate me.'], 0, 'Ele aprende uma habilidade nova do zero em cada vídeo. Isso me motiva muito.'),
+    prox(7, ["Yes! I've finally manage it. Yesterday I did twenty catches in a row.", "Yes! I've finally managed it. Yesterday I did twenty catches in a row.", "Yes! I've finally managed it. Yesterday I've done twenty catches in a row."], 1, 'Sim! Finalmente consegui. Ontem fiz vinte pegadas seguidas.'),
+    prox(9, ["Very. For a whole week I don't improve at all.", "Very. Since a whole week I didn't improve at all.", "Very. For a whole week I didn't improve at all."], 2, 'Muito. Por uma semana inteira eu não melhorei nada.'),
+    prox(11, ["I didn't give up. I've been practicing for thirty minutes every day.", "I didn't give up. I've been practicing since thirty minutes every day.", "I didn't gave up. I've been practicing for thirty minutes every day."], 0, 'Eu não desisti. Venho praticando trinta minutos todos os dias.'),
+    prox(12, ["I'm trying to learn the piano since January, but it's so slow.", "I've been trying to learn the piano since January, but it's so slow.", "I've been trying to learn the piano for January, but it's so slow."], 1, 'Venho tentando aprender piano desde janeiro, mas é tão lento.'),
+    prox(13, ['Are you been practicing every day?', 'Have you been practice every day?', 'Have you been practicing every day?'], 2, 'Você tem praticado todo dia?'),
+    prox(14, ["Not really. I've only practiced twice this month.", "Not really. I've only been practicing twice this month.", "Not really. I only practice twice since this month."], 0, 'Na verdade, não. Só pratiquei duas vezes este mês.'),
+    prox(17, ["Good idea! You'll seeing the difference after a few weeks.", "Good idea! You'll see the difference after a few weeks.", "Good idea! You'll saw the difference after a few weeks."], 1, 'Boa ideia! Você vai ver a diferença depois de algumas semanas.'),
+    prox(19, ["Four balls. I haven't managed it yet, but I've been try hard.", "Four balls. I didn't managed it yet, but I've been trying hard.", "Four balls. I haven't managed it yet, but I've been trying hard."], 2, 'Quatro bolas. Ainda não consegui, mas venho me esforçando muito.'),
+    { instrucao: 'What has Daniel been doing all afternoon?', frase: '___', opcoes: ['Practicing juggling.', 'Playing the piano.', 'Watching TV.'], certa: 0, traducao: 'Praticando malabarismo.' },
+    { instrucao: 'How long has Daniel been learning to juggle?', frase: '___', opcoes: ['Since January.', 'For about three weeks.', 'For three years.'], certa: 1, traducao: 'Há umas três semanas.' },
+    { instrucao: 'Why did Daniel start juggling?', frase: '___', opcoes: ['His teacher asked him to.', 'He saw it at a party.', 'He watched a Learn Quick video.'], certa: 2, traducao: 'Ele viu um vídeo do Learn Quick.' },
+    { instrucao: 'What has Daniel finally managed to do?', frase: '___', opcoes: ['Juggle three balls.', 'Juggle four balls.', 'Play the piano.'], certa: 0, traducao: 'Fazer malabarismo com três bolas.' },
+    { instrucao: 'What happened in one difficult week?', frase: '___', opcoes: ['He stopped practicing.', "He didn't improve at all.", 'He broke a ball.'], certa: 1, traducao: 'Ele não melhorou nada.' },
+    { instrucao: 'Since when has Rita been learning the piano?', frase: '___', opcoes: ['Since last week.', 'For three weeks.', 'Since January.'], certa: 2, traducao: 'Desde janeiro.' },
+    { instrucao: 'How many times has Rita practiced this month?', frase: '___', opcoes: ['Only twice.', 'Every day.', 'Thirty times.'], certa: 0, traducao: 'Só duas vezes.' },
+    { instrucao: "What is Daniel's next goal?", frase: '___', opcoes: ['To film a video.', 'To juggle four balls.', 'To learn the piano.'], certa: 1, traducao: 'Fazer malabarismo com quatro bolas.' }
+  ]
+});
+</script>
+</body>
+</html>

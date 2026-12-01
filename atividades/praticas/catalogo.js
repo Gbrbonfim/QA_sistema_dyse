@@ -1635,6 +1635,22 @@ window.DYSE_PRATICAS = {
         ]
       },
       {
+        aula: 3,
+        titulo: 'Class 03 and 04 · The Art of Not Giving Up',
+        atividades: [
+          { num: 1, parte: 'Class 03', titulo: 'Meet Mike Boyd', tipo: 'Escute e escolha', treina: 'Escuta · Processo ou resultado', minutos: '10 - 12', questoes: 24 },
+          { num: 2, parte: 'Class 03', titulo: "I've finally managed it", tipo: 'Monte a frase', treina: 'Escrita · Present perfect simple e continuous', minutos: '10 - 12', questoes: 20 },
+          { num: 3, parte: 'Class 03', titulo: 'Three balls in the air', tipo: 'Qual é a próxima fala?', treina: 'Leitura · Diálogo', minutos: '10 - 12', questoes: 20 },
+          { num: 4, parte: 'Class 03', titulo: "I've been learning for weeks", tipo: 'Escute e grave', treina: 'Fala · Aprender coisas novas', minutos: '12 - 15', questoes: 20, microfone: true },
+          { num: 5, parte: 'Class 03', titulo: 'Process or result?', tipo: 'Make a Choice', treina: 'Gramática · Present perfect simple x continuous', minutos: '10 - 12', questoes: 24 },
+          { num: 6, parte: 'Class 04', titulo: 'Progress and effort', tipo: 'Escute e escolha', treina: 'Escuta · Collocations e podcast', minutos: '10 - 12', questoes: 24 },
+          { num: 7, parte: 'Class 04', titulo: 'Keep at it!', tipo: 'Monte a frase', treina: 'Escrita · Collocations e for/since', minutos: '10 - 12', questoes: 20 },
+          { num: 8, parte: 'Class 04', titulo: 'The Progress Podcast', tipo: 'Qual é a próxima fala?', treina: 'Leitura · Entrevista', minutos: '10 - 12', questoes: 20 },
+          { num: 9, parte: 'Class 04', titulo: 'My learning journey', tipo: 'Escute e grave', treina: 'Fala · Progresso e esforço', minutos: '12 - 15', questoes: 20, microfone: true },
+          { num: 10, parte: 'Class 04', titulo: 'Correct the mistakes', tipo: 'Make a Choice', treina: 'Gramática · Correção e collocations', minutos: '10 - 12', questoes: 24 }
+        ]
+      },
+      {
         aula: 5,
         titulo: 'Class 05 and 06 · Welcome to the Future',
         atividades: [
