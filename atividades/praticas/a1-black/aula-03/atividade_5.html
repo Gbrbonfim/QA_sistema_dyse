@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DYSE · A1 BLACK · Aula 3 · At the hair salon</title>
+<title>DYSE · A1 BLACK · Aula 3 · At the bus stop</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,29 +17,30 @@
 <script src="/atividades/praticas/catalogo.js"></script>
 <script src="/atividades/praticas/praticas.js"></script>
 <script>
-/* A1 BLACK · Class 03 · Leitura (At the Hair Salon / Barber Shop)
-   Alinhado aos diálogos do slide no salão (Welcome! What would you like? / I'd like... / Would
-   you like...? / Bangs would look very good on you. / wash and blow-dry). Conteúdo NOVO: a
-   Clara vai ao salão antes de um casamento. 20 questões: 12 de "próxima fala" + 8 de
-   compreensão. */
+/* A1 BLACK · Class 03 · Leitura (Functional Plus - Everyday Small Talk with Strangers)
+   Alinhado ao Practice do slide ("At the bus stop: You are waiting for the bus. It is late.")
+   e ao Language box (weather, busy day, late, meeting, good luck, take care, me too, same
+   here). Conteúdo NOVO: dois desconhecidos conversam no ponto de ônibus. 20 questões: 12 de
+   "próxima fala" + 8 de compreensão. */
 const D = [
-  ['Stylist', 'Hi! Welcome. Please sit down.'],
-  ['Clara', 'Thank you!'],
-  ['Stylist', 'What would you like?'],
-  ['Clara', "I'd like a haircut, please."],
-  ['Stylist', 'Great! Just a trim?'],
-  ['Clara', "No, I'd like a change! My hair is very long."],
-  ['Stylist', 'A little shorter?'],
-  ['Clara', 'Yes, please. But not too short.'],
-  ['Stylist', 'OK! Would you like bangs? Bangs would look very good on you.'],
-  ['Clara', 'Hmm... No, thank you. No bangs.'],
-  ['Stylist', 'Got it. Would you like a wash and blow-dry, too?'],
-  ['Clara', 'Yes, please! I have a wedding tonight!'],
-  ['Stylist', 'Wow! Your hair is wavy and beautiful.'],
-  ['Clara', 'Thank you! I have a haircut every three months.'],
-  ['Stylist', "Perfect. Let's start!"]
+  ['Paula', 'Good morning!'],
+  ['Mark', 'Morning! Is the bus late?'],
+  ['Paula', 'Yes, about fifteen minutes.'],
+  ['Mark', "Oh no! I'm late for work."],
+  ['Paula', 'Me too! And I have a meeting at nine.'],
+  ['Mark', 'Really? Busy day today?'],
+  ['Paula', 'Yes, a lot of work. And you?'],
+  ['Mark', "Same here. It's a long day."],
+  ['Paula', 'And bad weather today, right?'],
+  ['Mark', "Yes, it's cloudy and very windy."],
+  ['Paula', 'And cold!'],
+  ['Mark', 'I know! Oh, look, the bus!'],
+  ['Paula', 'Finally!'],
+  ['Mark', 'Good luck with your meeting!'],
+  ['Paula', 'Thanks! Have a good day!'],
+  ['Mark', 'You too. Take care!']
 ];
-const lado = q => q === 'Stylist' ? 'a' : 'b';
+const lado = q => q === 'Paula' ? 'a' : 'b';
 const prox = (k, opcoes, certa, traducao) => ({
   chat: D.slice(0, k).map(([quem, texto]) => ({ quem, texto, lado: lado(quem) })),
   quemProximo: D[k][0], ladoProximo: lado(D[k][0]), opcoes, certa, completa: D[k][1], traducao
@@ -48,26 +49,26 @@ DysePratica.iniciar({
   course: 'ativ-a1-black', aula: 3, num: 5, tipo: 'escolha',
   instrucao: 'Read the conversation and choose the next line',
   itens: [
-    prox(1, ['Thank you!', 'Please!', "You're welcome!"], 0, 'Obrigada!'),
-    prox(2, ['What do you like?', 'What would you like?', 'What would you likes?'], 1, 'O que você gostaria?'),
-    prox(3, ["I like a haircut, please.", "I'd likes a haircut, please.", "I'd like a haircut, please."], 2, 'Eu gostaria de um corte, por favor.'),
-    prox(4, ['Great! Just a trim?', 'Great! Just trim a?', 'Great! Only a shave?'], 0, 'Ótimo! Só aparar?'),
-    prox(5, ["No, I like a change! My hair is very long.", "No, I'd like a change! My hair is very long.", "No, I'd like a change! My hair are very long."], 1, 'Não, eu gostaria de uma mudança! O meu cabelo está muito comprido.'),
-    prox(6, ['A little short?', 'A little longer?', 'A little shorter?'], 2, 'Um pouco mais curto?'),
-    prox(7, ['Yes, please. But not too short.', 'Yes, please. But not too long.', 'Yes, thank you. But not short too.'], 0, 'Sim, por favor. Mas não muito curto.'),
-    prox(8, ['OK! Do you like bangs? Bangs would looks good.', 'OK! Would you like bangs? Bangs would look very good on you.', 'OK! Would you like a beard? Bangs would look very good on you.'], 1, 'Certo! Você gostaria de franja? A franja ficaria muito bem em você.'),
-    prox(9, ['Hmm... No, please. No bangs.', 'Hmm... Yes, thank you. No bangs.', 'Hmm... No, thank you. No bangs.'], 2, 'Hmm... Não, obrigada. Sem franja.'),
-    prox(10, ['Got it. Would you like a wash and blow-dry, too?', 'Got it. Would you like a shave, too?', 'Got it. You would like a wash and blow-dry, too?'], 0, 'Entendi. Você gostaria de lavar e escovar também?'),
-    prox(11, ['Yes, please! I has a wedding tonight!', 'Yes, please! I have a wedding tonight!', 'No, thank you! I have a wedding tonight!'], 1, 'Sim, por favor! Tenho um casamento hoje à noite!'),
-    prox(13, ['Thank you! I have a haircut every three month.', 'Thank you! I have a haircut three every months.', 'Thank you! I have a haircut every three months.'], 2, 'Obrigada! Corto o cabelo a cada três meses.'),
-    { instrucao: 'What would Clara like?', frase: 'A ___.', opcoes: ['haircut', 'shave', 'trim'], certa: 0, traducao: 'Um corte.' },
-    { instrucao: 'Is her hair short?', frase: "No, it isn't. It's very ___.", opcoes: ['curly', 'long', 'straight'], certa: 1, traducao: 'Não. Está muito comprido.' },
-    { instrucao: 'How short?', frase: 'A little shorter, but not ___.', opcoes: ['too long', 'very long', 'too short'], certa: 2, traducao: 'Um pouco mais curto, mas não muito curto.' },
-    { instrucao: 'Would Clara like bangs?', frase: '___', opcoes: ['No, thank you.', 'Yes, please.', 'A little shorter.'], certa: 0, traducao: 'Não, obrigada.' },
-    { instrucao: 'What else would Clara like?', frase: 'A wash and ___.', opcoes: ['shave', 'blow-dry', 'trim'], certa: 1, traducao: 'Lavar e escovar.' },
-    { instrucao: 'What does Clara have tonight?', frase: 'A ___.', opcoes: ['party', 'meeting', 'wedding'], certa: 2, traducao: 'Um casamento.' },
-    { instrucao: "How is Clara's hair?", frase: '___ and beautiful.', opcoes: ['Wavy', 'Curly', 'Straight'], certa: 0, traducao: 'Ondulado e lindo.' },
-    { instrucao: 'How often does Clara have a haircut?', frase: 'Every ___ months.', opcoes: ['two', 'three', 'six'], certa: 1, traducao: 'A cada três meses.' }
+    prox(1, ['Morning! Is the bus late?', 'Morning! Are the bus late?', 'Good luck! Is the bus late?'], 0, 'Bom dia! O ônibus está atrasado?'),
+    prox(2, ['Yes, about fifteen minute.', 'Yes, about fifteen minutes.', 'Yes, it is sunny.'], 1, 'Sim, uns quinze minutos.'),
+    prox(3, ["Oh no! I'm late of work.", 'Oh no! I late for work.', "Oh no! I'm late for work."], 2, 'Ah, não! Estou atrasado para o trabalho.'),
+    prox(4, ['Me too! And I have a meeting at nine.', 'I too! And I have a meeting at nine.', 'Me too! And I has a meeting at nine.'], 0, 'Eu também! E tenho uma reunião às nove.'),
+    prox(5, ['Really? Busy days today?', 'Really? Busy day today?', 'Really? Take care today?'], 1, 'Sério? Dia corrido hoje?'),
+    prox(6, ['Yes, a lot of works. And you?', 'Yes, a lots of work. And you?', 'Yes, a lot of work. And you?'], 2, 'Sim, muito trabalho. E você?'),
+    prox(7, ["Same here. It's a long day.", "Same there. It's a long day.", "Same here. It's a long days."], 0, 'Comigo também. É um dia longo.'),
+    prox(8, ['And bad weathers today, right?', 'And bad weather today, right?', 'And bad weather today, no right?'], 1, 'E tempo ruim hoje, né?'),
+    prox(9, ["Yes, it's cloud and very wind.", "Yes, it's sunny and very hot.", "Yes, it's cloudy and very windy."], 2, 'Sim, está nublado e ventando muito.'),
+    prox(11, ['I know! Oh, look, the bus!', 'I knows! Oh, look, the bus!', 'Me too! Oh, look, the bus!'], 0, 'Eu sei! Olha, o ônibus!'),
+    prox(13, ['Good luck with your meeting, too!', 'Good luck with your meeting!', 'Good lucky with your meeting!'], 1, 'Boa sorte com a sua reunião!'),
+    prox(14, ['Thanks! Have a goods day!', 'Thanks! Me too!', 'Thanks! Have a good day!'], 2, 'Obrigada! Tenha um bom dia!'),
+    { instrucao: 'Where are Paula and Mark?', frase: 'At the ___.', opcoes: ['bus stop', 'coffee shop', 'office'], certa: 0, traducao: 'No ponto de ônibus.' },
+    { instrucao: 'How late is the bus?', frase: 'About ___ minutes.', opcoes: ['ten', 'fifteen', 'five'], certa: 1, traducao: 'Uns quinze minutos.' },
+    { instrucao: 'What time is Paula\'s meeting?', frase: 'At ___.', opcoes: ['ten', 'eight', 'nine'], certa: 2, traducao: 'Às nove.' },
+    { instrucao: 'Is Mark late for work?', frase: '___', opcoes: ['Yes, he is.', "No, he isn't.", "No, he's early."], certa: 0, traducao: 'Sim.' },
+    { instrucao: 'How is the weather?', frase: 'Cloudy, windy and ___.', opcoes: ['sunny', 'cold', 'hot'], certa: 1, traducao: 'Nublado, com vento e frio.' },
+    { instrucao: 'Is it a quiet day for Paula?', frase: '___. A lot of work.', opcoes: ['Yes, it is', 'Yes, very quiet', "No, it isn't"], certa: 2, traducao: 'Não. Muito trabalho.' },
+    { instrucao: 'What does Mark say about the meeting?', frase: '___', opcoes: ['Good luck!', 'Same here.', 'Me too!'], certa: 0, traducao: 'Boa sorte!' },
+    { instrucao: 'What does Mark say at the end?', frase: '___', opcoes: ['Good morning!', 'You too. Take care!', 'Is the bus late?'], certa: 1, traducao: 'Você também. Se cuida!' }
   ]
 });
 </script>

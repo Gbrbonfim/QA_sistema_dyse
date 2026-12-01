@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DYSE · A1 BLACK · Aula 4 · Main, side, drink or dessert?</title>
+<title>DYSE · A1 BLACK · Aula 4 · What would you like?</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,42 +17,46 @@
 <script src="/atividades/praticas/catalogo.js"></script>
 <script src="/atividades/praticas/praticas.js"></script>
 <script>
-/* A1 BLACK · Class 04 · Escuta (Ordering Food - Drive-Thru)
-   Alinhado ao vídeo do slide (I'd like... for the main / for the side / to drink / for
-   dessert) e às comidas da aula (hamburger, cheeseburger, fries, Coke, apple pie, milkshake,
-   nuggets, salad, doughnuts...). Conteúdo NOVO: o aluno ouve o pedido e escolhe a parte do
-   menu. 24 questões. */
-const IC = { main: 'lunch_dining', side: 'tapas', drink: 'local_drink', dessert: 'icecream' };
-const OPS = ['main', 'side', 'drink', 'dessert'];
-const q = (audioTexto, certa) => ({ audioTexto, opcoes: OPS.map(c => ({ label: c, icon: IC[c] })), certa: OPS.indexOf(certa) });
+/* A1 BLACK · Class 04 · Escuta (At the Hair Salon / Barber Shop)
+   Alinhado ao Listening do slide (o cliente diz o que quer: haircut, trim, shave, bangs, wash
+   and blow-dry) e ao vocabulário (wash, blow-dry, trim, shave). Conteúdo NOVO: o aluno ouve o
+   pedido e escolhe o serviço. 24 questões. */
+const IC = { haircut: 'content_cut', trim: 'cut', shave: 'face', 'wash and blow-dry': 'air', bangs: 'face_3' };
+let n = 0;
+const q = (audioTexto, certa, iscas) => {
+  const pos = n++ % 4;
+  const ns = iscas.slice(0, 3);
+  ns.splice(pos, 0, certa);
+  return { audioTexto, opcoes: ns.map(c => ({ label: c, icon: IC[c] })), certa: pos };
+};
 DysePratica.iniciar({
   course: 'ativ-a1-black', aula: 4, num: 1, tipo: 'imagem',
-  instrucao: 'Listen: is it the main, the side, the drink or the dessert?',
+  instrucao: 'Listen: what does the customer want?',
   itens: [
-    q("I'll have a cheeseburger.", 'main'),
-    q("I'll have large fries.", 'side'),
-    q("I'll have a small Coke.", 'drink'),
-    q("I'll have two apple pies.", 'dessert'),
-    q("I'd like a chicken wrap.", 'main'),
-    q("I'd like an orange juice.", 'drink'),
-    q("I'd like a chocolate ice cream.", 'dessert'),
-    q("Can I have a salad on the side?", 'side'),
-    q("I'll have a bacon burger.", 'main'),
-    q("I'll have a bottle of water.", 'drink'),
-    q("I'll have two doughnuts for dessert.", 'dessert'),
-    q("I'll have medium fries.", 'side'),
-    q("Can I have a pepperoni pizza?", 'main'),
-    q("Can I have an iced coffee?", 'drink'),
-    q("I'll have a lemonade.", 'drink'),
-    q("I'd like a small salad on the side.", 'side'),
-    q("I'll have a hot dog.", 'main'),
-    q("I'll have a large soda.", 'drink'),
-    q("Can I have an apple pie, please?", 'dessert'),
-    q("I'll have a double cheeseburger.", 'main'),
-    q("I'd like small fries.", 'side'),
-    q("I'll have a small coffee.", 'drink'),
-    q("I'd like a piece of chocolate cake.", 'dessert'),
-    q("I'll have a chicken burger.", 'main')
+    q("I'd like a shave, please. No beard and no mustache.", 'shave', ['haircut', 'bangs', 'wash and blow-dry']),
+    q("I'd like a wash and blow-dry, please. I have a party tonight!", 'wash and blow-dry', ['shave', 'trim', 'bangs']),
+    q("I'd like a change! I'd like bangs!", 'bangs', ['shave', 'trim', 'wash and blow-dry']),
+    q("Just a trim, please. Not too short.", 'trim', ['shave', 'bangs', 'wash and blow-dry']),
+    q("I'd like a haircut, please. Very short!", 'haircut', ['shave', 'wash and blow-dry', 'bangs']),
+    q("No haircut today. Just a wash and blow-dry, please.", 'wash and blow-dry', ['haircut', 'shave', 'trim']),
+    q("A clean shave, please.", 'shave', ['trim', 'bangs', 'wash and blow-dry']),
+    q("My hair is long. I'd like it short. A haircut, please!", 'haircut', ['wash and blow-dry', 'shave', 'bangs']),
+    q("I like my hair long. Just a trim.", 'trim', ['haircut', 'shave', 'bangs']),
+    q("I'd like bangs, please. Short bangs.", 'bangs', ['shave', 'trim', 'wash and blow-dry']),
+    q("No mustache, please. I'd like a shave.", 'shave', ['bangs', 'haircut', 'wash and blow-dry']),
+    q("Wash my hair and blow-dry it, please.", 'wash and blow-dry', ['bangs', 'shave', 'haircut']),
+    q("A haircut, please. A little shorter.", 'haircut', ['shave', 'bangs', 'wash and blow-dry']),
+    q("I'd like a trim. Just a little.", 'trim', ['wash and blow-dry', 'shave', 'bangs']),
+    q("Yes, bangs! I'd like a new look.", 'bangs', ['trim', 'shave', 'wash and blow-dry']),
+    q("No beard today. A shave, please.", 'shave', ['haircut', 'trim', 'wash and blow-dry']),
+    q("I'd like a wash and blow-dry. No haircut, thank you.", 'wash and blow-dry', ['shave', 'trim', 'haircut']),
+    q("A short haircut, please.", 'haircut', ['bangs', 'shave', 'wash and blow-dry']),
+    q("Just a trim, please. I like it long.", 'trim', ['shave', 'bangs', 'haircut']),
+    q("I'd like bangs. Do they look good on me?", 'bangs', ['wash and blow-dry', 'shave', 'trim']),
+    q("Good morning! I'd like a shave, please.", 'shave', ['trim', 'wash and blow-dry', 'bangs']),
+    q("Hi! A wash and blow-dry, please.", 'wash and blow-dry', ['bangs', 'haircut', 'shave']),
+    q("Hello! I'd like a haircut, please.", 'haircut', ['wash and blow-dry', 'shave', 'bangs']),
+    q("A trim, please. Not too short!", 'trim', ['bangs', 'shave', 'wash and blow-dry'])
   ]
 });
 </script>

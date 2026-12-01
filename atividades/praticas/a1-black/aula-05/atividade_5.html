@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DYSE · A1 BLACK · Aula 5 · At the clothing store</title>
+<title>DYSE · A1 BLACK · Aula 5 · At the drive-thru</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,30 +17,28 @@
 <script src="/atividades/praticas/catalogo.js"></script>
 <script src="/atividades/praticas/praticas.js"></script>
 <script>
-/* A1 BLACK · Class 05 and 06 · Leitura (Buying Clothes at a Store)
-   Alinhado à conversa do slide (Can I help you? / too small / Do you have it in...? / Let me
-   check. / Here you are. / Can I try it on? / fitting room / It fits well. / How much is it? /
-   I'll take it. / register). Conteúdo NOVO: o Diego compra uma jaqueta. 20 questões: 12 de
-   "próxima fala" + 8 de compreensão. */
+/* A1 BLACK · Class 05 · Leitura (Ordering Food - Drive-Thru)
+   Alinhado ao diálogo do vídeo e ao role-play do slide (cliente pede 1 prato principal, 1
+   acompanhamento, 1 bebida; atendente repete o pedido e diz o preço). Conteúdo NOVO: a Lisa
+   pede no drive-thru. 20 questões: 12 de "próxima fala" + 8 de compreensão. */
 const D = [
-  ['Assistant', 'Good afternoon! Can I help you?'],
-  ['Diego', "Yes, please. I'm looking for a jacket."],
-  ['Assistant', 'We have this black jacket. What size?'],
-  ['Diego', "Large, please. But I don't like black. Do you have it in green?"],
-  ['Assistant', 'Let me check. Yes, we do. Here you are.'],
-  ['Diego', 'Great, thank you. Can I try it on?'],
-  ['Assistant', 'Of course. The fitting room is over there, next to the mirrors.'],
-  ['Diego', 'Thanks!'],
-  ['Assistant', 'How is the jacket?'],
-  ['Diego', "It's too big. Do you have it in medium?"],
-  ['Assistant', 'Yes, here you are.'],
-  ['Diego', 'Perfect! It fits well. How much is it?'],
-  ['Assistant', "It's $49.90."],
-  ['Diego', "Great. I'll take it."],
-  ['Assistant', 'Great! You can pay at the register over there.'],
-  ['Diego', 'Thank you!']
+  ['Cashier', 'Hello! Welcome! What can I get for you?'],
+  ['Lisa', "Hello! I'll have a chicken burger, please."],
+  ['Cashier', 'Anything on the side?'],
+  ['Lisa', "Yes, I'll have medium fries."],
+  ['Cashier', 'And to drink?'],
+  ['Lisa', "I'll have a large orange juice."],
+  ['Cashier', 'Anything for dessert?'],
+  ['Lisa', 'Yes! Can I have an apple pie?'],
+  ['Cashier', 'Sure. Anything else?'],
+  ['Lisa', "No, that's all."],
+  ['Cashier', 'Alright, so I have a chicken burger, medium fries, a large orange juice and an apple pie?'],
+  ['Lisa', 'Yes, please.'],
+  ['Cashier', 'Your total comes to $11.50. First window.'],
+  ['Lisa', 'Thank you!'],
+  ['Cashier', "You're welcome! Have a nice day!"]
 ];
-const lado = q => q === 'Assistant' ? 'a' : 'b';
+const lado = q => q === 'Cashier' ? 'a' : 'b';
 const prox = (k, opcoes, certa, traducao) => ({
   chat: D.slice(0, k).map(([quem, texto]) => ({ quem, texto, lado: lado(quem) })),
   quemProximo: D[k][0], ladoProximo: lado(D[k][0]), opcoes, certa, completa: D[k][1], traducao
@@ -49,26 +47,26 @@ DysePratica.iniciar({
   course: 'ativ-a1-black', aula: 5, num: 5, tipo: 'escolha',
   instrucao: 'Read the conversation and choose the next line',
   itens: [
-    prox(1, ["Yes, please. I'm looking for a jacket.", "Yes, please. I'm looking at a jacket for.", "Yes, thank you. I looking for a jacket."], 0, 'Sim, por favor. Estou procurando uma jaqueta.'),
-    prox(3, ["Large, please. But I don't like black. Do you have them in green?", "Large, please. But I don't like black. Do you have it in green?", "Large, please. But I not like black. Do you have it in green?"], 1, 'Grande, por favor. Mas não gosto de preto. Vocês têm em verde?'),
-    prox(4, ['Let me check. Yes, we are. Here you are.', 'Let me check. Yes, we do. Here you is.', 'Let me check. Yes, we do. Here you are.'], 2, 'Deixa eu ver. Sim, temos. Aqui está.'),
-    prox(5, ['Great, thank you. Can I try it on?', 'Great, thank you. Can I try on it?', 'Great, thank you. Can I try it in?'], 0, 'Ótimo, obrigado. Posso provar?'),
-    prox(6, ['Of course. The fitting room are over there.', 'Of course. The fitting room is over there, next to the mirrors.', 'Of course. The fitting room is next the mirrors to.'], 1, 'Claro. O provador é ali, ao lado dos espelhos.'),
-    prox(8, ['How are the jacket?', 'How much is the jacket fits?', 'How is the jacket?'], 2, 'Como ficou a jaqueta?'),
-    prox(9, ["It's too big. Do you have it in medium?", "It's too big. Do you have it in large?", "It's very big. Do you have them in medium?"], 0, 'Está grande demais. Vocês têm em médio?'),
-    prox(10, ['Yes, here you is.', 'Yes, here you are.', 'Yes, here are you.'], 1, 'Sim, aqui está.'),
-    prox(11, ['Perfect! It fit well. How much is it?', 'Perfect! It fits good. How many is it?', 'Perfect! It fits well. How much is it?'], 2, 'Perfeito! Serve bem. Quanto custa?'),
-    prox(12, ["It's $49.90.", "They're $49.90.", "It's the register."], 0, 'Custa 49,90 dólares.'),
-    prox(13, ["Great. I'll take them.", "Great. I'll take it.", "Great. I take'll it."], 1, 'Ótimo. Vou levar.'),
-    prox(14, ['Great! You can pay in the register over there.', 'Great! You can pays at the register over there.', 'Great! You can pay at the register over there.'], 2, 'Ótimo! Você pode pagar no caixa ali.'),
-    { instrucao: 'What is Diego looking for?', frase: 'A ___.', opcoes: ['jacket', 'T-shirt', 'dress'], certa: 0, traducao: 'Uma jaqueta.' },
-    { instrucao: 'What color would Diego like?', frase: '___.', opcoes: ['Black', 'Green', 'Blue'], certa: 1, traducao: 'Verde.' },
-    { instrucao: 'Where is the fitting room?', frase: 'Next to the ___.', opcoes: ['register', 'door', 'mirrors'], certa: 2, traducao: 'Ao lado dos espelhos.' },
-    { instrucao: 'What is the problem with the large jacket?', frase: "It's too ___.", opcoes: ['big', 'small', 'expensive'], certa: 0, traducao: 'Está grande demais.' },
-    { instrucao: 'What size is good for Diego?', frase: '___.', opcoes: ['Large', 'Medium', 'Small'], certa: 1, traducao: 'Médio.' },
-    { instrucao: 'How much is the jacket?', frase: '$___.', opcoes: ['19.90', '24.90', '49.90'], certa: 2, traducao: '49,90 dólares.' },
-    { instrucao: 'Does Diego buy the jacket?', frase: "Yes. He says: \"___\"", opcoes: ["I'll take it.", 'Can I help you?', 'Here you are.'], certa: 0, traducao: 'Sim. Ele diz: "Vou levar."' },
-    { instrucao: 'Where can Diego pay?', frase: 'At the ___.', opcoes: ['fitting room', 'register', 'mirrors'], certa: 1, traducao: 'No caixa.' }
+    prox(1, ["Hello! I'll have a chicken burger, please.", "Hello! I'll having a chicken burger, please.", "Hello! I'll have an chicken burger, please."], 0, 'Olá! Vou querer um hambúrguer de frango, por favor.'),
+    prox(2, ['Anything in the side?', 'Anything on the side?', 'Anything to the side?'], 1, 'Algum acompanhamento?'),
+    prox(3, ["Yes, I'll has medium fries.", "Yes, I'll have medium fry.", "Yes, I'll have medium fries."], 2, 'Sim, vou querer batata média.'),
+    prox(4, ['And to drink?', 'And for drink?', 'And drinking?'], 0, 'E para beber?'),
+    prox(5, ["I'll have a large orange juices.", "I'll have a large orange juice.", "I'll have an large orange juice."], 1, 'Vou querer um suco de laranja grande.'),
+    prox(6, ['Anything to dessert?', 'Anything for desserts?', 'Anything for dessert?'], 2, 'Alguma sobremesa?'),
+    prox(7, ['Yes! Can I have an apple pie?', 'Yes! Can I have a apple pie?', 'Yes! Can I having an apple pie?'], 0, 'Sim! Pode me ver uma torta de maçã?'),
+    prox(8, ['Sure. Anything more else?', 'Sure. Anything else?', 'Sure. Else anything?'], 1, 'Claro. Mais alguma coisa?'),
+    prox(9, ["No, that's it all.", "No, that all.", "No, that's all."], 2, 'Não, é só isso.'),
+    prox(11, ['Yes, please.', 'Yes, thank you welcome.', "You're welcome."], 0, 'Sim, por favor.'),
+    prox(13, ["You're welcome!", 'Thank you!', 'Have a nice day, please!'], 1, 'Obrigada!'),
+    prox(14, ['Thank you! Have a nice day!', "You're welcome! Have a nice days!", "You're welcome! Have a nice day!"], 2, 'De nada! Tenha um ótimo dia!'),
+    { instrucao: "What is Lisa's main?", frase: 'A ___.', opcoes: ['chicken burger', 'cheeseburger', 'hot dog'], certa: 0, traducao: 'Um hambúrguer de frango.' },
+    { instrucao: 'What size are the fries?', frase: '___.', opcoes: ['Small', 'Medium', 'Large'], certa: 1, traducao: 'Médias.' },
+    { instrucao: 'What does Lisa have to drink?', frase: 'A large ___.', opcoes: ['Coke', 'coffee', 'orange juice'], certa: 2, traducao: 'Um suco de laranja grande.' },
+    { instrucao: 'What does she have for dessert?', frase: 'An ___.', opcoes: ['apple pie', 'ice cream', 'orange'], certa: 0, traducao: 'Uma torta de maçã.' },
+    { instrucao: 'How much is the total?', frase: '$___.', opcoes: ['14.20', '11.50', '15.10'], certa: 1, traducao: '11,50 dólares.' },
+    { instrucao: 'Where does Lisa go?', frase: 'To the ___ window.', opcoes: ['second', 'third', 'first'], certa: 2, traducao: 'À primeira janela.' },
+    { instrucao: 'What does Lisa say when her order is complete?', frase: '___', opcoes: ["That's all.", 'Anything else?', 'First window.'], certa: 0, traducao: 'É só isso.' },
+    { instrucao: 'What does the cashier say at the end?', frase: '___', opcoes: ['What can I get for you?', 'Have a nice day!', 'Anything else?'], certa: 1, traducao: 'Tenha um ótimo dia!' }
   ]
 });
 </script>

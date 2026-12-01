@@ -980,7 +980,23 @@ window.DYSE_PRATICAS = {
     aulas: [
       {
         aula: 1,
-        titulo: 'Class 01 · Functional Plus: Meeting Someone New',
+        titulo: 'Class 01 · I Want It That Way (Backstreet Boys)',
+        atividades: [
+          { num: 1, titulo: 'Song words', tipo: 'Escute e escolha', treina: 'Escuta · Vocabulário da música', minutos: '10 - 12', questoes: 24 },
+          { num: 2, titulo: 'Find the rhyme', tipo: 'Escute e escolha', treina: 'Escuta · Rimas', minutos: '10 - 12', questoes: 24 },
+          { num: 3, titulo: 'My favourite band', tipo: 'Monte a frase', treina: 'Escrita · Verbo to be', minutos: '10 - 12', questoes: 20 },
+          { num: 4, titulo: 'Is he from England?', tipo: 'Monte a frase', treina: 'Escrita · Perguntas com to be', minutos: '10 - 12', questoes: 20 },
+          { num: 5, titulo: 'Talking about music', tipo: 'Qual é a próxima fala?', treina: 'Leitura · Diálogo', minutos: '10 - 12', questoes: 20 },
+          { num: 6, titulo: 'At the karaoke', tipo: 'Qual é a próxima fala?', treina: 'Leitura · Diálogo', minutos: '10 - 12', questoes: 20 },
+          { num: 7, titulo: 'Say the song words', tipo: 'Escute e grave', treina: 'Fala · Vocabulário e rimas', minutos: '12 - 15', questoes: 20, microfone: true },
+          { num: 8, titulo: 'My favourite singer', tipo: 'Escute e grave', treina: 'Fala · Verbo to be', minutos: '12 - 15', questoes: 20, microfone: true },
+          { num: 9, titulo: 'Am, is or are?', tipo: 'Make a Choice', treina: 'Gramática · Verbo to be', minutos: '10 - 12', questoes: 24 },
+          { num: 10, titulo: 'Is she...? Yes, she is.', tipo: 'Make a Choice', treina: 'Gramática · Perguntas e respostas', minutos: '10 - 12', questoes: 24 }
+        ]
+      },
+      {
+        aula: 2,
+        titulo: 'Class 02 · Functional Plus: Meeting Someone New',
         atividades: [
           { num: 1, titulo: 'What do you say?', tipo: 'Escute e escolha', treina: 'Escuta · Respostas', minutos: '10 - 12', questoes: 24 },
           { num: 2, titulo: 'Which country?', tipo: 'Escute e escolha', treina: 'Escuta · Países e cidades', minutos: '10 - 12', questoes: 24 },
@@ -995,8 +1011,8 @@ window.DYSE_PRATICAS = {
         ]
       },
       {
-        aula: 2,
-        titulo: 'Class 02 · Functional Plus: Everyday Small Talk with Strangers',
+        aula: 3,
+        titulo: 'Class 03 · Functional Plus: Everyday Small Talk with Strangers',
         atividades: [
           { num: 1, titulo: 'Small talk replies', tipo: 'Escute e escolha', treina: 'Escuta · Respostas', minutos: '10 - 12', questoes: 24 },
           { num: 2, titulo: "What's the topic?", tipo: 'Escute e escolha', treina: 'Escuta · Tópicos', minutos: '10 - 12', questoes: 24 },
@@ -1011,8 +1027,8 @@ window.DYSE_PRATICAS = {
         ]
       },
       {
-        aula: 3,
-        titulo: 'Class 03 · Functional Plus: At the Hair Salon / Barber Shop',
+        aula: 4,
+        titulo: 'Class 04 · Functional Plus: At the Hair Salon / Barber Shop',
         atividades: [
           { num: 1, titulo: 'What would you like?', tipo: 'Escute e escolha', treina: 'Escuta · Serviços', minutos: '10 - 12', questoes: 24 },
           { num: 2, titulo: 'Hair words', tipo: 'Escute e escolha', treina: 'Escuta · Vocabulário', minutos: '10 - 12', questoes: 24 },
@@ -1027,8 +1043,8 @@ window.DYSE_PRATICAS = {
         ]
       },
       {
-        aula: 4,
-        titulo: 'Class 04 · Functional Plus: Ordering Food - Drive-Thru',
+        aula: 5,
+        titulo: 'Class 05 · Functional Plus: Ordering Food - Drive-Thru',
         atividades: [
           { num: 1, titulo: 'Main, side, drink or dessert?', tipo: 'Escute e escolha', treina: 'Escuta · Partes do menu', minutos: '10 - 12', questoes: 24 },
           { num: 2, titulo: 'Small, medium or large?', tipo: 'Escute e escolha', treina: 'Escuta · Tamanhos', minutos: '10 - 12', questoes: 24 },
@@ -1043,8 +1059,8 @@ window.DYSE_PRATICAS = {
         ]
       },
       {
-        aula: 5,
-        titulo: 'Class 05 and 06 · Functional Plus: Buying Clothes at a Store',
+        aula: 6,
+        titulo: 'Class 06 and 07 · Functional Plus: Buying Clothes at a Store',
         atividades: [
           { num: 1, titulo: 'What are they wearing?', tipo: 'Escute e escolha', treina: 'Escuta · Roupas e cores', minutos: '10 - 12', questoes: 24 },
           { num: 2, titulo: 'What does the customer want?', tipo: 'Escute e escolha', treina: 'Escuta · Funções', minutos: '10 - 12', questoes: 24 },
@@ -1059,8 +1075,8 @@ window.DYSE_PRATICAS = {
         ]
       },
       {
-        aula: 7,
-        titulo: 'Class 07 · Functional Plus: Health & Emergency Basics',
+        aula: 8,
+        titulo: 'Class 08 · Functional Plus: Health & Emergency Basics',
         atividades: [
           { num: 1, titulo: "What's wrong?", tipo: 'Escute e escolha', treina: 'Escuta · Problemas de saúde', minutos: '10 - 12', questoes: 24 },
           { num: 2, titulo: 'Choose the best response', tipo: 'Escute e escolha', treina: 'Escuta · Respostas', minutos: '10 - 12', questoes: 24 },

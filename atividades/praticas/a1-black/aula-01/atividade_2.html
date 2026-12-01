@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DYSE · A1 BLACK · Aula 1 · Which country?</title>
+<title>DYSE · A1 BLACK · Aula 1 · Find the rhyme</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,46 +17,46 @@
 <script src="/atividades/praticas/catalogo.js"></script>
 <script src="/atividades/praticas/praticas.js"></script>
 <script>
-/* A1 BLACK · Class 01 · Escuta (Functional Plus - Meeting Someone New)
-   Alinhado ao "Where are you from? / Where in...? / I live in..." do slide, com países e
-   cidades. Conteúdo NOVO: a pessoa diz a cidade onde mora e o aluno escolhe o país (geografia
-   verdadeira). 24 questões. */
-const PAIS = { 'gb-eng': 'England', mx: 'Mexico', ca: 'Canada', ar: 'Argentina', tr: 'Turkey', au: 'Australia', kr: 'South Korea', br: 'Brazil', us: 'The USA', jp: 'Japan', it: 'Italy', es: 'Spain', fr: 'France', 'in': 'India', de: 'Germany' };
+/* A1 BLACK · Class 01 · Escuta (I Want It That Way - Backstreet Boys)
+   Alinhado ao "Find the words that rhyme" do slide (fire/desire, mistake/heartache,
+   apart/heart, way/say). Conteúdo NOVO: além dessas, rimas simples de A1 (day/play,
+   cake/make, song/long, night/light, name/game, band/hand). O aluno ouve uma palavra e
+   escolhe a ÚNICA opção que rima com ela. 24 questões. */
 let n = 0;
 const q = (audioTexto, certa, iscas) => {
   const pos = n++ % 4;
-  const cs = iscas.slice(0, 3);
-  cs.splice(pos, 0, certa);
-  return { audioTexto, opcoes: cs.map(c => ({ label: PAIS[c], img: 'https://flagcdn.com/w320/' + c + '.png' })), certa: pos };
+  const ws = iscas.slice(0, 3);
+  ws.splice(pos, 0, certa);
+  return { audioTexto, opcoes: ws.map(w => ({ label: w, icon: 'music_note' })), certa: pos };
 };
 DysePratica.iniciar({
   course: 'ativ-a1-black', aula: 1, num: 2, tipo: 'imagem',
-  instrucao: 'Listen: what country is the person from?',
+  instrucao: 'Listen: which word rhymes with it?',
   itens: [
-    q('I live in Toronto.', 'ca', ['us', 'gb-eng', 'au']),
-    q('I live in Manchester.', 'gb-eng', ['ca', 'au', 'us']),
-    q('I live in Guadalajara.', 'mx', ['es', 'ar', 'br']),
-    q('I live in Melbourne.', 'au', ['gb-eng', 'ca', 'us']),
-    q('I live in Istanbul.', 'tr', ['it', 'es', 'in']),
-    q('I live in Seoul.', 'kr', ['jp', 'in', 'tr']),
-    q('I live in Buenos Aires.', 'ar', ['mx', 'es', 'br']),
-    q('I live in São Paulo.', 'br', ['ar', 'mx', 'es']),
-    q('I live in Vancouver.', 'ca', ['au', 'us', 'gb-eng']),
-    q('I live in London.', 'gb-eng', ['us', 'ca', 'au']),
-    q('I live in Monterrey.', 'mx', ['ar', 'br', 'es']),
-    q('I live in Sydney.', 'au', ['ca', 'gb-eng', 'us']),
-    q('I live in Tokyo.', 'jp', ['kr', 'in', 'tr']),
-    q('I live in Houston.', 'us', ['ca', 'mx', 'au']),
-    q('I live in Rome.', 'it', ['es', 'fr', 'tr']),
-    q('I live in Madrid.', 'es', ['it', 'mx', 'ar']),
-    q('I live in Paris.', 'fr', ['it', 'de', 'es']),
-    q('I live in Mumbai.', 'in', ['tr', 'kr', 'jp']),
-    q('I live in Berlin.', 'de', ['fr', 'it', 'gb-eng']),
-    q('I live in Busan.', 'kr', ['jp', 'tr', 'in']),
-    q('I live in Rio de Janeiro.', 'br', ['es', 'mx', 'ar']),
-    q('I live in New York.', 'us', ['gb-eng', 'ca', 'au']),
-    q('I live in Osaka.', 'jp', ['kr', 'tr', 'in']),
-    q('I live in Barcelona.', 'es', ['it', 'fr', 'br'])
+    q('fire', 'desire', ['heart', 'way', 'song']),
+    q('mistake', 'heartache', ['world', 'hear', 'fire']),
+    q('apart', 'heart', ['say', 'night', 'name']),
+    q('say', 'way', ['fire', 'band', 'song']),
+    q('desire', 'fire', ['mistake', 'heart', 'day']),
+    q('heartache', 'mistake', ['apart', 'way', 'hear']),
+    q('heart', 'apart', ['hear', 'fire', 'game']),
+    q('way', 'say', ['world', 'cake', 'song']),
+    q('day', 'play', ['heart', 'fire', 'hand']),
+    q('cake', 'make', ['way', 'hear', 'song']),
+    q('start', 'heart', ['stay', 'name', 'fire']),
+    q('song', 'long', ['say', 'heart', 'fire']),
+    q('long', 'wrong', ['way', 'fire', 'cake']),
+    q('night', 'light', ['day', 'song', 'hand']),
+    q('hear', 'year', ['heart', 'way', 'world']),
+    q('name', 'game', ['song', 'heart', 'fire']),
+    q('band', 'hand', ['song', 'way', 'hear']),
+    q('take', 'mistake', ['fire', 'say', 'apart']),
+    q('stay', 'day', ['heart', 'song', 'hand']),
+    q('right', 'night', ['fire', 'way', 'game']),
+    q('same', 'name', ['say', 'heart', 'song']),
+    q('part', 'apart', ['hear', 'way', 'fire']),
+    q('stand', 'band', ['desire', 'heart', 'song']),
+    q('play', 'say', ['hand', 'night', 'heart'])
   ]
 });
 </script>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DYSE · A1 BLACK · Aula 1 · First day of class</title>
+<title>DYSE · A1 BLACK · Aula 1 · At the karaoke</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,30 +17,30 @@
 <script src="/atividades/praticas/catalogo.js"></script>
 <script src="/atividades/praticas/praticas.js"></script>
 <script>
-/* A1 BLACK · Class 01 · Leitura (Functional Plus - Meeting Someone New)
-   Alinhado aos diálogos do slide (Hello! / How are you? / Good! / What's your name? / Nice to
-   meet you. / So, are you from...? / Oh, really? Where in...?). Conteúdo NOVO: a Emma e o Kenji
-   se conhecem no primeiro dia de um curso. 20 questões: 12 de "próxima fala" + 8 de
-   compreensão. */
+/* A1 BLACK · Class 01 · Leitura (I Want It That Way - Backstreet Boys)
+   Alinhado ao Grammar do slide (frases sobre a banda com is/are: boy band americana, Nick
+   Carter é o mais novo, Howie é de Orlando, Flórida). Conteúdo NOVO: Maya e Joe num karaokê
+   conversam sobre a banda (fatos verdadeiros: 5 integrantes, formada em Orlando, Brian e Kevin
+   são primos, a música é de 1999). 20 questões: 12 de "próxima fala" + 8 de compreensão. */
 const D = [
-  ['Emma', 'Hello! How are you?'],
-  ['Kenji', "Good! What's your name?"],
-  ['Emma', "I'm Emma."],
-  ['Kenji', "Emma, I'm Kenji. Nice to meet you!"],
-  ['Emma', 'Nice to meet you, too!'],
-  ['Kenji', 'So, are you from England?'],
-  ['Emma', "No, I'm not. I'm from Canada."],
-  ['Kenji', 'Oh, really? Where in Canada?'],
-  ['Emma', 'From Vancouver. And you? Where are you from?'],
-  ['Kenji', "I'm from Japan."],
-  ['Emma', 'Oh, nice! Where in Japan?'],
-  ['Kenji', 'I live in Osaka.'],
-  ['Emma', 'Japan is beautiful!'],
-  ['Kenji', 'Thank you! Canada is beautiful, too.'],
-  ['Emma', 'Yes, it is! Oh, the class is starting. See you later, Kenji!'],
-  ['Kenji', 'Bye, Emma!']
+  ['Maya', 'Listen! This song is "I Want It That Way".'],
+  ['Joe', 'Oh, I know it! Is it a Backstreet Boys song?'],
+  ['Maya', 'Yes, it is. They are my favourite band.'],
+  ['Joe', 'Where are they from?'],
+  ['Maya', "They're from the USA. The band is from Orlando, Florida."],
+  ['Joe', 'How many singers are in the band?'],
+  ['Maya', 'Five: Nick, Brian, AJ, Howie and Kevin.'],
+  ['Joe', 'Who is the youngest?'],
+  ['Maya', 'Nick Carter is the youngest.'],
+  ['Joe', 'Are Brian and Kevin brothers?'],
+  ['Maya', "No, they aren't. They're cousins."],
+  ['Joe', 'Oh, really? Is the song new?'],
+  ['Maya', "No, it isn't. It's from 1999."],
+  ['Joe', "Wow! It's very popular."],
+  ['Maya', 'Yes! Come on, sing with me!'],
+  ['Joe', "OK! But I'm not a good singer!"]
 ];
-const lado = q => q === 'Emma' ? 'a' : 'b';
+const lado = q => q === 'Maya' ? 'a' : 'b';
 const prox = (k, opcoes, certa, traducao) => ({
   chat: D.slice(0, k).map(([quem, texto]) => ({ quem, texto, lado: lado(quem) })),
   quemProximo: D[k][0], ladoProximo: lado(D[k][0]), opcoes, certa, completa: D[k][1], traducao
@@ -49,26 +49,26 @@ DysePratica.iniciar({
   course: 'ativ-a1-black', aula: 1, num: 6, tipo: 'escolha',
   instrucao: 'Read the conversation and choose the next line',
   itens: [
-    prox(1, ["Good! What's your name?", "I'm from Japan! What's your name?", "Good! Where's your name?"], 0, 'Bem! Qual é o seu nome?'),
-    prox(2, ["I'm from Emma.", "I'm Emma.", "I Emma."], 1, 'Sou a Emma.'),
-    prox(3, ["Emma, I'm Kenji. Nice to meet you, too!", "Emma, I'm Kenji. See you later!", "Emma, I'm Kenji. Nice to meet you!"], 2, 'Emma, sou o Kenji. Prazer em te conhecer!'),
-    prox(4, ['Nice to meet you, too!', 'Nice to meet you, two!', 'Nice meet you, too!'], 0, 'Prazer em te conhecer também!'),
-    prox(5, ['So, is you from England?', 'So, are you from England?', 'So, are you England?'], 1, 'Então, você é da Inglaterra?'),
-    prox(6, ["No, I don't. I'm from Canada.", "No, I'm not. I'm Canada.", "No, I'm not. I'm from Canada."], 2, 'Não. Sou do Canadá.'),
-    prox(7, ['Oh, really? Where in Canada?', 'Oh, really? Where from Canada?', 'Oh, really? What in Canada?'], 0, 'Ah, é mesmo? De onde no Canadá?'),
-    prox(8, ['From Vancouver. And you? Where is you from?', 'From Vancouver. And you? Where are you from?', 'In Vancouver. And you? How are you from?'], 1, 'De Vancouver. E você? De onde você é?'),
-    prox(10, ['Oh, nice! Where on Japan?', 'Oh, nice! Where are Japan?', 'Oh, nice! Where in Japan?'], 2, 'Ah, legal! De onde no Japão?'),
-    prox(11, ['I live in Osaka.', 'I living in Osaka.', 'I live from Osaka.'], 0, 'Moro em Osaka.'),
-    prox(13, ["You're welcome! Canada is beautiful, too.", 'Thank you! Canada is beautiful, too.', 'Thank you! Canada are beautiful, too.'], 1, 'Obrigado! O Canadá é lindo também.'),
-    prox(15, ['Nice to meet you, Emma!', 'Hi, Emma!', 'Bye, Emma!'], 2, 'Tchau, Emma!'),
-    { instrucao: 'How is Kenji?', frase: "He's ___.", opcoes: ['good', 'from Canada', 'Emma'], certa: 0, traducao: 'Ele está bem.' },
-    { instrucao: 'Is Emma from England?', frase: '___', opcoes: ['Yes, she is.', "No, she isn't.", "No, she doesn't."], certa: 1, traducao: 'Não.' },
-    { instrucao: 'Where is Emma from?', frase: "She's from ___.", opcoes: ['England', 'Japan', 'Canada'], certa: 2, traducao: 'Ela é do Canadá.' },
-    { instrucao: 'Where in Canada?', frase: 'From ___.', opcoes: ['Vancouver', 'Toronto', 'Osaka'], certa: 0, traducao: 'De Vancouver.' },
-    { instrucao: 'Where is Kenji from?', frase: "He's from ___.", opcoes: ['South Korea', 'Japan', 'China'], certa: 1, traducao: 'Ele é do Japão.' },
-    { instrucao: 'Where does Kenji live?', frase: 'In ___.', opcoes: ['Tokyo', 'Vancouver', 'Osaka'], certa: 2, traducao: 'Em Osaka.' },
-    { instrucao: 'What does Emma say about Japan?', frase: 'Japan is ___!', opcoes: ['beautiful', 'nice, too', 'great'], certa: 0, traducao: 'O Japão é lindo!' },
-    { instrucao: 'What do they say at the end?', frase: '___', opcoes: ['Nice to meet you!', 'See you later! / Bye!', 'How are you?'], certa: 1, traducao: 'Até mais! / Tchau!' }
+    prox(1, ['Oh, I know it! Is it a Backstreet Boys song?', 'Oh, I know it! Are it a Backstreet Boys song?', 'Oh, I know it! Am it a Backstreet Boys song?'], 0, 'Ah, eu conheço! É uma música dos Backstreet Boys?'),
+    prox(2, ['Yes, it are. They are my favourite band.', 'Yes, it is. They are my favourite band.', 'Yes, it is. They is my favourite band.'], 1, 'Sim, é. Eles são a minha banda favorita.'),
+    prox(3, ['Where is they from?', 'Where they are from?', 'Where are they from?'], 2, 'De onde eles são?'),
+    prox(4, ["They're from the USA. The band is from Orlando, Florida.", 'They from the USA. The band is from Orlando, Florida.', 'They is from the USA. The band is from Orlando, Florida.'], 0, 'Eles são dos Estados Unidos. A banda é de Orlando, na Flórida.'),
+    prox(5, ['How many singers is in the band?', 'How many singers are in the band?', 'How many singer are in the band?'], 1, 'Quantos cantores tem na banda?'),
+    prox(7, ['Who are the youngest?', 'Who the youngest is?', 'Who is the youngest?'], 2, 'Quem é o mais novo?'),
+    prox(8, ['Nick Carter is the youngest.', 'Nick Carter are the youngest.', 'Nick Carter am the youngest.'], 0, 'O Nick Carter é o mais novo.'),
+    prox(9, ['Is Brian and Kevin brothers?', 'Are Brian and Kevin brothers?', 'Am Brian and Kevin brothers?'], 1, 'O Brian e o Kevin são irmãos?'),
+    prox(10, ["No, they isn't. They're cousins.", "No, they aren't. They is cousins.", "No, they aren't. They're cousins."], 2, 'Não, eles não são. Eles são primos.'),
+    prox(12, ["No, it isn't. It's from 1999.", "No, it aren't. It's from 1999.", "No, it isn't. It are from 1999."], 0, 'Não, não é. É de 1999.'),
+    prox(13, ['Wow! It are very popular.', "Wow! It's very popular.", 'Wow! It am very popular.'], 1, 'Nossa! É muito popular.'),
+    prox(15, ["OK! But I isn't a good singer!", "OK! But I aren't a good singer!", "OK! But I'm not a good singer!"], 2, 'Tá bom! Mas eu não sou um bom cantor!'),
+    { instrucao: 'What song is it?', frase: 'It\'s "___".', opcoes: ['I Want It That Way', 'Yellow', 'Shape of You'], certa: 0, traducao: 'É "I Want It That Way".' },
+    { instrucao: 'Where are the Backstreet Boys from?', frase: "They're from ___.", opcoes: ['England', 'the USA', 'Canada'], certa: 1, traducao: 'Eles são dos Estados Unidos.' },
+    { instrucao: 'How many singers are in the band?', frase: 'There are ___ singers.', opcoes: ['three', 'four', 'five'], certa: 2, traducao: 'São cinco cantores.' },
+    { instrucao: 'Who is the youngest?', frase: '___ is the youngest.', opcoes: ['Nick Carter', 'Brian', 'Howie'], certa: 0, traducao: 'O Nick Carter é o mais novo.' },
+    { instrucao: 'What are Brian and Kevin?', frase: "They're ___.", opcoes: ['brothers', 'cousins', 'teachers'], certa: 1, traducao: 'Eles são primos.' },
+    { instrucao: 'Is the song new?', frase: "No, it's from ___.", opcoes: ['2009', '2019', '1999'], certa: 2, traducao: 'Não, é de 1999.' },
+    { instrucao: "What is Maya's favourite band?", frase: '___.', opcoes: ['The Backstreet Boys', 'Coldplay', 'The Beatles'], certa: 0, traducao: 'Os Backstreet Boys.' },
+    { instrucao: 'Is Joe a good singer?', frase: 'He says he ___ a good singer.', opcoes: ['is', "isn't", 'are'], certa: 1, traducao: 'Ele diz que não é um bom cantor.' }
   ]
 });
 </script>
