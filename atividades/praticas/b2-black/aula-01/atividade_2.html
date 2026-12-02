@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 BLACK · Aula 1 · A reason for being</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 BLACK · Class 01 · Escuta (Welcome Class: Ikigai)
+   Alinhado ao Watching and Listening (Ikigai: conceito japonês, "a reason for being", usado
+   para encontrar um trabalho que você ama e desenhar a vida) e ao Speaking (perguntas do
+   "Finding your Ikigai", com second conditional). Conteúdo NOVO. 24 questões. */
+let n = 0;
+const q = (audioTexto, certa, iscas, icon) => {
+  const pos = n++ % 3;
+  const ns = iscas.slice(0, 2);
+  ns.splice(pos, 0, certa);
+  return { audioTexto, opcoes: ns.map(c => ({ label: c, icon })), certa: pos };
+};
+const T = 'Listen. Is it true or false, according to the lesson?', V = 'True.', F = 'False.', O = "It's an opinion.";
+const R = 'Listen to the question and choose the best answer';
+DysePratica.iniciar({
+  course: 'ativ-b2-black', aula: 1, num: 2, tipo: 'imagem',
+  instrucao: 'Listen and choose the best answer',
+  itens: [
+    { instrucao: T, ...q('Ikigai is a Japanese concept.', V, [F, O], 'fact_check') },
+    { instrucao: T, ...q('The word Ikigai can be translated as "a reason for being".', V, [F, O], 'fact_check') },
+    { instrucao: T, ...q('Ikigai is a type of Japanese martial art.', F, [V, O], 'fact_check') },
+    { instrucao: T, ...q('People use Ikigai to find work they love and to design a better life.', V, [F, O], 'fact_check') },
+    { instrucao: T, ...q('The Ikigai diagram has four circles.', V, [F, O], 'fact_check') },
+    { instrucao: T, ...q('According to the diagram, your Ikigai is what you love, and nothing else.', F, [V, O], 'fact_check') },
+    { instrucao: T, ...q('Your Ikigai is in the centre, where all four circles meet.', V, [F, O], 'fact_check') },
+    { instrucao: T, ...q('Everyone should quit their job until they find their Ikigai.', O, [V, F], 'fact_check') },
+    { instrucao: T, ...q('In the diagram, a profession is what you are good at and what you can be paid for.', V, [F, O], 'fact_check') },
+    { instrucao: T, ...q('In the diagram, a passion is what the world needs and what you can be paid for.', F, [V, O], 'fact_check') },
+    { instrucao: T, ...q('Finding your Ikigai is the most important goal in life.', O, [V, F], 'fact_check') },
+    { instrucao: T, ...q('A mission combines what you love with what the world needs.', V, [F, O], 'fact_check') },
+    { instrucao: R, ...q('If you had a free day to do anything, what would you do?', "I'd go to the beach and read all day.", ["I'll go to the beach and read all day.", 'I went to the beach and read all day.'], 'forum') },
+    { instrucao: R, ...q('What are you passionate about?', "I'm passionate about protecting animals.", ["I'm passionate in protect animals.", 'I passionate about protecting animals.'], 'forum') },
+    { instrucao: R, ...q('What do people often ask you to help them with?', 'They often ask me to help them with their CVs.', ['They often ask me helping them with their CVs.', 'They often ask to me help them with their CVs.'], 'forum') },
+    { instrucao: R, ...q('What is something you have learned to do well?', "I've learned to cook really well.", ["I've learn to cook really well.", "I've learned cooking really good."], 'forum') },
+    { instrucao: R, ...q('If you could create your perfect job, what would it be?', 'It would be a job where I could travel and write.', ['It will be a job where I can travel and write.', 'It would be a job where I could travelling and write.'], 'forum') },
+    { instrucao: R, ...q('Who is someone you admire for helping others?', 'I admire my aunt, who volunteers at a shelter.', ['I admire my aunt, which volunteers at a shelter.', 'I admire to my aunt, who volunteers at a shelter.'], 'forum') },
+    { instrucao: R, ...q('What do you think your community needs the most?', 'I think it needs more green areas.', ['I think it need more green areas.', 'I think it needs most green areas.'], 'forum') },
+    { instrucao: R, ...q('Do you earn money by using your talents?', 'Yes, I give private guitar lessons at weekends.', ['Yes, I give privates guitar lessons at weekends.', 'Yes, I am giving private guitar lessons at weekends since 2020.'], 'forum') },
+    { instrucao: R, ...q('What kind of job do you dream of having?', "I dream of working as a marine biologist.", ['I dream to working as a marine biologist.', 'I dream of work as a marine biologist.'], 'forum') },
+    { instrucao: R, ...q('What is something you never get tired of?', 'I never get tired of listening to jazz.', ['I never get tired to listen to jazz.', 'I never get tired of listen to jazz.'], 'forum') },
+    { instrucao: R, ...q('How would you like to make the world a better place?', "I'd like to help kids get a good education.", ["I'd like helping kids get a good education.", "I'd like to help kids getting a good education."], 'forum') },
+    { instrucao: R, ...q('What is a task you find easy but others find difficult?', 'I find public speaking easy, but my friends hate it.', ['I find public speaking easily, but my friends hate it.', 'I find easy public speaking, but my friends hate it.'], 'forum') }
+  ]
+});
+</script>
+</body>
+</html>

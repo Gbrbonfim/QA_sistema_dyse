@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 BLACK · Aula 1 · Something I'm passionate about</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 BLACK · Class 01 · Escrita (Welcome Class: Ikigai)
+   Alinhado ao Speaking and Writing (Finding your Ikigai: "something you enjoy doing",
+   "someone you admire for helping others", "never get tired of") e ao resumo do diagrama
+   ("Combining my love for music..."). Estruturas B2: orações relativas (who/that/where),
+   adjetivo + preposição + -ing, gerúndio como sujeito. A palavra extra nunca forma outra
+   frase certa. Conteúdo NOVO. 20 questões. */
+const M = pt => 'Write the sentence in English: "' + pt + '"';
+DysePratica.iniciar({
+  course: 'ativ-b2-black', aula: 1, num: 4, tipo: 'montar',
+  instrucao: 'Click the words and make the sentence (one word is extra)',
+  itens: [
+    { contexto: M('Eu sou apaixonado por ensinar música a crianças.'), palavras: ["I'm", 'passionate', 'about', 'teaching', 'music', 'to', 'children'], isca: ['teach'], fim: '.', traducao: 'Eu sou apaixonado por ensinar música a crianças.' },
+    { contexto: M('Ela é muito boa em resolver problemas.'), palavras: ["She's", 'really', 'good', 'at', 'solving', 'problems'], isca: ['solve'], fim: '.', traducao: 'Ela é muito boa em resolver problemas.' },
+    { contexto: M('Eu nunca me canso de viajar.'), palavras: ['I', 'never', 'get', 'tired', 'of', 'travelling'], isca: ['travel'], fim: '.', traducao: 'Eu nunca me canso de viajar.' },
+    { contexto: M('Ajudar os outros me faz sentir útil.'), palavras: ['Helping', 'others', 'makes', 'me', 'feel', 'useful'], isca: ['Help'], fim: '.', traducao: 'Ajudar os outros me faz sentir útil.' },
+    { contexto: M('Eu admiro pessoas que trabalham como voluntárias.'), palavras: ['I', 'admire', 'people', 'who', 'work', 'as', 'volunteers'], isca: ['which'], fim: '.', traducao: 'Eu admiro pessoas que trabalham como voluntárias.' },
+    { contexto: M('Cozinhar é algo que eu faço muito bem.'), palavras: ['Cooking', 'is', 'something', 'that', 'I', 'do', 'really', 'well'], isca: ['good'], fim: '.', traducao: 'Cozinhar é algo que eu faço muito bem.' },
+    { contexto: M('Essa é a escola onde eu dou aula de inglês.'), palavras: ["That's", 'the', 'school', 'where', 'I', 'teach', 'English'], isca: ['which'], fim: '.', traducao: 'Essa é a escola onde eu dou aula de inglês.' },
+    { contexto: M('Ele está interessado em trabalhar no exterior.'), palavras: ["He's", 'interested', 'in', 'working', 'abroad'], isca: ['work'], fim: '.', traducao: 'Ele está interessado em trabalhar no exterior.' },
+    { contexto: M('Minha avó é a pessoa que mais me inspira.'), palavras: ['My', 'grandmother', 'is', 'the', 'person', 'who', 'inspires', 'me', 'the', 'most'], isca: ['inspire'], fim: '.', traducao: 'Minha avó é a pessoa que mais me inspira.' },
+    { contexto: M('Tocar violão me ajuda a relaxar depois do trabalho.'), palavras: ['Playing', 'the', 'guitar', 'helps', 'me', 'relax', 'after', 'work'], isca: ['Plays'], fim: '.', traducao: 'Tocar violão me ajuda a relaxar depois do trabalho.' },
+    { contexto: M('Qual é a coisa que você mais gosta de fazer?'), palavras: ["What's", 'the', 'thing', 'you', 'enjoy', 'doing', 'the', 'most'], isca: ['to'], fim: '?', traducao: 'Qual é a coisa que você mais gosta de fazer?' },
+    { contexto: M('Minha meta é encontrar um emprego que combine com os meus valores.'), palavras: ['My', 'goal', 'is', 'to', 'find', 'a', 'job', 'that', 'matches', 'my', 'values'], isca: ['who'], fim: '.', traducao: 'Minha meta é encontrar um emprego que combine com os meus valores.' },
+    { contexto: M('Ela sonha em abrir o próprio café.'), palavras: ['She', 'dreams', 'of', 'opening', 'her', 'own', 'café'], isca: ['open'], fim: '.', traducao: 'Ela sonha em abrir o próprio café.' },
+    { contexto: M('Meus amigos sempre me pedem para ajudá-los com o inglês.'), palavras: ['My', 'friends', 'always', 'ask', 'me', 'to', 'help', 'them', 'with', 'their', 'English'], isca: ['helping'], fim: '.', traducao: 'Meus amigos sempre me pedem para ajudá-los com o inglês.' },
+    { contexto: M('Eu acho fácil falar em público.'), palavras: ['I', 'find', 'it', 'easy', 'to', 'speak', 'in', 'public'], isca: ['easily'], fim: '.', traducao: 'Eu acho fácil falar em público.' },
+    { contexto: M('Juntar o meu amor pela arte com o ensino é o meu Ikigai.'), palavras: ['Combining', 'my', 'love', 'for', 'art', 'with', 'teaching', 'is', 'my', 'Ikigai'], isca: ['Combine'], fim: '.', traducao: 'Juntar o meu amor pela arte com o ensino é o meu Ikigai.' },
+    { contexto: M('Ele é um médico que trabalha em comunidades pobres.'), palavras: ["He's", 'a', 'doctor', 'who', 'works', 'in', 'poor', 'communities'], isca: ['where'], fim: '.', traducao: 'Ele é um médico que trabalha em comunidades pobres.' },
+    { contexto: M('O que a sua comunidade mais precisa?'), palavras: ['What', 'does', 'your', 'community', 'need', 'the', 'most'], isca: ['needs'], fim: '?', traducao: 'O que a sua comunidade mais precisa?' },
+    { contexto: M('Eu sou muito bom em ouvir as pessoas.'), palavras: ["I'm", 'very', 'good', 'at', 'listening', 'to', 'people'], isca: ['listen'], fim: '.', traducao: 'Eu sou muito bom em ouvir as pessoas.' },
+    { contexto: M('Fazer a diferença é mais importante do que ganhar dinheiro.'), palavras: ['Making', 'a', 'difference', 'is', 'more', 'important', 'than', 'earning', 'money'], isca: ['earn'], fim: '.', traducao: 'Fazer a diferença é mais importante do que ganhar dinheiro.' }
+  ]
+});
+</script>
+</body>
+</html>

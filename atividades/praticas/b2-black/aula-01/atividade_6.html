@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 BLACK · Aula 1 · Job or vocation?</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 BLACK · Class 01 · Leitura (Welcome Class: Ikigai)
+   Alinhado ao Vocabulary (passion, mission, vocation, profession), ao vídeo (Ikigai para
+   encontrar um trabalho que você ama) e ao Extra-activity (pessoas famosas que encontraram
+   o seu Ikigai). Conteúdo NOVO: uma coach de carreira conversa com a Júlia, enfermeira que
+   pensa em mudar de vida. 20 questões: 12 de "próxima fala" + 8 de compreensão. */
+const D = [
+  ['Coach', 'Hi, Júlia. So, what brings you here today?'],
+  ['Júlia', "I've been a nurse for twelve years, and lately I've been feeling lost."],
+  ['Coach', "I see. Was nursing your vocation, or did you choose it for the money?"],
+  ['Júlia', 'It was definitely a vocation. I always wanted to take care of people.'],
+  ['Coach', "So what has changed?"],
+  ['Júlia', "The hospital is understaffed, and I don't have time to talk to my patients anymore."],
+  ['Coach', 'That sounds exhausting. What do you love doing outside work?'],
+  ['Júlia', "I love writing. I've been keeping a blog about health for three years."],
+  ['Coach', 'Really? How many people read it?'],
+  ['Júlia', 'About five thousand a month. Some readers say it has changed their habits.'],
+  ['Coach', "So you're helping people even when you aren't at the hospital."],
+  ['Júlia', "I'd never looked at it that way. I thought it was just a hobby."],
+  ['Coach', 'If you could earn money from your blog, would you leave nursing?'],
+  ['Júlia', "Not completely. I'd rather work part-time and write in my free time."],
+  ['Coach', 'That sounds balanced. Do you know anyone who has done something similar?'],
+  ['Júlia', 'Yes, a doctor I follow online. She became famous for explaining medicine simply.'],
+  ['Coach', 'Do you think she has found her Ikigai?'],
+  ['Júlia', "Absolutely. She's doing what she loves, what she's good at, and people pay for it."],
+  ['Coach', "Great. Let's make a plan for the next six months, then."],
+  ['Júlia', "Thank you. For the first time in ages, I'm excited about the future."]
+];
+const lado = q => q === 'Coach' ? 'a' : 'b';
+const prox = (k, opcoes, certa, traducao) => ({
+  chat: D.slice(0, k).map(([quem, texto]) => ({ quem, texto, lado: lado(quem) })),
+  quemProximo: D[k][0], ladoProximo: lado(D[k][0]), opcoes, certa, completa: D[k][1], traducao
+});
+DysePratica.iniciar({
+  course: 'ativ-b2-black', aula: 1, num: 6, tipo: 'escolha',
+  instrucao: 'Read the conversation and choose the next line',
+  itens: [
+    prox(1, ["I've been a nurse for twelve years, and lately I've been feeling lost.", "I'm a nurse since twelve years, and lately I've been feeling lost.", "I've been a nurse for twelve years, and lately I've been feel lost."], 0, 'Sou enfermeira há doze anos e ultimamente tenho me sentido perdida.'),
+    prox(3, ['It was definitely a vocation. I always wanted taking care of people.', 'It was definitely a vocation. I always wanted to take care of people.', 'It was definitely a vocation. I always want to take care of people since I was a child.'], 1, 'Foi com certeza uma vocação. Eu sempre quis cuidar das pessoas.'),
+    prox(5, ["The hospital is understaffed, and I'm not having time to talk to my patients anymore.", "The hospital is understaffed, and I don't have time to talk to my patients no more.", "The hospital is understaffed, and I don't have time to talk to my patients anymore."], 2, 'O hospital está com falta de pessoal e eu não tenho mais tempo para conversar com meus pacientes.'),
+    prox(7, ["I love writing. I've been keeping a blog about health for three years.", "I love writing. I'm keeping a blog about health since three years.", "I love write. I've been keeping a blog about health for three years."], 0, 'Eu amo escrever. Mantenho um blog sobre saúde há três anos.'),
+    prox(9, ['About five thousand a month. Some readers say it have changed their habits.', 'About five thousand a month. Some readers say it has changed their habits.', 'About five thousands a month. Some readers say it has changed their habits.'], 1, 'Umas cinco mil por mês. Alguns leitores dizem que o blog mudou os hábitos deles.'),
+    prox(11, ["I'd never looked at it that way. I thought it is just a hobby.", "I'd never look at it that way. I thought it was just a hobby.", "I'd never looked at it that way. I thought it was just a hobby."], 2, 'Eu nunca tinha visto por esse lado. Achava que era só um hobby.'),
+    prox(12, ['If you could earn money from your blog, would you leave nursing?', 'If you could earn money from your blog, will you leave nursing?', 'If you can earned money from your blog, would you leave nursing?'], 0, 'Se você pudesse ganhar dinheiro com o seu blog, você deixaria a enfermagem?'),
+    prox(13, ["Not completely. I'd rather to work part-time and write in my free time.", "Not completely. I'd rather work part-time and write in my free time.", "Not completely. I'd rather working part-time and write in my free time."], 1, 'Não totalmente. Eu preferiria trabalhar meio período e escrever no tempo livre.'),
+    prox(14, ['That sounds balanced. Do you know anyone which has done something similar?', 'That sounds balanced. Do you know anyone who have done something similar?', 'That sounds balanced. Do you know anyone who has done something similar?'], 2, 'Parece equilibrado. Você conhece alguém que já fez algo parecido?'),
+    prox(15, ['Yes, a doctor I follow online. She became famous for explaining medicine simply.', 'Yes, a doctor I follow online. She became famous for explain medicine simply.', 'Yes, a doctor I follow online. She became famous for explaining medicine simple.'], 0, 'Sim, uma médica que eu sigo na internet. Ela ficou famosa por explicar medicina de forma simples.'),
+    prox(17, ["Absolutely. She's doing what she loves, what she's good in, and people pay for it.", "Absolutely. She's doing what she loves, what she's good at, and people pay for it.", "Absolutely. She's doing what she loves, what she's good at, and people pay it for."], 1, 'Com certeza. Ela faz o que ama, o que faz bem, e as pessoas pagam por isso.'),
+    prox(19, ["Thank you. For the first time in ages, I'm exciting about the future.", "Thank you. For the first time in ages, I excited about the future.", "Thank you. For the first time in ages, I'm excited about the future."], 2, 'Obrigada. Pela primeira vez em muito tempo, estou animada com o futuro.'),
+    { instrucao: 'How long has Júlia been a nurse?', frase: '___', opcoes: ['For twelve years.', 'For three years.', 'Since last year.'], certa: 0, traducao: 'Há doze anos.' },
+    { instrucao: 'Why did Júlia become a nurse?', frase: '___', opcoes: ['Because of the salary.', 'Because she always wanted to take care of people.', 'Because her parents were nurses.'], certa: 1, traducao: 'Porque ela sempre quis cuidar das pessoas.' },
+    { instrucao: 'What is the problem at the hospital?', frase: '___', opcoes: ['The salary is too low.', "Júlia doesn't like her patients.", "There aren't enough staff."], certa: 2, traducao: 'Falta pessoal.' },
+    { instrucao: 'What does Júlia love doing outside work?', frase: '___', opcoes: ['Writing.', 'Travelling.', 'Cooking.'], certa: 0, traducao: 'Escrever.' },
+    { instrucao: 'What has Júlia\'s blog done for some readers?', frase: '___', opcoes: ['It has made them famous.', 'It has changed their habits.', 'It has helped them find a job.'], certa: 1, traducao: 'Mudou os hábitos deles.' },
+    { instrucao: 'What did Júlia think her blog was?', frase: '___', opcoes: ['Her profession.', 'Her mission.', 'Just a hobby.'], certa: 2, traducao: 'Só um hobby.' },
+    { instrucao: 'If she earned money from the blog, what would Júlia do?', frase: '___', opcoes: ['Work part-time and write in her free time.', 'Leave nursing completely.', 'Stop writing the blog.'], certa: 0, traducao: 'Trabalhar meio período e escrever no tempo livre.' },
+    { instrucao: 'Why does Júlia think the doctor has found her Ikigai?', frase: '___', opcoes: ['Because she earns a lot of money.', "Because she does what she loves, what she's good at, and people pay for it.", 'Because she works in a famous hospital.'], certa: 1, traducao: 'Porque ela faz o que ama, o que faz bem, e as pessoas pagam por isso.' }
+  ]
+});
+</script>
+</body>
+</html>

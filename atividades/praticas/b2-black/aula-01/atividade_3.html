@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 BLACK · Aula 1 · If I could create my perfect job...</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 BLACK · Class 01 · Escrita (Welcome Class: Ikigai)
+   Alinhado às perguntas do Speaking ("If you had a free day...", "If you could create your
+   perfect job...") — second conditional (If + past, would/could + verbo) — e ao vocabulário
+   do Ikigai. Conteúdo NOVO. A palavra extra nunca forma outra frase certa. 20 questões. */
+const M = pt => 'Write the sentence in English: "' + pt + '"';
+DysePratica.iniciar({
+  course: 'ativ-b2-black', aula: 1, num: 3, tipo: 'montar',
+  instrucao: 'Click the words and make the sentence (one word is extra)',
+  itens: [
+    { contexto: M('Se eu tivesse um dia livre, eu iria para a praia.'), palavras: ['If', 'I', 'had', 'a', 'free', 'day,', 'I', 'would', 'go', 'to', 'the', 'beach'], isca: ['will'], fim: '.', traducao: 'Se eu tivesse um dia livre, eu iria para a praia.' },
+    { contexto: M('Se eu pudesse criar o meu emprego perfeito, eu trabalharia com música.'), palavras: ['If', 'I', 'could', 'create', 'my', 'perfect', 'job,', 'I', 'would', 'work', 'with', 'music'], isca: ['can'], fim: '.', traducao: 'Se eu pudesse criar o meu emprego perfeito, eu trabalharia com música.' },
+    { contexto: M('O que você faria se não precisasse trabalhar?'), palavras: ['What', 'would', 'you', 'do', 'if', 'you', "didn't", 'have', 'to', 'work'], isca: ["don't"], fim: '?', traducao: 'O que você faria se não precisasse trabalhar?' },
+    { contexto: M('Ela seria mais feliz se encontrasse o seu Ikigai.'), palavras: ['She', 'would', 'be', 'happier', 'if', 'she', 'found', 'her', 'Ikigai'], isca: ['finds'], fim: '.', traducao: 'Ela seria mais feliz se encontrasse o seu Ikigai.' },
+    { contexto: M('Se eu fosse você, eu faria um curso de fotografia.'), palavras: ['If', 'I', 'were', 'you,', 'I', 'would', 'take', 'a', 'photography', 'course'], isca: ['am'], fim: '.', traducao: 'Se eu fosse você, eu faria um curso de fotografia.' },
+    { contexto: M('Se mais pessoas fossem voluntárias, o mundo seria um lugar melhor.'), palavras: ['If', 'more', 'people', 'volunteered,', 'the', 'world', 'would', 'be', 'a', 'better', 'place'], isca: ['will'], fim: '.', traducao: 'Se mais pessoas fossem voluntárias, o mundo seria um lugar melhor.' },
+    { contexto: M('Eu poderia ensinar crianças se tivesse mais tempo livre.'), palavras: ['I', 'could', 'teach', 'children', 'if', 'I', 'had', 'more', 'free', 'time'], isca: ['has'], fim: '.', traducao: 'Eu poderia ensinar crianças se tivesse mais tempo livre.' },
+    { contexto: M('Se você pudesse ajudar o mundo, o que você mudaria?'), palavras: ['If', 'you', 'could', 'help', 'the', 'world,', 'what', 'would', 'you', 'change'], isca: ['will'], fim: '?', traducao: 'Se você pudesse ajudar o mundo, o que você mudaria?' },
+    { contexto: M('Ele não estaria tão estressado se amasse o trabalho dele.'), palavras: ['He', "wouldn't", 'be', 'so', 'stressed', 'if', 'he', 'loved', 'his', 'job'], isca: ['loves'], fim: '.', traducao: 'Ele não estaria tão estressado se amasse o trabalho dele.' },
+    { contexto: M('Se eles ganhassem mais dinheiro, viajariam pelo mundo.'), palavras: ['If', 'they', 'earned', 'more', 'money,', 'they', 'would', 'travel', 'around', 'the', 'world'], isca: ['earn'], fim: '.', traducao: 'Se eles ganhassem mais dinheiro, viajariam pelo mundo.' },
+    { contexto: M('Que tipo de trabalho você escolheria se pudesse recomeçar?'), palavras: ['What', 'kind', 'of', 'job', 'would', 'you', 'choose', 'if', 'you', 'could', 'start', 'again'], isca: ['will'], fim: '?', traducao: 'Que tipo de trabalho você escolheria se pudesse recomeçar?' },
+    { contexto: M('Se eu morasse perto do mar, eu surfaria todo dia.'), palavras: ['If', 'I', 'lived', 'near', 'the', 'sea,', 'I', 'would', 'surf', 'every', 'day'], isca: ['live'], fim: '.', traducao: 'Se eu morasse perto do mar, eu surfaria todo dia.' },
+    { contexto: M('Ela abriria uma ONG se tivesse apoio.'), palavras: ['She', 'would', 'start', 'an', 'NGO', 'if', 'she', 'had', 'support'], isca: ['has'], fim: '.', traducao: 'Ela abriria uma ONG se tivesse apoio.' },
+    { contexto: M('Se não fosse tão caro, eu estudaria medicina.'), palavras: ['If', 'it', "weren't", 'so', 'expensive,', 'I', 'would', 'study', 'medicine'], isca: ["isn't"], fim: '.', traducao: 'Se não fosse tão caro, eu estudaria medicina.' },
+    { contexto: M('Você mudaria de profissão se pudesse?'), palavras: ['Would', 'you', 'change', 'your', 'profession', 'if', 'you', 'could'], isca: ['can'], fim: '?', traducao: 'Você mudaria de profissão se pudesse?' },
+    { contexto: M('Se eu soubesse tocar piano, eu tocaria numa banda.'), palavras: ['If', 'I', 'knew', 'how', 'to', 'play', 'the', 'piano,', 'I', 'would', 'play', 'in', 'a', 'band'], isca: ['know'], fim: '.', traducao: 'Se eu soubesse tocar piano, eu tocaria numa banda.' },
+    { contexto: M('Nós ficaríamos orgulhosos se fizéssemos a diferença.'), palavras: ['We', 'would', 'feel', 'proud', 'if', 'we', 'made', 'a', 'difference'], isca: ['make'], fim: '.', traducao: 'Nós ficaríamos orgulhosos se fizéssemos a diferença.' },
+    { contexto: M('Se o meu hobby pagasse as contas, eu largaria o meu emprego.'), palavras: ['If', 'my', 'hobby', 'paid', 'the', 'bills,', 'I', 'would', 'quit', 'my', 'job'], isca: ['pays'], fim: '.', traducao: 'Se o meu hobby pagasse as contas, eu largaria o meu emprego.' },
+    { contexto: M('Onde você moraria se pudesse escolher qualquer lugar?'), palavras: ['Where', 'would', 'you', 'live', 'if', 'you', 'could', 'choose', 'any', 'place'], isca: ['will'], fim: '?', traducao: 'Onde você moraria se pudesse escolher qualquer lugar?' },
+    { contexto: M('Se eu tivesse coragem, eu seguiria a minha vocação.'), palavras: ['If', 'I', 'had', 'the', 'courage,', 'I', 'would', 'follow', 'my', 'vocation'], isca: ['have'], fim: '.', traducao: 'Se eu tivesse coragem, eu seguiria a minha vocação.' }
+  ]
+});
+</script>
+</body>
+</html>

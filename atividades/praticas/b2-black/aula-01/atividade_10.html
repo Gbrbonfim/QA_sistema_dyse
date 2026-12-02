@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 BLACK · Aula 1 · Passion, purpose and work</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 BLACK · Class 01 · Gramática / Vocabulário (Welcome Class: Ikigai)
+   Alinhado ao Vocabulary (passion, mission, vocation, profession: "Match words and
+   definitions" e "use the words in the sentences") e às perguntas do Speaking. Nível B2:
+   formação de palavras (passion → passionate, profession → professional...), adjetivo +
+   preposição e collocations de trabalho e propósito. Conteúdo NOVO. 24 questões. */
+const C = 'Choose the correct word';
+DysePratica.iniciar({
+  course: 'ativ-b2-black', aula: 1, num: 10, tipo: 'escolha',
+  instrucao: 'Choose the right answer',
+  itens: [
+    { frase: 'Being a firefighter is not just a job for him; it is his ___.', opcoes: ['vocation', 'hobby', 'salary'], certa: 0, traducao: 'Ser bombeiro não é só um emprego para ele; é a vocação dele.' },
+    { frase: 'Our ___ is to give every child access to books.', opcoes: ['profession', 'mission', 'hobby'], certa: 1, traducao: 'Nossa missão é dar a toda criança acesso a livros.' },
+    { frase: 'She is an architect by ___.', opcoes: ['passion', 'mission', 'profession'], certa: 2, traducao: 'Ela é arquiteta de profissão.' },
+    { frase: 'Dancing is my ___. I do it every day just for fun.', opcoes: ['passion', 'profession', 'vocation'], certa: 0, traducao: 'Dançar é a minha paixão. Danço todo dia só por diversão.' },
+    { frase: "He's very ___ about protecting the environment.", opcoes: ['passion', 'passionate', 'passionately'], certa: 1, traducao: 'Ele é muito apaixonado pela proteção do meio ambiente.' },
+    { frase: 'You need ___ training to work as a pilot.', opcoes: ['profession', 'professionally', 'professional'], certa: 2, traducao: 'Você precisa de formação profissional para trabalhar como piloto.' },
+    { frase: 'Volunteering gives my life a sense of ___.', opcoes: ['purpose', 'purposeful', 'purposely'], certa: 0, traducao: 'O voluntariado dá à minha vida um senso de propósito.' },
+    { frase: 'She felt deeply ___ after helping at the shelter.', opcoes: ['fulfilling', 'fulfilled', 'fulfil'], certa: 1, traducao: 'Ela se sentiu profundamente realizada depois de ajudar no abrigo.' },
+    { frase: 'Teaching children is a very ___ job.', opcoes: ['rewarded', 'reward', 'rewarding'], certa: 2, traducao: 'Ensinar crianças é um trabalho muito gratificante.' },
+    { frase: 'I have always been good ___ drawing.', opcoes: ['at', 'in', 'on'], certa: 0, traducao: 'Sempre fui bom em desenho.' },
+    { frase: "I'm really interested ___ learning about Japanese culture.", opcoes: ['on', 'in', 'at'], certa: 1, traducao: 'Tenho muito interesse em aprender sobre a cultura japonesa.' },
+    { frase: 'He never gets tired ___ playing the drums.', opcoes: ['with', 'from', 'of'], certa: 2, traducao: 'Ele nunca se cansa de tocar bateria.' },
+    { frase: 'Many people dream ___ working for themselves.', opcoes: ['of', 'to', 'with'], certa: 0, traducao: 'Muitas pessoas sonham em trabalhar por conta própria.' },
+    { frase: 'Volunteers really ___ a difference in our community.', opcoes: ['do', 'make', 'take'], certa: 1, traducao: 'Os voluntários realmente fazem a diferença na nossa comunidade.' },
+    { frase: "It's hard to ___ a living as a musician.", opcoes: ['do', 'win', 'earn'], certa: 2, traducao: 'É difícil ganhar a vida como músico.' },
+    { frase: 'She decided to ___ her dreams and moved to Japan.', opcoes: ['follow', 'make', 'do'], certa: 0, traducao: 'Ela decidiu seguir os seus sonhos e se mudou para o Japão.' },
+    { frase: 'After ten years in a bank, he decided to change ___.', opcoes: ['works', 'careers', 'professionals'], certa: 1, traducao: 'Depois de dez anos num banco, ele decidiu mudar de carreira.' },
+    { frase: 'Ikigai helps you find your ___ for being.', opcoes: ['cause', 'motive', 'reason'], certa: 2, traducao: 'O Ikigai ajuda você a encontrar a sua razão de ser.' },
+    { instrucao: C, frase: 'A job that pays well is a ___ job.', opcoes: ['well-paid', 'good-paid', 'well-pay'], certa: 0, traducao: 'Um trabalho que paga bem é um trabalho bem pago.' },
+    { instrucao: C, frase: 'Something you do in your free time for pleasure is a ___.', opcoes: ['profession', 'hobby', 'mission'], certa: 1, traducao: 'Algo que você faz no tempo livre por prazer é um hobby.' },
+    { instrucao: C, frase: 'A natural ability to do something well is a ___.', opcoes: ['purpose', 'vocation', 'talent'], certa: 2, traducao: 'Uma capacidade natural de fazer algo bem é um talento.' },
+    { instrucao: C, frase: 'Work you do without being paid, to help others, is ___ work.', opcoes: ['volunteer', 'professional', 'paid'], certa: 0, traducao: 'Trabalho que você faz sem ser pago, para ajudar os outros, é trabalho voluntário.' },
+    { instrucao: C, frase: 'In the Ikigai diagram, what you love + what you are good at = your ___.', opcoes: ['vocation', 'passion', 'profession'], certa: 1, traducao: 'No diagrama do Ikigai, o que você ama + o que você faz bem = a sua paixão.' },
+    { instrucao: C, frase: 'In the Ikigai diagram, what the world needs + what you can be paid for = your ___.', opcoes: ['mission', 'passion', 'vocation'], certa: 2, traducao: 'No diagrama do Ikigai, o que o mundo precisa + o que pode te pagar = a sua vocação.' }
+  ]
+});
+</script>
+</body>
+</html>

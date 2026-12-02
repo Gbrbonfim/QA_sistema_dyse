@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 BLACK · Aula 1 · Passion, mission, vocation or profession?</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 BLACK · Class 01 · Escuta (Welcome Class: Ikigai)
+   Alinhado ao Vocabulary (passion, mission, vocation, profession) e ao diagrama do Ikigai
+   (what you love / what you are good at / what the world needs / what you can be paid for).
+   Conteúdo NOVO, frases de nível B2. 24 questões. */
+let n = 0;
+const q = (audioTexto, certa, iscas, icon) => {
+  const pos = n++ % 3;
+  const ns = iscas.slice(0, 2);
+  ns.splice(pos, 0, certa);
+  return { audioTexto, opcoes: ns.map(c => ({ label: c, icon })), certa: pos };
+};
+const W = 'Listen. Which word completes the idea?';
+const C = 'Listen. Which circle of the Ikigai does it describe?';
+const LOVE = 'What you love', GOOD = 'What you are good at', NEED = 'What the world needs', PAID = 'What you can be paid for';
+DysePratica.iniciar({
+  course: 'ativ-b2-black', aula: 1, num: 1, tipo: 'imagem',
+  instrucao: 'Listen and choose the best answer',
+  itens: [
+    { instrucao: W, ...q('Something you love doing so much that it makes you lose track of time.', 'passion', ['profession', 'vocation'], 'favorite') },
+    { instrucao: W, ...q('The job you have trained for and that you are paid to do.', 'profession', ['passion', 'mission'], 'work') },
+    { instrucao: W, ...q('A deep sense of purpose that is all about helping other people.', 'mission', ['profession', 'passion'], 'volunteer_activism') },
+    { instrucao: W, ...q('A type of work you feel called to do because it really matters to you.', 'vocation', ['passion', 'mission'], 'self_improvement') },
+    { instrucao: W, ...q('For her, nursing has never been just a job. She was born to care for people. It is her...', 'vocation', ['profession', 'passion'], 'self_improvement') },
+    { instrucao: W, ...q("He's a qualified accountant. Accounting is his...", 'profession', ['mission', 'vocation'], 'work') },
+    { instrucao: W, ...q('Our NGO exists to bring clean water to every village. That is our...', 'mission', ['passion', 'profession'], 'volunteer_activism') },
+    { instrucao: W, ...q('I could spend the whole weekend painting and never get bored. Painting is my...', 'passion', ['profession', 'mission'], 'favorite') },
+    { instrucao: W, ...q('When you combine what you love with what you are good at, you find your...', 'passion', ['profession', 'mission'], 'favorite') },
+    { instrucao: W, ...q('When you combine what you love with what the world needs, you find your...', 'mission', ['profession', 'passion'], 'volunteer_activism') },
+    { instrucao: W, ...q('When what the world needs meets what you can be paid for, you find your...', 'vocation', ['passion', 'mission'], 'self_improvement') },
+    { instrucao: W, ...q('When what you are good at meets what you can be paid for, you find your...', 'profession', ['vocation', 'mission'], 'work') },
+    { instrucao: C, ...q("I've always been great with numbers, and people say I explain things clearly.", GOOD, [NEED, PAID], 'psychology') },
+    { instrucao: C, ...q('Hiking in the mountains makes me feel alive. I never get tired of it.', LOVE, [GOOD, PAID], 'psychology') },
+    { instrucao: C, ...q('Older people in my town feel lonely. They really need someone to talk to.', NEED, [LOVE, GOOD], 'psychology') },
+    { instrucao: C, ...q('Companies would hire me to translate their documents into Spanish.', PAID, [LOVE, NEED], 'psychology') },
+    { instrucao: C, ...q('Friends often ask me to fix their computers, and I find it easy.', GOOD, [LOVE, NEED], 'psychology') },
+    { instrucao: C, ...q('If I had a free day, I would spend it cooking for my family.', LOVE, [NEED, PAID], 'psychology') },
+    { instrucao: C, ...q('Our planet needs more people who are willing to fight pollution.', NEED, [GOOD, PAID], 'psychology') },
+    { instrucao: C, ...q('I could earn a good living as a freelance photographer.', PAID, [LOVE, NEED], 'psychology') },
+    { instrucao: C, ...q("I've learned to speak three languages fluently.", GOOD, [LOVE, NEED], 'psychology') },
+    { instrucao: C, ...q('Many children in my city have no access to music lessons.', NEED, [LOVE, PAID], 'psychology') },
+    { instrucao: C, ...q('Playing the guitar is the thing I enjoy most in the world.', LOVE, [NEED, PAID], 'psychology') },
+    { instrucao: C, ...q('There is a high demand for software developers, and the salaries are great.', PAID, [LOVE, GOOD], 'psychology') }
+  ]
+});
+</script>
+</body>
+</html>

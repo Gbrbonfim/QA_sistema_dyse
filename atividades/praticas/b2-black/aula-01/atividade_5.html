@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 BLACK · Aula 1 · Finding your Ikigai</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 BLACK · Class 01 · Leitura (Welcome Class: Ikigai)
+   Alinhado ao Speaking and Writing (Finding your Ikigai: perguntas em dupla sobre os quatro
+   círculos) e ao resumo no diagrama. Conteúdo NOVO: Lucas e Marina fazem o exercício juntos.
+   20 questões: 12 de "próxima fala" + 8 de compreensão. */
+const D = [
+  ['Marina', "OK, Lucas, let's find your Ikigai. First question: what do you love doing?"],
+  ['Lucas', "Honestly? Cooking. I could spend hours in the kitchen and I'd never get bored."],
+  ['Marina', 'Nice! And what are you good at?'],
+  ['Lucas', "I'm good at organising things. My friends always ask me to plan their parties."],
+  ['Marina', "So cooking is something you love, and organising is something you're good at."],
+  ['Lucas', 'Exactly. But I work in a bank, and I find it really boring.'],
+  ['Marina', 'Do you get paid well at least?'],
+  ['Lucas', "Yes, the salary is good, but it doesn't make me happy."],
+  ['Marina', 'OK. Now think about the world. What do people in your community need?'],
+  ['Lucas', "Hmm... A lot of kids in my neighbourhood don't eat healthy food."],
+  ['Marina', 'Interesting! If you could create your perfect job, what would it be?'],
+  ['Lucas', 'I would open a small restaurant that serves cheap, healthy meals.'],
+  ['Marina', "That combines your passion with what the world needs. That's a mission!"],
+  ['Lucas', 'And I could organise cooking classes for kids at weekends.'],
+  ['Marina', 'Would people pay for that?'],
+  ['Lucas', "I think so. Parents are always looking for activities that aren't screens."],
+  ['Marina', 'Then you have all four circles: love, skill, need and money.'],
+  ['Lucas', "Wow. I've never thought about it like that before."],
+  ['Marina', 'So what would you do first?'],
+  ['Lucas', "I'd take a professional cooking course. I don't want to quit my job yet."]
+];
+const lado = q => q === 'Marina' ? 'a' : 'b';
+const prox = (k, opcoes, certa, traducao) => ({
+  chat: D.slice(0, k).map(([quem, texto]) => ({ quem, texto, lado: lado(quem) })),
+  quemProximo: D[k][0], ladoProximo: lado(D[k][0]), opcoes, certa, completa: D[k][1], traducao
+});
+DysePratica.iniciar({
+  course: 'ativ-b2-black', aula: 1, num: 5, tipo: 'escolha',
+  instrucao: 'Read the conversation and choose the next line',
+  itens: [
+    prox(1, ["Honestly? Cooking. I could spend hours in the kitchen and I'd never get bored.", "Honestly? Cooking. I could spend hours in the kitchen and I'd never get boring.", "Honestly? Cook. I could spending hours in the kitchen and I'd never get bored."], 0, 'Sinceramente? Cozinhar. Eu poderia passar horas na cozinha e nunca ficaria entediado.'),
+    prox(3, ["I'm good in organise things. My friends always ask me to plan their parties.", "I'm good at organising things. My friends always ask me to plan their parties.", "I'm good at organising things. My friends always ask me planning their parties."], 1, 'Sou bom em organizar coisas. Meus amigos sempre me pedem para planejar as festas deles.'),
+    prox(5, ['Exactly. But I work in a bank, and I find it really bored.', 'Exactly. But I am working in a bank since years, and I find it boring.', 'Exactly. But I work in a bank, and I find it really boring.'], 2, 'Exatamente. Mas eu trabalho num banco e acho isso muito chato.'),
+    prox(7, ["Yes, the salary is good, but it doesn't make me happy.", "Yes, the salary is good, but it doesn't make me to feel happy.", "Yes, the salary is good, but it don't make me happy."], 0, 'Sim, o salário é bom, mas não me faz feliz.'),
+    prox(8, ['OK. Now think about the world. What does people in your community need?', 'OK. Now think about the world. What do people in your community need?', 'OK. Now think about the world. What people in your community needs?'], 1, 'OK. Agora pense no mundo. Do que as pessoas da sua comunidade precisam?'),
+    prox(9, ["Hmm... A lot of kids in my neighbourhood doesn't eat healthy food.", "Hmm... A lot of kids in my neighbourhood don't eat healthily food.", "Hmm... A lot of kids in my neighbourhood don't eat healthy food."], 2, 'Hmm... Muitas crianças do meu bairro não comem comida saudável.'),
+    prox(10, ['Interesting! If you could create your perfect job, what would it be?', 'Interesting! If you can create your perfect job, what would it be?', 'Interesting! If you could create your perfect job, what will it be?'], 0, 'Interessante! Se você pudesse criar o seu emprego perfeito, qual seria?'),
+    prox(11, ['I will open a small restaurant who serves cheap, healthy meals.', 'I would open a small restaurant that serves cheap, healthy meals.', 'I would opened a small restaurant that serves cheap, healthy meals.'], 1, 'Eu abriria um pequeno restaurante que serve refeições baratas e saudáveis.'),
+    prox(13, ['And I could organising cooking classes for kids at weekends.', 'And I can to organise cooking classes for kids at weekends.', 'And I could organise cooking classes for kids at weekends.'], 2, 'E eu poderia organizar aulas de culinária para crianças nos fins de semana.'),
+    prox(15, ["I think so. Parents are always looking for activities that aren't screens.", "I think so. Parents are always looking for activities who aren't screens.", "I think so. Parents always are look for activities that aren't screens."], 0, 'Acho que sim. Os pais estão sempre procurando atividades que não sejam telas.'),
+    prox(17, ["Wow. I never thought about it like that before since today.", "Wow. I've never thought about it like that before.", "Wow. I've never think about it like that before."], 1, 'Nossa. Nunca tinha pensado nisso desse jeito.'),
+    prox(19, ["I'll take a professional cooking course. I don't want quit my job yet.", "I'd taken a professional cooking course. I don't want to quit my job yet.", "I'd take a professional cooking course. I don't want to quit my job yet."], 2, 'Eu faria um curso profissional de culinária. Ainda não quero largar meu emprego.'),
+    { instrucao: 'What does Lucas love doing?', frase: '___', opcoes: ['Cooking.', 'Organising parties.', 'Working at the bank.'], certa: 0, traducao: 'Cozinhar.' },
+    { instrucao: 'What is Lucas good at?', frase: '___', opcoes: ['Teaching children.', 'Organising things.', 'Managing money.'], certa: 1, traducao: 'Organizar coisas.' },
+    { instrucao: 'How does Lucas feel about his current job?', frase: '___', opcoes: ["He's passionate about it.", "He's afraid of losing it.", 'He finds it boring.'], certa: 2, traducao: 'Ele acha chato.' },
+    { instrucao: 'What problem does Lucas see in his community?', frase: '___', opcoes: ["Many kids don't eat healthy food.", "There aren't enough banks.", 'Restaurants are too expensive for tourists.'], certa: 0, traducao: 'Muitas crianças não comem comida saudável.' },
+    { instrucao: "What would Lucas's perfect job be?", frase: '___', opcoes: ['A party planner in a big city.', 'A small restaurant with cheap, healthy meals.', 'A manager at the bank.'], certa: 1, traducao: 'Um pequeno restaurante com refeições baratas e saudáveis.' },
+    { instrucao: 'According to Marina, cooking healthy food for the community is Lucas\'s...', frase: '___', opcoes: ['profession.', 'vocation.', 'mission.'], certa: 2, traducao: 'missão.' },
+    { instrucao: 'Who would pay for the cooking classes?', frase: '___', opcoes: ['Parents.', 'The bank.', 'The government.'], certa: 0, traducao: 'Os pais.' },
+    { instrucao: 'What would Lucas do first?', frase: '___', opcoes: ['Quit his job at the bank.', 'Take a professional cooking course.', 'Open the restaurant immediately.'], certa: 1, traducao: 'Fazer um curso profissional de culinária.' }
+  ]
+});
+</script>
+</body>
+</html>

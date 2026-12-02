@@ -1748,6 +1748,29 @@ window.DYSE_PRATICAS = {
         ]
       }
     ]
+  },
+  'b2-black': {
+    course: 'ativ-b2-black',
+    nome: 'B2 BLACK',
+    extra: true,
+    aulas: [
+      {
+        aula: 1,
+        titulo: 'Class 01 · Ikigai',
+        atividades: [
+          { num: 1, titulo: 'Passion, mission, vocation or profession?', tipo: 'Escute e escolha', treina: 'Escuta · Vocabulário do Ikigai', minutos: '10 - 12', questoes: 24 },
+          { num: 2, titulo: 'A reason for being', tipo: 'Escute e escolha', treina: 'Escuta · Ikigai e respostas', minutos: '10 - 12', questoes: 24 },
+          { num: 3, titulo: 'If I could create my perfect job...', tipo: 'Monte a frase', treina: 'Escrita · Second conditional', minutos: '10 - 12', questoes: 20 },
+          { num: 4, titulo: "Something I'm passionate about", tipo: 'Monte a frase', treina: 'Escrita · Orações relativas e -ing', minutos: '10 - 12', questoes: 20 },
+          { num: 5, titulo: 'Finding your Ikigai', tipo: 'Qual é a próxima fala?', treina: 'Leitura · Diálogo', minutos: '10 - 12', questoes: 20 },
+          { num: 6, titulo: 'Job or vocation?', tipo: 'Qual é a próxima fala?', treina: 'Leitura · Diálogo', minutos: '10 - 12', questoes: 20 },
+          { num: 7, titulo: 'My Ikigai', tipo: 'Escute e grave', treina: 'Fala · Falar sobre você', minutos: '12 - 15', questoes: 20, microfone: true },
+          { num: 8, titulo: 'Ask me about my Ikigai', tipo: 'Escute e grave', treina: 'Fala · Perguntas', minutos: '12 - 15', questoes: 20, microfone: true },
+          { num: 9, titulo: 'If you could, would you?', tipo: 'Make a Choice', treina: 'Gramática · Second conditional e relativas', minutos: '10 - 12', questoes: 24 },
+          { num: 10, titulo: 'Passion, purpose and work', tipo: 'Make a Choice', treina: 'Gramática · Vocabulário e formação de palavras', minutos: '10 - 12', questoes: 24 }
+        ]
+      }
+    ]
   }
 };
 

@@ -4151,3 +4151,55 @@ async function dyseAplicarIdiomaPadrao(){
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', montar);
   else montar();
 })();
+
+/* ======================================================================
+   VERSÃO NOVA NO AR: atualiza as abas que ficaram abertas.
+   O celular guarda a página aberta por dias e não busca a versão nova
+   sozinho. Aqui cada painel anota a "impressão digital" (ETag da Vercel)
+   da própria página e do dyse-auth.js; ao voltar pra aba, ao restaurar do
+   cache do navegador e a cada 5 min confere de novo. Mudou:
+   - aba ficou escondida 5+ min (ou restaurada do cache) → recarrega sozinha;
+   - senão → aviso discreto com botão "Atualizar" (não perde nada digitado).
+   Fora das páginas de atividade (recarregar no meio de uma perderia o progresso).
+   ====================================================================== */
+(function dyseVigiarVersao(){
+  if(/^\/atividades\//.test(location.pathname)) return;
+  if(!/^https?:$/.test(location.protocol) || /^(localhost|127\.)/.test(location.hostname)) return;
+  const ALVOS = [location.pathname, '/assets/dyse-auth.js'];
+  let base = null, escondidaEm = 0, avisado = false;
+  const impressao = () => Promise.all(ALVOS.map(u =>
+    fetch(u, { method: 'HEAD', cache: 'no-store', credentials: 'same-origin' })
+      .then(r => r.ok ? (r.headers.get('etag') || '') : '')
+      .catch(() => '')
+  )).then(l => l.every(Boolean) ? l.join('|') : null);
+
+  function aviso(){
+    if(avisado || document.getElementById('dyseVersaoNova')) return;
+    avisado = true;
+    const d = document.createElement('div');
+    d.id = 'dyseVersaoNova';
+    d.setAttribute('role', 'status');
+    d.style.cssText = 'position:fixed; left:50%; bottom:18px; transform:translateX(-50%); z-index:99999; display:flex; align-items:center; gap:12px; max-width:calc(100% - 24px); padding:10px 10px 10px 16px; background:#3A1D10; color:#fff; border-radius:14px; box-shadow:0 10px 30px rgba(0,0,0,.25); font:600 .85rem Poppins, system-ui, sans-serif;';
+    d.innerHTML = '<span>Tem uma versão nova do DYSE.</span>' +
+      '<button type="button" style="flex:none; border:none; border-radius:10px; padding:8px 14px; background:#D03B55; color:#fff; font:700 .82rem Poppins, system-ui, sans-serif; cursor:pointer;">Atualizar</button>';
+    d.querySelector('button').onclick = () => location.reload();
+    document.body.appendChild(d);
+  }
+
+  async function conferir(podeRecarregar){
+    const agora = await impressao();
+    if(!agora) return;
+    if(!base){ base = agora; return; }
+    if(agora === base) return;
+    if(podeRecarregar) location.reload();
+    else aviso();
+  }
+
+  conferir(false);
+  setInterval(() => { if(!document.hidden) conferir(false); }, 5 * 60 * 1000);
+  document.addEventListener('visibilitychange', () => {
+    if(document.hidden){ escondidaEm = Date.now(); return; }
+    conferir(escondidaEm && Date.now() - escondidaEm >= 5 * 60 * 1000);
+  });
+  window.addEventListener('pageshow', e => { if(e.persisted) conferir(true); });
+})();
