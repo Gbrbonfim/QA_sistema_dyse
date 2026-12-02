@@ -640,6 +640,17 @@ a.pr-row:hover{background:var(--antique-soft);}
 .ag-x{border:none; background:#FFF3E6; width:34px; height:34px; border-radius:10px; cursor:pointer; color:var(--seal); display:flex; align-items:center; justify-content:center;}
 .ag-box iframe{flex:1; width:100%; border:none;}
 .ag-hint{font-size:.72rem; color:var(--seal-soft); opacity:.75; padding:6px 16px;}
+.ag-box{min-width:0;}
+/* Celular: título + X na 1ª linha; "Abrir no Google Drive" vira botão largo
+   embaixo (no celular a pasta incorporada costuma não carregar). */
+@media (max-width:560px){
+  .ag-ov{padding:10px;}
+  .ag-box{height:92vh; height:92dvh;}
+  .ag-top{flex-wrap:wrap; gap:10px;}
+  .ag-top b{order:1;}
+  .ag-x{order:2; flex:none;}
+  .ag-ext{order:3; flex:1 1 100%; justify-content:center; padding:11px 14px; border-radius:12px; background:var(--amaranth); color:#fff; font-size:.9rem;}
+}
 .cc-go{flex:none; font-size:24px; color:var(--seal-soft); opacity:.55;}
 .cc.travado{cursor:default; box-shadow:none; background:rgba(255,255,255,.55);}
 .cc.travado .cc-nome, .cc.travado .cc-pct, .cc.travado .cc-ic{opacity:.5;}
@@ -1311,22 +1322,92 @@ details.dyse-collapsible .dyse-collapsible-body{padding:0 18px 18px;}
     document.addEventListener('keydown', esc);
     document.body.appendChild(ov);
   }
+  /* Mensagem do card da sala conforme a agenda da turma (turmas.encontros:
+     [{dia:'ter', horario:'19:00'}]). O botão é sempre o mesmo — o link é fixo
+     e fica sempre aberto; só o texto muda com o momento. Aula = 60 min. */
+  const MEET_DIA_IDX = { dom:0, seg:1, ter:2, qua:3, qui:4, sex:5, sab:6 };
+  const MEET_DIA_NOME = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+  function meetHoraTxt(h, m){ return h + 'h' + (m ? String(m).padStart(2, '0') : ''); }
+  function meetISO(dt){ return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0'); }
+  /* folgas: { 'AAAA-MM-DD': 'Título' } com os dias de feriado/recesso do
+     Calendário Letivo (só anos publicados — a RLS já filtra). */
+  function meetMensagem(turma, agora, folgas){
+    folgas = folgas || {};
+    const enc = ((turma && turma.encontros && turma.encontros.length) ? turma.encontros
+      : ((turma && turma.dias_semana) || []).map(dia => ({ dia, horario: turma.horario })))
+      .map(e => {
+        const d = MEET_DIA_IDX[e.dia];
+        const mt = String(e.horario || '').match(/^(\d{1,2}):(\d{2})/);
+        return (d == null || !mt) ? null : { d, h: +mt[1], m: +mt[2] };
+      }).filter(Boolean);
+    const padrao = { icon: 'videocam', txt: 'Este link é fixo e fica sempre aberto. No horário da sua aula, a professora e a turma estarão lá.' };
+    if(!enc.length) return padrao;
+    const DUR = 60, ANTES = 15;
+    let prox = null;
+    // Hoje é dia de aula da turma, mas o calendário marca feriado/recesso?
+    const hojeISO = meetISO(agora);
+    const folgaHoje = enc.some(e => e.d === agora.getDay()) ? folgas[hojeISO] : null;
+    // Procura a próxima aula pulando feriados e recessos (recesso de fim de ano
+    // pode passar de um mês, por isso olha até 70 dias à frente).
+    for(let k = 0; k <= 70 && !prox; k++){
+      const dia = new Date(agora.getFullYear(), agora.getMonth(), agora.getDate() + k);
+      if(folgas[meetISO(dia)]) continue;
+      enc.filter(e => e.d === dia.getDay()).forEach(e => {
+        const ini = new Date(dia.getFullYear(), dia.getMonth(), dia.getDate(), e.h, e.m);
+        const fim = new Date(ini.getTime() + DUR * 60000);
+        if(fim > agora && (!prox || ini < prox.ini)) prox = { ini, e, k };
+      });
+    }
+    if(!prox) return folgaHoje ? { icon: 'event_busy', txt: 'Hoje não tem aula (' + folgaHoje + ').' } : padrao;
+    const hora = meetHoraTxt(prox.e.h, prox.e.m);
+    const min = (prox.ini - agora) / 60000;
+    if(min <= 0) return { icon: 'videocam', txt: 'Sua aula já está acontecendo. Entre na sala!' };
+    if(min <= ANTES) return { icon: 'timer', txt: 'Sua aula começa em breve. Você já pode entrar na sala!' };
+    if(prox.k === 0) return { icon: 'event_upcoming', txt: 'Você tem aula hoje, às ' + hora + '!' };
+    const dSem = prox.ini.getDay();
+    let quando = prox.k === 1 ? 'amanhã' : ((dSem === 0 || dSem === 6) ? 'no ' : 'na ') + MEET_DIA_NOME[dSem];
+    // Mais de uma semana à frente (pulou feriado/recesso): mostra a data.
+    if(prox.k > 7) quando += ', ' + String(prox.ini.getDate()).padStart(2, '0') + '/' + String(prox.ini.getMonth() + 1).padStart(2, '0');
+    const txt = 'Sua próxima aula será ' + quando + ', às ' + hora + '.';
+    if(folgaHoje) return { icon: 'event_busy', txt: 'Hoje não tem aula (' + folgaHoje + '). ' + txt };
+    return { icon: 'calendar_month', txt };
+  }
+  let MEET_TIMER = null;
   function renderMeetCard(turma){
     const wrap = document.getElementById('meetCard');
     TURMA_DRIVE = (turma && turma.link_drive) || null;
+    if(MEET_TIMER){ clearInterval(MEET_TIMER); MEET_TIMER = null; }
     if(!turma || !turma.link_meet){ wrap.style.display = 'none'; wrap.innerHTML = ''; return; }
     wrap.style.display = 'block';
     // Pasta do Google Drive da turma (seção 41): vira o botão "Aulas gravadas"
     // dentro do card do nível (ver cartaoCompacto / abrirAulasGravadas).
     TURMA_DRIVE = turma.link_drive || null;
-    wrap.innerHTML =
-      '<div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:14px 0 0; padding:16px 20px; background:linear-gradient(135deg, var(--amaranth), var(--gamboge)); border-radius:var(--radius); color:#fff;">' +
-        '<div style="flex:1 1 220px; min-width:0;">' +
-          '<div style="font-weight:800; font-size:1rem;">' + MI('videocam') + ' Sala da turma — ' + escapeHtmlLocal(turma.name || '') + '</div>' +
-          '<div style="font-size:.85rem; opacity:.92;">Este link é fixo e fica sempre aberto. No horário da sua aula, a professora e a turma estarão lá.</div>' +
-        '</div>' +
-        '<a href="' + escapeHtmlLocal(turma.link_meet) + '" target="_blank" rel="noopener" class="btn" style="background:#fff; color:var(--amaranth); font-weight:800; flex:0 0 auto;">Entrar na sala</a>' +
-      '</div>';
+    let folgas = {};
+    const desenhar = () => {
+      const msg = meetMensagem(turma, new Date(), folgas);
+      wrap.innerHTML =
+        '<div style="display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin:14px 0 0; padding:16px 20px; background:linear-gradient(135deg, var(--amaranth), var(--gamboge)); border-radius:var(--radius); color:#fff;">' +
+          '<div style="flex:1 1 220px; min-width:0;">' +
+            '<div style="font-weight:800; font-size:1rem;">' + MI('videocam') + ' Sala da turma — ' + escapeHtmlLocal(turma.name || '') + '</div>' +
+            '<div style="font-size:.85rem; opacity:.92;">' + MI(msg.icon) + ' ' + escapeHtmlLocal(msg.txt) + '</div>' +
+          '</div>' +
+          '<a href="' + escapeHtmlLocal(turma.link_meet) + '" target="_blank" rel="noopener" class="btn" style="background:#fff; color:var(--amaranth); font-weight:800; flex:0 0 auto;">' + MI('videocam') + ' Acessar minha aula ao vivo</a>' +
+        '</div>';
+    };
+    desenhar();
+    // Feriados e recessos do Calendário Letivo (ano atual e o próximo, por
+    // causa do recesso de fim de ano). Ano não publicado volta vazio.
+    const anoAtual = new Date().getFullYear();
+    Promise.all([dyseListCalendarioDias(anoAtual), dyseListCalendarioDias(anoAtual + 1)])
+      .then(listas => {
+        const f = {};
+        listas.flat().forEach(d => { if(d && (d.tipo === 'feriado' || d.tipo === 'recesso')) f[d.data] = d.titulo || (d.tipo === 'feriado' ? 'Feriado' : 'Recesso'); });
+        folgas = f;
+        desenhar();
+      })
+      .catch(e => console.error('calendario letivo (card da sala):', e));
+    // Atualiza a mensagem a cada minuto (ex.: "começa em breve" -> "agora é o horário").
+    MEET_TIMER = setInterval(desenhar, 60000);
   }
 
   /* ---------- Navegação por "view" (mesma página, menu fixo) ---------- */
