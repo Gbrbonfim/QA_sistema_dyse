@@ -1877,6 +1877,12 @@ details.dyse-collapsible .dyse-collapsible-body{padding:0 18px 18px;}
     const COURSE_ICON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>';
     const STATS_ICON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>';
 
+    // "Aulas gravadas" vai nos cursos com aula registrada. Se a turma só tem
+    // matérias "material extra" (ex.: A1 | BLACK), o botão vai nelas mesmo.
+    const semReg = slug => !!((AREA_CTX.materias || {})[slug] && AREA_CTX.materias[slug].sem_registro);
+    const temCursoComRegistro = [...(AREA_CTX.allowedSlugs || [])].some(s => !semReg(s));
+    const mostraGravadas = slug => !semReg(slug) || !temCursoComRegistro;
+
     // Cartão compacto: o cartão inteiro abre o curso. "sub" é uma linha
     // opcional embaixo da barra (ex.: TOEFL, atividades liberadas/enviadas).
     const cartaoCompacto = (o) =>
@@ -1888,7 +1894,7 @@ details.dyse-collapsible .dyse-collapsible-body{padding:0 18px 18px;}
           '<span class="cc-bar"><span style="width:' + o.pct + '%; background:' + o.fg + ';"></span></span>' +
           (o.desc ? '<span class="cc-sub">' + escapeHtmlLocal(o.desc) + '</span>' : '') +
           (o.sub ? '<span class="cc-sub">' + o.sub + '</span>' : '') +
-          (o.id && TURMA_DRIVE && !((AREA_CTX.materias || {})[o.id] && AREA_CTX.materias[o.id].sem_registro) ? '<span class="cc-rec" role="button" tabindex="0" onclick="event.stopPropagation(); abrirAulasGravadas();" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault(); event.stopPropagation(); abrirAulasGravadas();}">' + MI('smart_display') + ' Aulas gravadas</span>' : '') +
+          (o.id && TURMA_DRIVE && mostraGravadas(o.id) ? '<span class="cc-rec" role="button" tabindex="0" onclick="event.stopPropagation(); abrirAulasGravadas();" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault(); event.stopPropagation(); abrirAulasGravadas();}">' + MI('smart_display') + ' Aulas gravadas</span>' : '') +
         '</span>' +
         '<span class="msr cc-go" aria-hidden="true">' + (o.fim || 'chevron_right') + '</span>' +
       '</' + (o.id ? 'button' : 'div') + '>';
