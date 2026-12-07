@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DYSE · A1 BLACK · Aula 3 · Small talk replies</title>
+<title>DYSE · A1 BLACK · Aula 3 · What do you say?</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,11 +17,10 @@
 <script src="/atividades/praticas/catalogo.js"></script>
 <script src="/atividades/praticas/praticas.js"></script>
 <script>
-/* A1 BLACK · Class 03 · Escuta (Functional Plus - Everyday Small Talk with Strangers)
-   Alinhado aos diálogos do slide (Nice weather today, right? / Is the coffee good here? / Is
-   the bus late? / Long line today!) e ao Language box (have a nice day, good luck, take care,
-   really?, me too, same here). Conteúdo NOVO: o aluno ouve a fala de um desconhecido e
-   escolhe a melhor resposta. 24 questões. */
+/* A1 BLACK · Class 03 · Escuta (Functional Plus - Meeting Someone New)
+   Alinhado aos diálogos do slide: Hi! / Hello! / How are you? / What's your name? / Nice to
+   meet you. / Nice to meet you, too. / Where are you from? / Where in...? / See you later. /
+   Bye!. Conteúdo NOVO: o aluno ouve uma fala e escolhe a melhor resposta. 24 questões. */
 let n = 0;
 const q = (audioTexto, certa, iscas) => {
   const pos = n++ % 4;
@@ -33,30 +32,30 @@ DysePratica.iniciar({
   course: 'ativ-a1-black', aula: 3, num: 1, tipo: 'imagem',
   instrucao: 'Listen and choose the best answer',
   itens: [
-    q("It's cold today, right?", 'Yes, very cold!', ['Yes, I am.', 'Good luck!', 'Nice to meet you.']),
-    q('Is the pizza good here?', "Yes, it's very good.", ['Yes, I do.', 'Take care!', "I'm late!"]),
-    q('Is the train late?', 'Yes, about five minutes.', ["Yes, it's sunny.", 'Me too!', 'Have a nice day!']),
-    q('Wow, long line today!', 'I know! Very busy.', ['Yes, very sunny.', 'Nice to meet you.', 'Thanks, you too.']),
-    q('Have a good day!', 'Thanks, you too!', ['Me too!', 'Yes, about ten minutes.', 'Really?']),
-    q("I'm late for work!", 'Me too!', ['Yes, about ten minutes.', "Yes, it's the best.", 'Nice weather.']),
-    q('Busy day today?', 'Yes, a lot of work.', ['Yes, very sunny.', 'You too!', 'Good morning.']),
-    q('Good morning!', 'Morning!', ['Good luck!', 'Same here.', 'You too!']),
-    q("I have a big meeting today.", 'Good luck!', ['Nice weather!', 'Me too, it is cold.', 'Morning!']),
-    q('Nice day today, right?', 'Yes, sunny and warm!', ['Yes, a lot of work.', 'Good luck!', 'Take care.']),
-    q("It's a long day today.", 'Same here.', ['Yes, sunny and warm.', 'Yes, it is the best.', 'Good morning!']),
-    q('Is the coffee good here?', "Yes, it's the best.", ['Yes, about ten minutes.', 'Same here.', 'Really windy!']),
-    q('So windy today!', "Yes, it's terrible!", ['Yes, it is the best coffee.', 'Good luck!', 'Thanks, you too.']),
-    q('Take care!', 'You too!', ['Me too!', 'Really?', 'Yes, very busy.']),
-    q("The bus is twenty minutes late.", 'Really? Oh no!', ['Have a good day!', 'Yes, it is sunny.', 'Good morning.']),
-    q("It's a quiet day at work today.", 'Nice!', ['Good luck!', "Oh no, I'm late!", 'You too!']),
-    q('Bad weather today, right?', 'Yes, cloudy and cold.', ['Yes, very good food.', 'Thanks, you too!', 'Same here, good luck.']),
-    q("I'm early today!", 'Me too!', ['Take care!', 'Is the bus late?', 'Nice weather.']),
-    q('Is the food good here?', "Yes, it's very good.", ['Yes, about ten minutes.', 'Me too!', 'Sunny and hot.']),
-    q("Very hot today!", 'Yes! Finally some sun!', ['Yes, very busy line.', 'Take care.', 'Good luck!']),
-    q("I'm very busy this morning.", 'Same here. Good luck!', ['Nice weather!', 'Yes, sunny.', 'Is the coffee good?']),
-    q('Is the elevator slow today?', 'Yes, very slow!', ['Yes, very sunny!', 'Have a nice day!', 'Same here, good food.']),
-    q('Have a nice day!', 'Thanks! You too.', ['Good luck to me!', 'Really?', 'Yes, very hot.']),
-    q("It's a busy morning!", 'Yes, it is!', ['Yes, I am!', 'Good morning, take care?', 'Nice to meet you!'])
+    q("What's your name?", "I'm Daniel.", ["I'm from Canada.", 'Nice to meet you, too.', 'See you later!']),
+    q('Nice to meet you.', 'Nice to meet you, too.', ["I'm from Brazil.", 'Good!', 'My name is Ana.']),
+    q('Where are you from?', "I'm from Australia.", ["I'm fine.", "My name's Joe.", 'Bye!']),
+    q('How are you?', "Good! And you?", ["I'm from Turkey.", 'Nice to meet you.', 'In London.']),
+    q("I'm from Mexico.", 'Oh, great! Where in Mexico?', ["What's your name?", 'Nice to meet you, too.', 'Bye!']),
+    q('Where in England?', 'From Manchester.', ["I'm Tom.", 'Good, thanks!', 'Nice to meet you.']),
+    q('See you later!', 'Bye!', ['Nice to meet you.', "I'm from Korea.", 'Where in Brazil?']),
+    q("Hi! I'm Sara.", "Hi, Sara! I'm Leo.", ['Where in Canada?', 'Bye, Sara!', "I'm from Melbourne."]),
+    q('Where do you live?', 'I live in Toronto.', ["I'm Paul.", 'Nice to meet you.', 'Good!']),
+    q('Are you from Canada?', 'Yes, I am.', ['Yes, I do.', 'Nice to meet you.', "I'm Laura."]),
+    q('Hello! How are you?', "I'm good, thanks!", ['From Istanbul.', "My name's Ali.", 'See you later!']),
+    q('Where in Argentina?', 'I live in Buenos Aires.', ["I'm Carla.", 'Nice to meet you, too.', 'Yes, I am.']),
+    q("My name is Jonathan. What's your name?", "I'm Hannah.", ['From London.', 'Nice to meet you, too.', 'Good!']),
+    q('Bye, Mina!', 'Bye! See you later!', ['Nice to meet you.', "I'm from Seoul.", 'Where in Korea?']),
+    q('Where are you from, Ali?', "I'm from Turkey.", ["I'm Ali.", 'Good, and you?', 'Bye!']),
+    q('Brazil is beautiful!', 'Thank you!', ['Nice to meet you.', 'Bye!', "I'm Pedro."]),
+    q('Hi, nice to meet you.', 'Nice to meet you.', ['From Vancouver.', 'See you later.', 'Where in Canada?']),
+    q('Where in Australia?', 'From Melbourne.', ["I'm Justine.", 'Good!', 'Yes, I am.']),
+    q("I'm from South Korea.", 'Oh, nice! Where in South Korea?', ['Nice to meet you, too.', 'Good, thanks!', "What's your name?"]),
+    q('Are you from England?', "No, I'm not. I'm from Canada.", ["No, I don't.", 'Nice to meet you.', 'See you later!']),
+    q("What's your name?", 'My name is Isha.', ['I live in Mumbai.', "I'm from India.", 'Bye!']),
+    q('So, where are you from?', "I'm from Brazil. And you?", ['Nice to meet you, too.', 'Good!', 'Bye, Tom!']),
+    q('Where in Brazil?', 'I live in São Paulo.', ["I'm Pedro.", 'Thank you!', 'Nice to meet you.']),
+    q("Thank you! Turkey is nice, too.", 'Yes, it is.', ['Yes, I am.', "I'm from Turkey.", 'Nice to meet you.'])
   ]
 });
 </script>

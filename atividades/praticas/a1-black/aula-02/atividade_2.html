@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DYSE · A1 BLACK · Aula 2 · Which country?</title>
+<title>DYSE · A1 BLACK · Aula 2 · Days of the week</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,46 +17,45 @@
 <script src="/atividades/praticas/catalogo.js"></script>
 <script src="/atividades/praticas/praticas.js"></script>
 <script>
-/* A1 BLACK · Class 02 · Escuta (Functional Plus - Meeting Someone New)
-   Alinhado ao "Where are you from? / Where in...? / I live in..." do slide, com países e
-   cidades. Conteúdo NOVO: a pessoa diz a cidade onde mora e o aluno escolhe o país (geografia
-   verdadeira). 24 questões. */
-const PAIS = { 'gb-eng': 'England', mx: 'Mexico', ca: 'Canada', ar: 'Argentina', tr: 'Turkey', au: 'Australia', kr: 'South Korea', br: 'Brazil', us: 'The USA', jp: 'Japan', it: 'Italy', es: 'Spain', fr: 'France', 'in': 'India', de: 'Germany' };
+/* A1 BLACK · Class 02 · Escuta (How Are You Feeling? - days of the week)
+   Alinhado ao "Number the days of the week" do slide. O aluno ouve o dia (ou uma frase com o
+   dia, ou "What day is after/before...?") e escolhe. Semana começando na segunda, como no slide.
+   24 questões. */
 let n = 0;
 const q = (audioTexto, certa, iscas) => {
   const pos = n++ % 4;
   const cs = iscas.slice(0, 3);
   cs.splice(pos, 0, certa);
-  return { audioTexto, opcoes: cs.map(c => ({ label: PAIS[c], img: 'https://flagcdn.com/w320/' + c + '.png' })), certa: pos };
+  return { audioTexto, opcoes: cs.map(c => ({ label: c, icon: 'calendar_month' })), certa: pos };
 };
 DysePratica.iniciar({
   course: 'ativ-a1-black', aula: 2, num: 2, tipo: 'imagem',
-  instrucao: 'Listen: what country is the person from?',
+  instrucao: "Listen and choose the day",
   itens: [
-    q('I live in Toronto.', 'ca', ['us', 'gb-eng', 'au']),
-    q('I live in Manchester.', 'gb-eng', ['ca', 'au', 'us']),
-    q('I live in Guadalajara.', 'mx', ['es', 'ar', 'br']),
-    q('I live in Melbourne.', 'au', ['gb-eng', 'ca', 'us']),
-    q('I live in Istanbul.', 'tr', ['it', 'es', 'in']),
-    q('I live in Seoul.', 'kr', ['jp', 'in', 'tr']),
-    q('I live in Buenos Aires.', 'ar', ['mx', 'es', 'br']),
-    q('I live in São Paulo.', 'br', ['ar', 'mx', 'es']),
-    q('I live in Vancouver.', 'ca', ['au', 'us', 'gb-eng']),
-    q('I live in London.', 'gb-eng', ['us', 'ca', 'au']),
-    q('I live in Monterrey.', 'mx', ['ar', 'br', 'es']),
-    q('I live in Sydney.', 'au', ['ca', 'gb-eng', 'us']),
-    q('I live in Tokyo.', 'jp', ['kr', 'in', 'tr']),
-    q('I live in Houston.', 'us', ['ca', 'mx', 'au']),
-    q('I live in Rome.', 'it', ['es', 'fr', 'tr']),
-    q('I live in Madrid.', 'es', ['it', 'mx', 'ar']),
-    q('I live in Paris.', 'fr', ['it', 'de', 'es']),
-    q('I live in Mumbai.', 'in', ['tr', 'kr', 'jp']),
-    q('I live in Berlin.', 'de', ['fr', 'it', 'gb-eng']),
-    q('I live in Busan.', 'kr', ['jp', 'tr', 'in']),
-    q('I live in Rio de Janeiro.', 'br', ['es', 'mx', 'ar']),
-    q('I live in New York.', 'us', ['gb-eng', 'ca', 'au']),
-    q('I live in Osaka.', 'jp', ['kr', 'tr', 'in']),
-    q('I live in Barcelona.', 'es', ['it', 'fr', 'br'])
+    q("Monday", "Monday", ["Sunday", "Friday", "Thursday"]),
+    q("Tuesday", "Tuesday", ["Thursday", "Saturday", "Monday"]),
+    q("Wednesday", "Wednesday", ["Monday", "Tuesday", "Sunday"]),
+    q("Thursday", "Thursday", ["Tuesday", "Saturday", "Wednesday"]),
+    q("Friday", "Friday", ["Monday", "Sunday", "Saturday"]),
+    q("Saturday", "Saturday", ["Sunday", "Thursday", "Tuesday"]),
+    q("Sunday", "Sunday", ["Saturday", "Monday", "Wednesday"]),
+    q("It's Friday, I'm happy!", "Friday", ["Monday", "Sunday", "Tuesday"]),
+    q("I'm tired on Mondays.", "Monday", ["Sunday", "Friday", "Saturday"]),
+    q("My English class is on Wednesday.", "Wednesday", ["Thursday", "Tuesday", "Sunday"]),
+    q("We're travelling on Saturday.", "Saturday", ["Sunday", "Thursday", "Monday"]),
+    q("I'm bored on Sundays.", "Sunday", ["Saturday", "Monday", "Friday"]),
+    q("See you on Thursday!", "Thursday", ["Tuesday", "Wednesday", "Friday"]),
+    q("Her birthday is on Tuesday.", "Tuesday", ["Thursday", "Monday", "Saturday"]),
+    q("What day is after Monday?", "Tuesday", ["Sunday", "Wednesday", "Friday"]),
+    q("What day is after Thursday?", "Friday", ["Wednesday", "Saturday", "Monday"]),
+    q("What day is before Saturday?", "Friday", ["Sunday", "Thursday", "Tuesday"]),
+    q("What day is before Monday?", "Sunday", ["Tuesday", "Saturday", "Friday"]),
+    q("What day is after Saturday?", "Sunday", ["Friday", "Monday", "Thursday"]),
+    q("What day is before Thursday?", "Wednesday", ["Friday", "Tuesday", "Monday"]),
+    q("What day is after Tuesday?", "Wednesday", ["Monday", "Thursday", "Sunday"]),
+    q("What day is before Wednesday?", "Tuesday", ["Thursday", "Monday", "Saturday"]),
+    q("The weekend is Saturday and...", "Sunday", ["Monday", "Friday", "Thursday"]),
+    q("The first day of the week is...", "Monday", ["Friday", "Wednesday", "Saturday"])
   ]
 });
 </script>

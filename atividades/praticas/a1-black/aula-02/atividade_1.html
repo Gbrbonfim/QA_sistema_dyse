@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DYSE · A1 BLACK · Aula 2 · What do you say?</title>
+<title>DYSE · A1 BLACK · Aula 2 · How do they feel?</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,45 +17,45 @@
 <script src="/atividades/praticas/catalogo.js"></script>
 <script src="/atividades/praticas/praticas.js"></script>
 <script>
-/* A1 BLACK · Class 02 · Escuta (Functional Plus - Meeting Someone New)
-   Alinhado aos diálogos do slide: Hi! / Hello! / How are you? / What's your name? / Nice to
-   meet you. / Nice to meet you, too. / Where are you from? / Where in...? / See you later. /
-   Bye!. Conteúdo NOVO: o aluno ouve uma fala e escolhe a melhor resposta. 24 questões. */
+/* A1 BLACK · Class 02 · Escuta (How Are You Feeling? - feelings)
+   Alinhado ao "Match the emojis to the feelings" do slide (angry, happy, tired, bored, sad,
+   sick, afraid, surprised). O aluno ouve a frase e escolhe o emoji. 24 questões. */
+const EMO = {"angry": "1f620", "happy": "1f600", "tired": "1f62b", "bored": "1f611", "sad": "1f622", "sick": "1f912", "afraid": "1f628", "surprised": "1f62e"};
 let n = 0;
 const q = (audioTexto, certa, iscas) => {
   const pos = n++ % 4;
-  const ns = iscas.slice(0, 3);
-  ns.splice(pos, 0, certa);
-  return { audioTexto, opcoes: ns.map(c => ({ label: c, icon: 'chat' })), certa: pos };
+  const cs = iscas.slice(0, 3);
+  cs.splice(pos, 0, certa);
+  return { audioTexto, opcoes: cs.map(c => ({ label: c, img: 'https://fonts.gstatic.com/s/e/notoemoji/latest/' + EMO[c] + '/512.png' })), certa: pos };
 };
 DysePratica.iniciar({
   course: 'ativ-a1-black', aula: 2, num: 1, tipo: 'imagem',
-  instrucao: 'Listen and choose the best answer',
+  instrucao: "Listen: how does the person feel?",
   itens: [
-    q("What's your name?", "I'm Daniel.", ["I'm from Canada.", 'Nice to meet you, too.', 'See you later!']),
-    q('Nice to meet you.', 'Nice to meet you, too.', ["I'm from Brazil.", 'Good!', 'My name is Ana.']),
-    q('Where are you from?', "I'm from Australia.", ["I'm fine.", "My name's Joe.", 'Bye!']),
-    q('How are you?', "Good! And you?", ["I'm from Turkey.", 'Nice to meet you.', 'In London.']),
-    q("I'm from Mexico.", 'Oh, great! Where in Mexico?', ["What's your name?", 'Nice to meet you, too.', 'Bye!']),
-    q('Where in England?', 'From Manchester.', ["I'm Tom.", 'Good, thanks!', 'Nice to meet you.']),
-    q('See you later!', 'Bye!', ['Nice to meet you.', "I'm from Korea.", 'Where in Brazil?']),
-    q("Hi! I'm Sara.", "Hi, Sara! I'm Leo.", ['Where in Canada?', 'Bye, Sara!', "I'm from Melbourne."]),
-    q('Where do you live?', 'I live in Toronto.', ["I'm Paul.", 'Nice to meet you.', 'Good!']),
-    q('Are you from Canada?', 'Yes, I am.', ['Yes, I do.', 'Nice to meet you.', "I'm Laura."]),
-    q('Hello! How are you?', "I'm good, thanks!", ['From Istanbul.', "My name's Ali.", 'See you later!']),
-    q('Where in Argentina?', 'I live in Buenos Aires.', ["I'm Carla.", 'Nice to meet you, too.', 'Yes, I am.']),
-    q("My name is Jonathan. What's your name?", "I'm Hannah.", ['From London.', 'Nice to meet you, too.', 'Good!']),
-    q('Bye, Mina!', 'Bye! See you later!', ['Nice to meet you.', "I'm from Seoul.", 'Where in Korea?']),
-    q('Where are you from, Ali?', "I'm from Turkey.", ["I'm Ali.", 'Good, and you?', 'Bye!']),
-    q('Brazil is beautiful!', 'Thank you!', ['Nice to meet you.', 'Bye!', "I'm Pedro."]),
-    q('Hi, nice to meet you.', 'Nice to meet you.', ['From Vancouver.', 'See you later.', 'Where in Canada?']),
-    q('Where in Australia?', 'From Melbourne.', ["I'm Justine.", 'Good!', 'Yes, I am.']),
-    q("I'm from South Korea.", 'Oh, nice! Where in South Korea?', ['Nice to meet you, too.', 'Good, thanks!', "What's your name?"]),
-    q('Are you from England?', "No, I'm not. I'm from Canada.", ["No, I don't.", 'Nice to meet you.', 'See you later!']),
-    q("What's your name?", 'My name is Isha.', ['I live in Mumbai.', "I'm from India.", 'Bye!']),
-    q('So, where are you from?', "I'm from Brazil. And you?", ['Nice to meet you, too.', 'Good!', 'Bye, Tom!']),
-    q('Where in Brazil?', 'I live in São Paulo.', ["I'm Pedro.", 'Thank you!', 'Nice to meet you.']),
-    q("Thank you! Turkey is nice, too.", 'Yes, it is.', ['Yes, I am.', "I'm from Turkey.", 'Nice to meet you.'])
+    q("I'm happy today.", "happy", ["sad", "angry", "tired"]),
+    q("I'm tired. I didn't sleep well.", "tired", ["happy", "surprised", "angry"]),
+    q("She's sad.", "sad", ["happy", "bored", "surprised"]),
+    q("He's angry.", "angry", ["happy", "tired", "afraid"]),
+    q("I'm sick. I'm at home today.", "sick", ["happy", "surprised", "bored"]),
+    q("They're bored in class.", "bored", ["afraid", "angry", "sick"]),
+    q("I'm afraid of spiders.", "afraid", ["happy", "bored", "tired"]),
+    q("Wow! I'm really surprised!", "surprised", ["sick", "sad", "tired"]),
+    q("My cat is sick.", "sick", ["angry", "happy", "surprised"]),
+    q("We're happy. It's Friday!", "happy", ["sad", "sick", "afraid"]),
+    q("I'm afraid of flying.", "afraid", ["bored", "happy", "surprised"]),
+    q("He's really angry with his brother.", "angry", ["happy", "surprised", "bored"]),
+    q("Lucas is tired after work.", "tired", ["surprised", "angry", "happy"]),
+    q("It's a sad film.", "sad", ["happy", "surprised", "angry"]),
+    q("I'm bored. There's nothing to do.", "bored", ["surprised", "afraid", "angry"]),
+    q("She's surprised by the gift.", "surprised", ["tired", "bored", "sick"]),
+    q("Hannah is happy. She's going to Paris!", "happy", ["sick", "tired", "afraid"]),
+    q("Are you sick? You don't look well.", "sick", ["happy", "surprised", "angry"]),
+    q("The children are afraid of the dog.", "afraid", ["happy", "tired", "bored"]),
+    q("I'm not happy. I'm sad.", "sad", ["happy", "surprised", "tired"]),
+    q("He isn't tired. He's angry!", "angry", ["tired", "sad", "sick"]),
+    q("We aren't happy. We're bored.", "bored", ["happy", "afraid", "surprised"]),
+    q("She isn't sad. She's surprised!", "surprised", ["sad", "sick", "angry"]),
+    q("I'm not sick. I'm just tired.", "tired", ["sick", "happy", "afraid"])
   ]
 });
 </script>

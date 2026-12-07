@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DYSE · A1 BLACK · Aula 5 · The cashier says...</title>
+<title>DYSE · A1 BLACK · Aula 5 · The stylist's questions</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,35 +17,36 @@
 <script src="/atividades/praticas/catalogo.js"></script>
 <script src="/atividades/praticas/praticas.js"></script>
 <script>
-/* A1 BLACK · Class 05 · Escrita (Ordering Food - Drive-Thru)
-   Alinhado às falas do atendente no slide (Hello! Welcome! / What can I get for you? /
-   Anything else? / That's $... / Your total comes to... / First window. / You're welcome. /
-   Have a nice day!). Conteúdo NOVO. A isca é a palavra errada. 20 questões. */
+/* A1 BLACK · Class 05 · Escrita (At the Hair Salon / Barber Shop)
+   Alinhado às falas do barbeiro/cabeleireiro no slide (Hello. Please sit down. / What would
+   you like? / Just a trim? / Would you like a clean shave? / Would you like a haircut? / Got
+   it. / Bangs would look very good on you. / A little shorter?). Conteúdo NOVO. A isca é a
+   palavra errada. 20 questões. */
 const M = pt => 'Write it in English: "' + pt + '"';
 DysePratica.iniciar({
   course: 'ativ-a1-black', aula: 5, num: 4, tipo: 'montar',
   instrucao: 'Click the words and make the sentence (one word is extra)',
   itens: [
-    { contexto: M('Olá! Bem-vindo!'), palavras: ['Hello!', 'Welcome'], isca: ['Bye'], fim: '!', traducao: 'Olá! Bem-vindo!' },
-    { contexto: M('O que vai querer?'), palavras: ['What', 'can', 'I', 'get', 'for', 'you'], isca: ['to'], fim: '?', traducao: 'O que vai querer? (O que posso trazer para você?)' },
-    { contexto: M('Mais alguma coisa?'), palavras: ['Anything', 'else'], isca: ['all'], fim: '?', traducao: 'Mais alguma coisa?' },
-    { contexto: M('Dá 9 dólares.'), palavras: ["That's", 'nine', 'dollars'], isca: ['dollar'], fim: '.', traducao: 'Dá 9 dólares.' },
-    { contexto: M('O total dá 12 dólares. Primeira janela.'), palavras: ['Your', 'total', 'comes', 'to', 'twelve', 'dollars.', 'First', 'window'], isca: ['for'], fim: '.', traducao: 'O total dá 12 dólares. Primeira janela.' },
-    { contexto: M('De nada.'), palavras: ["You're", 'welcome'], isca: ['thank'], fim: '.', traducao: 'De nada.' },
-    { contexto: M('Obrigado! Tenha um ótimo dia!'), palavras: ['Thank', 'you!', 'Have', 'a', 'nice', 'day'], isca: ['take'], fim: '!', traducao: 'Obrigado! Tenha um ótimo dia!' },
-    { contexto: M('Certo, então: um hambúrguer e uma Coca pequena?'), palavras: ['Alright,', 'so', 'I', 'have', 'a', 'hamburger', 'and', 'a', 'small', 'Coke'], isca: ['large'], fim: '?', traducao: 'Certo, então: um hambúrguer e uma Coca pequena?' },
-    { contexto: M('Que tamanho?'), palavras: ['What', 'size'], isca: ['sizes'], fim: '?', traducao: 'Que tamanho?' },
-    { contexto: M('Pequeno, médio ou grande?'), palavras: ['Small,', 'medium', 'or', 'large'], isca: ['and'], fim: '?', traducao: 'Pequeno, médio ou grande?' },
-    { contexto: M('Algo para beber?'), palavras: ['Anything', 'to', 'drink'], isca: ['for'], fim: '?', traducao: 'Algo para beber?' },
-    { contexto: M('Alguma coisa de sobremesa?'), palavras: ['Anything', 'for', 'dessert'], isca: ['to'], fim: '?', traducao: 'Alguma coisa de sobremesa?' },
-    { contexto: M('Sim, por favor.'), palavras: ['Yes,', 'please'], isca: ['welcome'], fim: '.', traducao: 'Sim, por favor.' },
-    { contexto: M('Dá 7 dólares e 50.'), palavras: ["That's", 'seven', 'fifty'], isca: ['seventy'], fim: '.', traducao: 'Dá 7,50.' },
-    { contexto: M('Segunda janela, por favor.'), palavras: ['Second', 'window,', 'please'], isca: ['first'], fim: '.', traducao: 'Segunda janela, por favor.' },
-    { contexto: M('Mais alguma coisa? — É só isso.'), palavras: ['Anything', 'else?', "That's", 'all'], isca: ['it'], fim: '.', traducao: 'Mais alguma coisa? — É só isso.' },
-    { contexto: M('Olá! Bem-vindo! O que vai querer?'), palavras: ['Hello!', 'Welcome!', 'What', 'can', 'I', 'get', 'for', 'you'], isca: ['do'], fim: '?', traducao: 'Olá! Bem-vindo! O que vai querer?' },
-    { contexto: M('Uma batata grande ou média?'), palavras: ['Large', 'or', 'medium', 'fries'], isca: ['and'], fim: '?', traducao: 'Batata grande ou média?' },
-    { contexto: M('Obrigado. — De nada.'), palavras: ['Thank', 'you.', "You're", 'welcome'], isca: ['please'], fim: '.', traducao: 'Obrigado. — De nada.' },
-    { contexto: M('Aqui está o seu pedido.'), palavras: ['Here', 'is', 'your', 'order'], isca: ['are'], fim: '.', traducao: 'Aqui está o seu pedido.' }
+    { contexto: M('Olá. Sente-se, por favor.'), palavras: ['Hello.', 'Please', 'sit', 'down'], isca: ['up'], fim: '.', traducao: 'Olá. Sente-se, por favor.' },
+    { contexto: M('O que você gostaria?'), palavras: ['What', 'would', 'you', 'like'], isca: ['do'], fim: '?', traducao: 'O que você gostaria?' },
+    { contexto: M('Só aparar?'), palavras: ['Just', 'a', 'trim'], isca: ['shave'], fim: '?', traducao: 'Só aparar?' },
+    { contexto: M('Você gostaria de fazer a barba bem rente?'), palavras: ['Would', 'you', 'like', 'a', 'clean', 'shave'], isca: ['Do'], fim: '?', traducao: 'Você gostaria de fazer a barba bem rente?' },
+    { contexto: M('Você gostaria de um corte?'), palavras: ['Would', 'you', 'like', 'a', 'haircut'], isca: ['likes'], fim: '?', traducao: 'Você gostaria de um corte?' },
+    { contexto: M('Entendi. Barba rente.'), palavras: ['Got', 'it.', 'Clean', 'shave'], isca: ['trim'], fim: '.', traducao: 'Entendi. Barba rente.' },
+    { contexto: M('A franja ficaria muito bem em você.'), palavras: ['Bangs', 'would', 'look', 'very', 'good', 'on', 'you'], isca: ['in'], fim: '.', traducao: 'A franja ficaria muito bem em você.' },
+    { contexto: M('Um pouco mais curto?'), palavras: ['A', 'little', 'shorter'], isca: ['long'], fim: '?', traducao: 'Um pouco mais curto?' },
+    { contexto: M('Bem-vinda! O que você gostaria?'), palavras: ['Welcome!', 'What', 'would', 'you', 'like'], isca: ['are'], fim: '?', traducao: 'Bem-vinda! O que você gostaria?' },
+    { contexto: M('Você gostaria de lavar e escovar?'), palavras: ['Would', 'you', 'like', 'a', 'wash', 'and', 'blow-dry'], isca: ['shave'], fim: '?', traducao: 'Você gostaria de lavar e escovar?' },
+    { contexto: M('Ótimo! Só aparar?'), palavras: ['Great!', 'Just', 'a', 'trim'], isca: ['haircut'], fim: '?', traducao: 'Ótimo! Só aparar?' },
+    { contexto: M('Bom dia. O que você gostaria?'), palavras: ['Good', 'morning.', 'What', 'would', 'you', 'like'], isca: ['do'], fim: '?', traducao: 'Bom dia. O que você gostaria?' },
+    { contexto: M('Você gostaria de franja?'), palavras: ['Would', 'you', 'like', 'bangs'], isca: ['beard'], fim: '?', traducao: 'Você gostaria de franja?' },
+    { contexto: M('Não muito curto?'), palavras: ['Not', 'too', 'short'], isca: ['long'], fim: '?', traducao: 'Não muito curto?' },
+    { contexto: M('Claro! Você gostaria de um corte?'), palavras: ['Sure!', 'Would', 'you', 'like', 'a', 'haircut'], isca: ['shave'], fim: '?', traducao: 'Claro! Você gostaria de um corte?' },
+    { contexto: M('Oi, querida! Bem-vinda.'), palavras: ['Hi,', 'dear!', 'Welcome'], isca: ['Bye'], fim: '.', traducao: 'Oi, querida! Bem-vinda.' },
+    { contexto: M('Você gostaria de um corte curto?'), palavras: ['Would', 'you', 'like', 'a', 'short', 'haircut'], isca: ['long'], fim: '?', traducao: 'Você gostaria de um corte curto?' },
+    { contexto: M('O seu cabelo é ondulado.'), palavras: ['Your', 'hair', 'is', 'wavy'], isca: ['curly'], fim: '.', traducao: 'O seu cabelo é ondulado.' },
+    { contexto: M('Lavar e escovar?'), palavras: ['Wash', 'and', 'blow-dry'], isca: ['trim'], fim: '?', traducao: 'Lavar e escovar?' },
+    { contexto: M('Ficou lindo!'), palavras: ['It', 'looks', 'beautiful'], isca: ['look'], fim: '!', traducao: 'Ficou lindo!' }
   ]
 });
 </script>

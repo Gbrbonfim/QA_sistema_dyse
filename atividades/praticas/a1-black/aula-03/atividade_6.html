@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DYSE · A1 BLACK · Aula 3 · In the coffee line</title>
+<title>DYSE · A1 BLACK · Aula 3 · First day of class</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,28 +17,30 @@
 <script src="/atividades/praticas/catalogo.js"></script>
 <script src="/atividades/praticas/praticas.js"></script>
 <script>
-/* A1 BLACK · Class 03 · Leitura (Functional Plus - Everyday Small Talk with Strangers)
-   Alinhado ao Practice "In a line (food)" e ao Dialogue 2 do slide (Wow, long line today! /
-   Is the coffee good here? / Have a good day! / You too!), com tópicos bons de small talk
-   (comida, tempo, roupas). Conteúdo NOVO: duas pessoas conversam na fila de uma cafeteria.
-   20 questões: 12 de "próxima fala" + 8 de compreensão. */
+/* A1 BLACK · Class 03 · Leitura (Functional Plus - Meeting Someone New)
+   Alinhado aos diálogos do slide (Hello! / How are you? / Good! / What's your name? / Nice to
+   meet you. / So, are you from...? / Oh, really? Where in...?). Conteúdo NOVO: a Emma e o Kenji
+   se conhecem no primeiro dia de um curso. 20 questões: 12 de "próxima fala" + 8 de
+   compreensão. */
 const D = [
-  ['Nina', 'Hi! Wow, long line today!'],
-  ['Sam', 'I know! Very busy.'],
-  ['Nina', 'Is the coffee good here?'],
-  ['Sam', "Yes, it's the best. And the cake is very good, too."],
-  ['Nina', 'Really? Is the chocolate cake good?'],
-  ['Sam', "Yes, it's great!"],
-  ['Nina', 'Nice! Finally some sun today, right?'],
-  ['Sam', "Yes, it's sunny and warm. Nice weather!"],
-  ['Nina', 'Nice jacket! The color is beautiful.'],
-  ['Sam', "Thanks! It's new."],
-  ['Nina', "Oh, it's my turn. A coffee and a chocolate cake, please!"],
-  ['Sam', 'Good choice!'],
-  ['Nina', 'Thanks! Have a good day!'],
-  ['Sam', 'You too!']
+  ['Emma', 'Hello! How are you?'],
+  ['Kenji', "Good! What's your name?"],
+  ['Emma', "I'm Emma."],
+  ['Kenji', "Emma, I'm Kenji. Nice to meet you!"],
+  ['Emma', 'Nice to meet you, too!'],
+  ['Kenji', 'So, are you from England?'],
+  ['Emma', "No, I'm not. I'm from Canada."],
+  ['Kenji', 'Oh, really? Where in Canada?'],
+  ['Emma', 'From Vancouver. And you? Where are you from?'],
+  ['Kenji', "I'm from Japan."],
+  ['Emma', 'Oh, nice! Where in Japan?'],
+  ['Kenji', 'I live in Osaka.'],
+  ['Emma', 'Japan is beautiful!'],
+  ['Kenji', 'Thank you! Canada is beautiful, too.'],
+  ['Emma', 'Yes, it is! Oh, the class is starting. See you later, Kenji!'],
+  ['Kenji', 'Bye, Emma!']
 ];
-const lado = q => q === 'Nina' ? 'a' : 'b';
+const lado = q => q === 'Emma' ? 'a' : 'b';
 const prox = (k, opcoes, certa, traducao) => ({
   chat: D.slice(0, k).map(([quem, texto]) => ({ quem, texto, lado: lado(quem) })),
   quemProximo: D[k][0], ladoProximo: lado(D[k][0]), opcoes, certa, completa: D[k][1], traducao
@@ -47,26 +49,26 @@ DysePratica.iniciar({
   course: 'ativ-a1-black', aula: 3, num: 6, tipo: 'escolha',
   instrucao: 'Read the conversation and choose the next line',
   itens: [
-    prox(1, ['I know! Very busy.', 'I knows! Very busy.', 'I know! Very sunny.'], 0, 'Eu sei! Muito movimentado.'),
-    prox(2, ['Are the coffee good here?', 'Is the coffee good here?', 'Is the coffee here good is?'], 1, 'O café é bom aqui?'),
-    prox(3, ["Yes, it's the good. And the cake is very good, too.", "Yes, it's best. And the cake are very good, too.", "Yes, it's the best. And the cake is very good, too."], 2, 'Sim, é o melhor. E o bolo também é muito bom.'),
-    prox(4, ['Really? Is the chocolate cake good?', 'Really? Are the chocolate cake good?', 'Really? Is good the chocolate cake?'], 0, 'Sério? O bolo de chocolate é bom?'),
-    prox(5, ["Yes, it's terrible!", "Yes, it's great!", "Yes, I'm great!"], 1, 'Sim, é ótimo!'),
-    prox(6, ['Nice! Finally some sunny today, right?', 'Nice! Finally some sun today, no?, right', 'Nice! Finally some sun today, right?'], 2, 'Legal! Finalmente um pouco de sol hoje, né?'),
-    prox(7, ["Yes, it's sunny and warm. Nice weather!", "Yes, it's cloudy and cold. Nice weather!", "Yes, it's sun and warm. Nice weather!"], 0, 'Sim, está ensolarado e quente. Tempo bom!'),
-    prox(8, ['Nice jacket! The color are beautiful.', 'Nice jacket! The color is beautiful.', 'Nice jacket! Take care.'], 1, 'Jaqueta bonita! A cor é linda.'),
-    prox(9, ["Thanks! It's news.", "Me too! It's new.", "Thanks! It's new."], 2, 'Obrigado! É nova.'),
-    prox(10, ["Oh, it's my turn. A coffee and a chocolate cake, please!", "Oh, it's my turn. A coffee and a chocolate cake, thanks you!", "Oh, it's my turn. Have a good day, please!"], 0, 'Ah, é a minha vez. Um café e um bolo de chocolate, por favor!'),
-    prox(12, ['Thanks! Have a good days!', 'Thanks! Have a good day!', 'Thanks! Good luck to day!'], 1, 'Obrigada! Tenha um bom dia!'),
-    prox(13, ['Me too!', 'Same here!', 'You too!'], 2, 'Você também!'),
-    { instrucao: 'Where are Nina and Sam?', frase: 'In a ___.', opcoes: ['coffee line', 'bus', 'elevator'], certa: 0, traducao: 'Numa fila de cafeteria.' },
-    { instrucao: 'Is the line short?', frase: '___. It is long.', opcoes: ['Yes, it is', "No, it isn't", 'Yes, very short'], certa: 1, traducao: 'Não. Está longa.' },
-    { instrucao: 'Is the coffee good there?', frase: "Yes, it's the ___.", opcoes: ['worst', 'cake', 'best'], certa: 2, traducao: 'Sim, é o melhor.' },
-    { instrucao: 'What cake is great?', frase: 'The ___ cake.', opcoes: ['chocolate', 'orange', 'carrot'], certa: 0, traducao: 'O bolo de chocolate.' },
-    { instrucao: 'How is the weather?', frase: 'Sunny and ___.', opcoes: ['cold', 'warm', 'windy'], certa: 1, traducao: 'Ensolarado e quente.' },
-    { instrucao: 'What is new?', frase: "Sam's ___.", opcoes: ['coffee', 'cake', 'jacket'], certa: 2, traducao: 'A jaqueta do Sam.' },
-    { instrucao: 'What does Nina order?', frase: 'A coffee and a ___.', opcoes: ['chocolate cake', 'tea', 'sandwich'], certa: 0, traducao: 'Um café e um bolo de chocolate.' },
-    { instrucao: 'What topics do they talk about?', frase: '___', opcoes: ['Money and politics', 'Food, weather and clothes', 'Health and religion'], certa: 1, traducao: 'Comida, tempo e roupas.' }
+    prox(1, ["Good! What's your name?", "I'm from Japan! What's your name?", "Good! Where's your name?"], 0, 'Bem! Qual é o seu nome?'),
+    prox(2, ["I'm from Emma.", "I'm Emma.", "I Emma."], 1, 'Sou a Emma.'),
+    prox(3, ["Emma, I'm Kenji. Nice to meet you, too!", "Emma, I'm Kenji. See you later!", "Emma, I'm Kenji. Nice to meet you!"], 2, 'Emma, sou o Kenji. Prazer em te conhecer!'),
+    prox(4, ['Nice to meet you, too!', 'Nice to meet you, two!', 'Nice meet you, too!'], 0, 'Prazer em te conhecer também!'),
+    prox(5, ['So, is you from England?', 'So, are you from England?', 'So, are you England?'], 1, 'Então, você é da Inglaterra?'),
+    prox(6, ["No, I don't. I'm from Canada.", "No, I'm not. I'm Canada.", "No, I'm not. I'm from Canada."], 2, 'Não. Sou do Canadá.'),
+    prox(7, ['Oh, really? Where in Canada?', 'Oh, really? Where from Canada?', 'Oh, really? What in Canada?'], 0, 'Ah, é mesmo? De onde no Canadá?'),
+    prox(8, ['From Vancouver. And you? Where is you from?', 'From Vancouver. And you? Where are you from?', 'In Vancouver. And you? How are you from?'], 1, 'De Vancouver. E você? De onde você é?'),
+    prox(10, ['Oh, nice! Where on Japan?', 'Oh, nice! Where are Japan?', 'Oh, nice! Where in Japan?'], 2, 'Ah, legal! De onde no Japão?'),
+    prox(11, ['I live in Osaka.', 'I living in Osaka.', 'I live from Osaka.'], 0, 'Moro em Osaka.'),
+    prox(13, ["You're welcome! Canada is beautiful, too.", 'Thank you! Canada is beautiful, too.', 'Thank you! Canada are beautiful, too.'], 1, 'Obrigado! O Canadá é lindo também.'),
+    prox(15, ['Nice to meet you, Emma!', 'Hi, Emma!', 'Bye, Emma!'], 2, 'Tchau, Emma!'),
+    { instrucao: 'How is Kenji?', frase: "He's ___.", opcoes: ['good', 'from Canada', 'Emma'], certa: 0, traducao: 'Ele está bem.' },
+    { instrucao: 'Is Emma from England?', frase: '___', opcoes: ['Yes, she is.', "No, she isn't.", "No, she doesn't."], certa: 1, traducao: 'Não.' },
+    { instrucao: 'Where is Emma from?', frase: "She's from ___.", opcoes: ['England', 'Japan', 'Canada'], certa: 2, traducao: 'Ela é do Canadá.' },
+    { instrucao: 'Where in Canada?', frase: 'From ___.', opcoes: ['Vancouver', 'Toronto', 'Osaka'], certa: 0, traducao: 'De Vancouver.' },
+    { instrucao: 'Where is Kenji from?', frase: "He's from ___.", opcoes: ['South Korea', 'Japan', 'China'], certa: 1, traducao: 'Ele é do Japão.' },
+    { instrucao: 'Where does Kenji live?', frase: 'In ___.', opcoes: ['Tokyo', 'Vancouver', 'Osaka'], certa: 2, traducao: 'Em Osaka.' },
+    { instrucao: 'What does Emma say about Japan?', frase: 'Japan is ___!', opcoes: ['beautiful', 'nice, too', 'great'], certa: 0, traducao: 'O Japão é lindo!' },
+    { instrucao: 'What do they say at the end?', frase: '___', opcoes: ['Nice to meet you!', 'See you later! / Bye!', 'How are you?'], certa: 1, traducao: 'Até mais! / Tchau!' }
   ]
 });
 </script>

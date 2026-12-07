@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DYSE · A1 BLACK · Aula 2 · First day of class</title>
+<title>DYSE · A1 BLACK · Aula 2 · A trip to London</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,58 +17,54 @@
 <script src="/atividades/praticas/catalogo.js"></script>
 <script src="/atividades/praticas/praticas.js"></script>
 <script>
-/* A1 BLACK · Class 02 · Leitura (Functional Plus - Meeting Someone New)
-   Alinhado aos diálogos do slide (Hello! / How are you? / Good! / What's your name? / Nice to
-   meet you. / So, are you from...? / Oh, really? Where in...?). Conteúdo NOVO: a Emma e o Kenji
-   se conhecem no primeiro dia de um curso. 20 questões: 12 de "próxima fala" + 8 de
-   compreensão. */
+/* A1 BLACK · Class 02 · Leitura (How Are You Feeling? - dialogue)
+   Alinhado ao diálogo Kimberly e Hannah do slide (happy / travelling next month / surprised /
+   afraid of flying / It's safe to travel by plane). Conteúdo NOVO: Tom e Maria. 20 questões:
+   12 de "próxima fala" + 8 de compreensão. */
 const D = [
-  ['Emma', 'Hello! How are you?'],
-  ['Kenji', "Good! What's your name?"],
-  ['Emma', "I'm Emma."],
-  ['Kenji', "Emma, I'm Kenji. Nice to meet you!"],
-  ['Emma', 'Nice to meet you, too!'],
-  ['Kenji', 'So, are you from England?'],
-  ['Emma', "No, I'm not. I'm from Canada."],
-  ['Kenji', 'Oh, really? Where in Canada?'],
-  ['Emma', 'From Vancouver. And you? Where are you from?'],
-  ['Kenji', "I'm from Japan."],
-  ['Emma', 'Oh, nice! Where in Japan?'],
-  ['Kenji', 'I live in Osaka.'],
-  ['Emma', 'Japan is beautiful!'],
-  ['Kenji', 'Thank you! Canada is beautiful, too.'],
-  ['Emma', 'Yes, it is! Oh, the class is starting. See you later, Kenji!'],
-  ['Kenji', 'Bye, Emma!']
-];
-const lado = q => q === 'Emma' ? 'a' : 'b';
+  ["Tom", "Hi, Maria! How are you today?"],
+  ["Maria", "I'm really happy! My sister and I are travelling next month."],
+  ["Tom", "Wow, that's great! Where are you going?"],
+  ["Maria", "London! I was really surprised when she told me."],
+  ["Tom", "London is beautiful! Are you excited?"],
+  ["Maria", "Yes, I am. But there is one problem."],
+  ["Tom", "Oh no! What's the problem?"],
+  ["Maria", "I'm afraid of flying!"],
+  ["Tom", "Don't worry! It's safe to travel by plane."],
+  ["Maria", "Are you afraid of flying, Tom?"],
+  ["Tom", "No, I'm not. I love planes!"],
+  ["Maria", "When is your next trip?"],
+  ["Tom", "On Saturday. I'm going to Rio."],
+  ["Maria", "Have a good trip, Tom!"]];
+const lado = q => q === "Tom" ? 'a' : 'b';
 const prox = (k, opcoes, certa, traducao) => ({
   chat: D.slice(0, k).map(([quem, texto]) => ({ quem, texto, lado: lado(quem) })),
   quemProximo: D[k][0], ladoProximo: lado(D[k][0]), opcoes, certa, completa: D[k][1], traducao
 });
 DysePratica.iniciar({
   course: 'ativ-a1-black', aula: 2, num: 6, tipo: 'escolha',
-  instrucao: 'Read the conversation and choose the next line',
+  instrucao: "Read the conversation and choose the next line",
   itens: [
-    prox(1, ["Good! What's your name?", "I'm from Japan! What's your name?", "Good! Where's your name?"], 0, 'Bem! Qual é o seu nome?'),
-    prox(2, ["I'm from Emma.", "I'm Emma.", "I Emma."], 1, 'Sou a Emma.'),
-    prox(3, ["Emma, I'm Kenji. Nice to meet you, too!", "Emma, I'm Kenji. See you later!", "Emma, I'm Kenji. Nice to meet you!"], 2, 'Emma, sou o Kenji. Prazer em te conhecer!'),
-    prox(4, ['Nice to meet you, too!', 'Nice to meet you, two!', 'Nice meet you, too!'], 0, 'Prazer em te conhecer também!'),
-    prox(5, ['So, is you from England?', 'So, are you from England?', 'So, are you England?'], 1, 'Então, você é da Inglaterra?'),
-    prox(6, ["No, I don't. I'm from Canada.", "No, I'm not. I'm Canada.", "No, I'm not. I'm from Canada."], 2, 'Não. Sou do Canadá.'),
-    prox(7, ['Oh, really? Where in Canada?', 'Oh, really? Where from Canada?', 'Oh, really? What in Canada?'], 0, 'Ah, é mesmo? De onde no Canadá?'),
-    prox(8, ['From Vancouver. And you? Where is you from?', 'From Vancouver. And you? Where are you from?', 'In Vancouver. And you? How are you from?'], 1, 'De Vancouver. E você? De onde você é?'),
-    prox(10, ['Oh, nice! Where on Japan?', 'Oh, nice! Where are Japan?', 'Oh, nice! Where in Japan?'], 2, 'Ah, legal! De onde no Japão?'),
-    prox(11, ['I live in Osaka.', 'I living in Osaka.', 'I live from Osaka.'], 0, 'Moro em Osaka.'),
-    prox(13, ["You're welcome! Canada is beautiful, too.", 'Thank you! Canada is beautiful, too.', 'Thank you! Canada are beautiful, too.'], 1, 'Obrigado! O Canadá é lindo também.'),
-    prox(15, ['Nice to meet you, Emma!', 'Hi, Emma!', 'Bye, Emma!'], 2, 'Tchau, Emma!'),
-    { instrucao: 'How is Kenji?', frase: "He's ___.", opcoes: ['good', 'from Canada', 'Emma'], certa: 0, traducao: 'Ele está bem.' },
-    { instrucao: 'Is Emma from England?', frase: '___', opcoes: ['Yes, she is.', "No, she isn't.", "No, she doesn't."], certa: 1, traducao: 'Não.' },
-    { instrucao: 'Where is Emma from?', frase: "She's from ___.", opcoes: ['England', 'Japan', 'Canada'], certa: 2, traducao: 'Ela é do Canadá.' },
-    { instrucao: 'Where in Canada?', frase: 'From ___.', opcoes: ['Vancouver', 'Toronto', 'Osaka'], certa: 0, traducao: 'De Vancouver.' },
-    { instrucao: 'Where is Kenji from?', frase: "He's from ___.", opcoes: ['South Korea', 'Japan', 'China'], certa: 1, traducao: 'Ele é do Japão.' },
-    { instrucao: 'Where does Kenji live?', frase: 'In ___.', opcoes: ['Tokyo', 'Vancouver', 'Osaka'], certa: 2, traducao: 'Em Osaka.' },
-    { instrucao: 'What does Emma say about Japan?', frase: 'Japan is ___!', opcoes: ['beautiful', 'nice, too', 'great'], certa: 0, traducao: 'O Japão é lindo!' },
-    { instrucao: 'What do they say at the end?', frase: '___', opcoes: ['Nice to meet you!', 'See you later! / Bye!', 'How are you?'], certa: 1, traducao: 'Até mais! / Tchau!' }
+    prox(1, ["I'm really happy! My sister and I are travelling next month.", "I'm really happy! My sister and I is travelling next month.", "I really happy! My sister and I are travelling next month."], 0, "Estou muito feliz! A minha irmã e eu vamos viajar no mês que vem."),
+    prox(2, ["Wow, that's great! Where is you going?", "Wow, that's great! Where are you going?", "Wow, that's great! What are you going?"], 1, "Uau, que ótimo! Para onde vocês vão?"),
+    prox(3, ["London! I was really surprise when she told me.", "London! I were really surprised when she told me.", "London! I was really surprised when she told me."], 2, "Londres! Fiquei muito surpresa quando ela me contou."),
+    prox(4, ["London is beautiful! Are you excited?", "London is beautiful! Is you excited?", "London are beautiful! Are you excited?"], 0, "Londres é linda! Você está animada?"),
+    prox(5, ["Yes, I do. But there is one problem.", "Yes, I am. But there is one problem.", "Yes, I'm. But there is one problem."], 1, "Sim, estou. Mas tem um problema."),
+    prox(6, ["Oh no! What the problem?", "Oh no! How's the problem?", "Oh no! What's the problem?"], 2, "Ah, não! Qual é o problema?"),
+    prox(7, ["I'm afraid of flying!", "I'm afraid on flying!", "I afraid of flying!"], 0, "Tenho medo de voar!"),
+    prox(8, ["Don't worry! It's safe to travel in foot.", "Don't worry! It's safe to travel by plane.", "Don't worry! Its safe to travel by plane."], 1, "Não se preocupe! É seguro viajar de avião."),
+    prox(9, ["Is you afraid of flying, Tom?", "Are you afraid flying, Tom?", "Are you afraid of flying, Tom?"], 2, "Você tem medo de voar, Tom?"),
+    prox(10, ["No, I'm not. I love planes!", "No, I amn't. I love planes!", "No, I don't. I love planes!"], 0, "Não, não tenho. Eu amo aviões!"),
+    prox(11, ["When are your next trip?", "When is your next trip?", "What is your next trip?"], 1, "Quando é a sua próxima viagem?"),
+    prox(12, ["In Saturday. I'm going to Rio.", "On Saturday. I going to Rio.", "On Saturday. I'm going to Rio."], 2, "No sábado. Vou para o Rio."),
+    { instrucao: "How is Maria?", frase: "She's really ___.", opcoes: ["happy", "sad", "sick"], certa: 0, traducao: "Ela está muito feliz." },
+    { instrucao: "Who is travelling with Maria?", frase: "Her ___.", opcoes: ["husband", "sister", "friend Tom"], certa: 1, traducao: "A irmã dela." },
+    { instrucao: "When is Maria travelling?", frase: "Next ___.", opcoes: ["week", "Saturday", "month"], certa: 2, traducao: "No mês que vem." },
+    { instrucao: "Where is Maria going?", frase: "To ___.", opcoes: ["London", "Paris", "Rio"], certa: 0, traducao: "Para Londres." },
+    { instrucao: "What's Maria's problem?", frase: "She's afraid of ___.", opcoes: ["London", "flying", "her sister"], certa: 1, traducao: "Ela tem medo de voar." },
+    { instrucao: "Is Tom afraid of flying?", frase: "___", opcoes: ["Yes, he is.", "No, he doesn't.", "No, he isn't."], certa: 2, traducao: "Não, ele não tem." },
+    { instrucao: "When is Tom's next trip?", frase: "On ___.", opcoes: ["Saturday", "Friday", "Sunday"], certa: 0, traducao: "No sábado." },
+    { instrucao: "Where is Tom going?", frase: "To ___.", opcoes: ["London", "Rio", "Paris"], certa: 1, traducao: "Para o Rio." }
   ]
 });
 </script>

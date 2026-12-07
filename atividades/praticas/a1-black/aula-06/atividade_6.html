@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DYSE · A1 BLACK · Aula 6 · Shopping for sneakers</title>
+<title>DYSE · A1 BLACK · Aula 6 · A family order</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,30 +17,29 @@
 <script src="/atividades/praticas/catalogo.js"></script>
 <script src="/atividades/praticas/praticas.js"></script>
 <script>
-/* A1 BLACK · Class 06 and 07 · Leitura (Buying Clothes at a Store)
-   Alinhado ao Speaking do slide (o cliente pergunta sobre outro tamanho ou cor, o provador e o
-   preço; o vendedor usa "Sorry, we don't have it in..." e "You can pay at the register") e ao
-   uso de them para itens no plural (sneakers, shorts, pants). Conteúdo NOVO: a Ana compra
-   tênis e shorts. 20 questões: 12 de "próxima fala" + 8 de compreensão. */
+/* A1 BLACK · Class 06 · Leitura (Ordering Food - Drive-Thru)
+   Alinhado ao "Functional Skills: Ordering Food" (I'll have / I'd like / Can I have...?),
+   aos tamanhos (small, medium, large) e às falas do atendente. Conteúdo NOVO: o pai pede
+   para a família no drive-thru. 20 questões: 12 de "próxima fala" + 8 de compreensão. */
 const D = [
-  ['Assistant', 'Hi! Can I help you?'],
-  ['Ana', 'Yes, please. I really like these white sneakers. Do you have them in size 7?'],
-  ['Assistant', "Sorry, we don't have them in white. We have them in black and pink."],
-  ['Ana', 'OK. Can I try on the pink sneakers?'],
-  ['Assistant', 'Sure. Here you are.'],
-  ['Ana', 'They fit well! How much are they?'],
-  ['Assistant', "They're $59.90."],
-  ['Ana', "Great. I'll take them. And do you have these shorts in small?"],
-  ['Assistant', 'Let me check. Yes, we do. What color would you like?'],
-  ['Ana', 'Blue, please. Can I try them on?'],
-  ['Assistant', 'Of course. The fitting room is over there.'],
-  ['Ana', "Hmm... they're too big. Do you have them in extra small?"],
-  ['Assistant', "Sorry, we don't have them in extra small."],
-  ['Ana', "OK, no, thank you. Just the sneakers, then."],
-  ['Assistant', 'No problem! You can pay at the register.'],
-  ['Ana', 'Thanks!']
+  ['Cashier', 'Hi! Welcome! What can I get for you?'],
+  ['Dad', "Hi! I'll have two cheeseburgers and a hot dog, please."],
+  ['Cashier', 'OK. Anything on the side?'],
+  ['Dad', "Yes. I'd like large fries and chicken nuggets."],
+  ['Cashier', 'Great. And to drink?'],
+  ['Dad', 'Can I have two small Cokes and a medium coffee?'],
+  ['Cashier', 'Sure. Small, medium or large coffee?'],
+  ['Dad', 'Medium, please.'],
+  ['Cashier', 'Anything for dessert?'],
+  ['Dad', "Yes! The kids would like two chocolate milkshakes."],
+  ['Cashier', 'Small or large milkshakes?'],
+  ['Dad', 'Small, please.'],
+  ['Cashier', 'Anything else?'],
+  ['Dad', "No, that's all. Thank you."],
+  ['Cashier', "That's $24.80. Second window, please."],
+  ['Dad', 'Thanks!']
 ];
-const lado = q => q === 'Assistant' ? 'a' : 'b';
+const lado = q => q === 'Cashier' ? 'a' : 'b';
 const prox = (k, opcoes, certa, traducao) => ({
   chat: D.slice(0, k).map(([quem, texto]) => ({ quem, texto, lado: lado(quem) })),
   quemProximo: D[k][0], ladoProximo: lado(D[k][0]), opcoes, certa, completa: D[k][1], traducao
@@ -49,26 +48,26 @@ DysePratica.iniciar({
   course: 'ativ-a1-black', aula: 6, num: 6, tipo: 'escolha',
   instrucao: 'Read the conversation and choose the next line',
   itens: [
-    prox(1, ['Yes, please. I really like these white sneakers. Do you have them in size 7?', 'Yes, please. I really like this white sneakers. Do you have it in size 7?', 'Yes, please. I really like these white sneakers. Do you has them in size 7?'], 0, 'Sim, por favor. Gostei muito destes tênis brancos. Vocês têm no tamanho 7?'),
-    prox(2, ["Sorry, we don't have it in white.", "Sorry, we don't have them in white. We have them in black and pink.", "Sorry, we not have them in white."], 1, 'Desculpe, não temos em branco. Temos em preto e rosa.'),
-    prox(3, ['OK. Can I try in the pink sneakers?', 'OK. Can I try on this pink sneakers?', 'OK. Can I try on the pink sneakers?'], 2, 'Certo. Posso provar o tênis rosa?'),
-    prox(4, ['Sure. Here you are.', 'Sure. Here are you.', 'Sure. Here you is.'], 0, 'Claro. Aqui está.'),
-    prox(5, ['They fits well! How much are they?', 'They fit well! How much are they?', 'They fit well! How much is they?'], 1, 'Serviram bem! Quanto custam?'),
-    prox(6, ["It's $59.90.", "They is $59.90.", "They're $59.90."], 2, 'Custam 59,90 dólares.'),
-    prox(7, ["Great. I'll take them. And do you have these shorts in small?", "Great. I'll take it. And do you have this shorts in small?", "Great. I'll take them. And do you have these shorts in smaller?"], 0, 'Ótimo. Vou levar. E vocês têm estes shorts em pequeno?'),
-    prox(8, ['Let me check. Yes, we are. What color would you like?', 'Let me check. Yes, we do. What color would you like?', 'Let me check. Yes, we do. What color you would like?'], 1, 'Deixa eu ver. Sim, temos. Que cor você gostaria?'),
-    prox(9, ['Blue, please. Can I try it on?', 'Blue, please. Can I try on them?', 'Blue, please. Can I try them on?'], 2, 'Azul, por favor. Posso provar?'),
-    prox(11, ["Hmm... they're too big. Do you have them in extra small?", "Hmm... it's too big. Do you have it in extra large?", "Hmm... they're too small. Do you have them in extra small?"], 0, 'Hmm... estão grandes demais. Vocês têm em extra pequeno?'),
-    prox(12, ["Sorry, we don't have it in extra small.", "Sorry, we don't have them in extra small.", "Sorry, we haven't them in extra small."], 1, 'Desculpe, não temos em extra pequeno.'),
-    prox(14, ['No problem! You can pay in the fitting room.', 'No problem! You can paying at the register.', 'No problem! You can pay at the register.'], 2, 'Sem problema! Você pode pagar no caixa.'),
-    { instrucao: 'What does Ana like first?', frase: 'White ___.', opcoes: ['sneakers', 'shorts', 'jeans'], certa: 0, traducao: 'Tênis brancos.' },
-    { instrucao: 'What colors does the store have?', frase: 'Black and ___.', opcoes: ['white', 'pink', 'blue'], certa: 1, traducao: 'Preto e rosa.' },
-    { instrucao: 'How much are the sneakers?', frase: '$___.', opcoes: ['49.90', '19.90', '59.90'], certa: 2, traducao: '59,90 dólares.' },
-    { instrucao: 'Does Ana buy the sneakers?', frase: '___', opcoes: ['Yes, she does.', "No, she doesn't.", 'Yes, the shorts.'], certa: 0, traducao: 'Sim.' },
-    { instrucao: 'What color shorts would she like?', frase: '___.', opcoes: ['Pink', 'Blue', 'Black'], certa: 1, traducao: 'Azuis.' },
-    { instrucao: 'What is the problem with the shorts?', frase: "They're too ___.", opcoes: ['small', 'expensive', 'big'], certa: 2, traducao: 'Estão grandes demais.' },
-    { instrucao: 'Does the store have the shorts in extra small?', frase: '___', opcoes: ["No, it doesn't.", 'Yes, it does.', 'Yes, in blue.'], certa: 0, traducao: 'Não.' },
-    { instrucao: 'What does Ana buy?', frase: 'Just the ___.', opcoes: ['shorts', 'sneakers', 'jacket'], certa: 1, traducao: 'Só o tênis.' }
+    prox(1, ["Hi! I'll have two cheeseburgers and a hot dog, please.", "Hi! I'll have two cheeseburger and a hot dog, please.", "Hi! I'll have two cheeseburgers and an hot dog, please."], 0, 'Oi! Vou querer dois cheeseburgers e um cachorro-quente, por favor.'),
+    prox(2, ['OK. Anything to the side?', 'OK. Anything on the side?', 'OK. That is all on the side?'], 1, 'Certo. Algum acompanhamento?'),
+    prox(3, ["Yes. I'd likes large fries and chicken nuggets.", "Yes. I like large fries and chicken nuggets, please?", "Yes. I'd like large fries and chicken nuggets."], 2, 'Sim. Eu gostaria de batata grande e nuggets de frango.'),
+    prox(4, ['Great. And to drink?', 'Great. And for drinking?', 'Great. And drink to?'], 0, 'Ótimo. E para beber?'),
+    prox(5, ['Can I has two small Cokes and a medium coffee?', 'Can I have two small Cokes and a medium coffee?', 'Can I have two smalls Cokes and a medium coffee?'], 1, 'Pode me ver duas Cocas pequenas e um café médio?'),
+    prox(6, ['Sure. Small, medium and large coffee?', 'Sure. Smaller, medium or larger coffee?', 'Sure. Small, medium or large coffee?'], 2, 'Claro. Café pequeno, médio ou grande?'),
+    prox(7, ['Medium, please.', 'Medium, thank you welcome.', 'Mediums, please.'], 0, 'Médio, por favor.'),
+    prox(8, ['Anything to dessert?', 'Anything for dessert?', 'Anything for desserts?'], 1, 'Alguma sobremesa?'),
+    prox(9, ['Yes! The kids would likes two chocolate milkshakes.', 'Yes! The kids would like two chocolate milkshake.', 'Yes! The kids would like two chocolate milkshakes.'], 2, 'Sim! As crianças gostariam de dois milkshakes de chocolate.'),
+    prox(10, ['Small or large milkshakes?', 'Small and large milkshakes?', 'Smalls or larges milkshakes?'], 0, 'Milkshakes pequenos ou grandes?'),
+    prox(13, ["No, that's it all. Thank you.", "No, that's all. Thank you.", "No, that all. Thank you."], 1, 'Não, é só isso. Obrigado.'),
+    prox(15, ["You're welcome!", 'Anything else?', 'Thanks!'], 2, 'Obrigado!'),
+    { instrucao: 'How many cheeseburgers?', frase: '___.', opcoes: ['Two', 'One', 'Three'], certa: 0, traducao: 'Dois.' },
+    { instrucao: 'What does Dad order on the side?', frase: 'Large fries and ___.', opcoes: ['a salad', 'chicken nuggets', 'a hot dog'], certa: 1, traducao: 'Batata grande e nuggets de frango.' },
+    { instrucao: 'What size are the Cokes?', frase: '___.', opcoes: ['Large', 'Medium', 'Small'], certa: 2, traducao: 'Pequenas.' },
+    { instrucao: 'What size is the coffee?', frase: '___.', opcoes: ['Medium', 'Small', 'Large'], certa: 0, traducao: 'Médio.' },
+    { instrucao: 'What would the kids like for dessert?', frase: 'Two chocolate ___.', opcoes: ['pies', 'milkshakes', 'doughnuts'], certa: 1, traducao: 'Dois milkshakes de chocolate.' },
+    { instrucao: 'What size are the milkshakes?', frase: '___.', opcoes: ['Large', 'Medium', 'Small'], certa: 2, traducao: 'Pequenos.' },
+    { instrucao: 'How much is the order?', frase: '$___.', opcoes: ['24.80', '14.20', '11.50'], certa: 0, traducao: '24,80 dólares.' },
+    { instrucao: 'Which window?', frase: 'The ___ window.', opcoes: ['first', 'second', 'third'], certa: 1, traducao: 'A segunda janela.' }
   ]
 });
 </script>

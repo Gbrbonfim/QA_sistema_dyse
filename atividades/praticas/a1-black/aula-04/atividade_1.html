@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DYSE · A1 BLACK · Aula 4 · What would you like?</title>
+<title>DYSE · A1 BLACK · Aula 4 · Small talk replies</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,46 +17,46 @@
 <script src="/atividades/praticas/catalogo.js"></script>
 <script src="/atividades/praticas/praticas.js"></script>
 <script>
-/* A1 BLACK · Class 04 · Escuta (At the Hair Salon / Barber Shop)
-   Alinhado ao Listening do slide (o cliente diz o que quer: haircut, trim, shave, bangs, wash
-   and blow-dry) e ao vocabulário (wash, blow-dry, trim, shave). Conteúdo NOVO: o aluno ouve o
-   pedido e escolhe o serviço. 24 questões. */
-const IC = { haircut: 'content_cut', trim: 'cut', shave: 'face', 'wash and blow-dry': 'air', bangs: 'face_3' };
+/* A1 BLACK · Class 04 · Escuta (Functional Plus - Everyday Small Talk with Strangers)
+   Alinhado aos diálogos do slide (Nice weather today, right? / Is the coffee good here? / Is
+   the bus late? / Long line today!) e ao Language box (have a nice day, good luck, take care,
+   really?, me too, same here). Conteúdo NOVO: o aluno ouve a fala de um desconhecido e
+   escolhe a melhor resposta. 24 questões. */
 let n = 0;
 const q = (audioTexto, certa, iscas) => {
   const pos = n++ % 4;
   const ns = iscas.slice(0, 3);
   ns.splice(pos, 0, certa);
-  return { audioTexto, opcoes: ns.map(c => ({ label: c, icon: IC[c] })), certa: pos };
+  return { audioTexto, opcoes: ns.map(c => ({ label: c, icon: 'chat' })), certa: pos };
 };
 DysePratica.iniciar({
   course: 'ativ-a1-black', aula: 4, num: 1, tipo: 'imagem',
-  instrucao: 'Listen: what does the customer want?',
+  instrucao: 'Listen and choose the best answer',
   itens: [
-    q("I'd like a shave, please. No beard and no mustache.", 'shave', ['haircut', 'bangs', 'wash and blow-dry']),
-    q("I'd like a wash and blow-dry, please. I have a party tonight!", 'wash and blow-dry', ['shave', 'trim', 'bangs']),
-    q("I'd like a change! I'd like bangs!", 'bangs', ['shave', 'trim', 'wash and blow-dry']),
-    q("Just a trim, please. Not too short.", 'trim', ['shave', 'bangs', 'wash and blow-dry']),
-    q("I'd like a haircut, please. Very short!", 'haircut', ['shave', 'wash and blow-dry', 'bangs']),
-    q("No haircut today. Just a wash and blow-dry, please.", 'wash and blow-dry', ['haircut', 'shave', 'trim']),
-    q("A clean shave, please.", 'shave', ['trim', 'bangs', 'wash and blow-dry']),
-    q("My hair is long. I'd like it short. A haircut, please!", 'haircut', ['wash and blow-dry', 'shave', 'bangs']),
-    q("I like my hair long. Just a trim.", 'trim', ['haircut', 'shave', 'bangs']),
-    q("I'd like bangs, please. Short bangs.", 'bangs', ['shave', 'trim', 'wash and blow-dry']),
-    q("No mustache, please. I'd like a shave.", 'shave', ['bangs', 'haircut', 'wash and blow-dry']),
-    q("Wash my hair and blow-dry it, please.", 'wash and blow-dry', ['bangs', 'shave', 'haircut']),
-    q("A haircut, please. A little shorter.", 'haircut', ['shave', 'bangs', 'wash and blow-dry']),
-    q("I'd like a trim. Just a little.", 'trim', ['wash and blow-dry', 'shave', 'bangs']),
-    q("Yes, bangs! I'd like a new look.", 'bangs', ['trim', 'shave', 'wash and blow-dry']),
-    q("No beard today. A shave, please.", 'shave', ['haircut', 'trim', 'wash and blow-dry']),
-    q("I'd like a wash and blow-dry. No haircut, thank you.", 'wash and blow-dry', ['shave', 'trim', 'haircut']),
-    q("A short haircut, please.", 'haircut', ['bangs', 'shave', 'wash and blow-dry']),
-    q("Just a trim, please. I like it long.", 'trim', ['shave', 'bangs', 'haircut']),
-    q("I'd like bangs. Do they look good on me?", 'bangs', ['wash and blow-dry', 'shave', 'trim']),
-    q("Good morning! I'd like a shave, please.", 'shave', ['trim', 'wash and blow-dry', 'bangs']),
-    q("Hi! A wash and blow-dry, please.", 'wash and blow-dry', ['bangs', 'haircut', 'shave']),
-    q("Hello! I'd like a haircut, please.", 'haircut', ['wash and blow-dry', 'shave', 'bangs']),
-    q("A trim, please. Not too short!", 'trim', ['bangs', 'shave', 'wash and blow-dry'])
+    q("It's cold today, right?", 'Yes, very cold!', ['Yes, I am.', 'Good luck!', 'Nice to meet you.']),
+    q('Is the pizza good here?', "Yes, it's very good.", ['Yes, I do.', 'Take care!', "I'm late!"]),
+    q('Is the train late?', 'Yes, about five minutes.', ["Yes, it's sunny.", 'Me too!', 'Have a nice day!']),
+    q('Wow, long line today!', 'I know! Very busy.', ['Yes, very sunny.', 'Nice to meet you.', 'Thanks, you too.']),
+    q('Have a good day!', 'Thanks, you too!', ['Me too!', 'Yes, about ten minutes.', 'Really?']),
+    q("I'm late for work!", 'Me too!', ['Yes, about ten minutes.', "Yes, it's the best.", 'Nice weather.']),
+    q('Busy day today?', 'Yes, a lot of work.', ['Yes, very sunny.', 'You too!', 'Good morning.']),
+    q('Good morning!', 'Morning!', ['Good luck!', 'Same here.', 'You too!']),
+    q("I have a big meeting today.", 'Good luck!', ['Nice weather!', 'Me too, it is cold.', 'Morning!']),
+    q('Nice day today, right?', 'Yes, sunny and warm!', ['Yes, a lot of work.', 'Good luck!', 'Take care.']),
+    q("It's a long day today.", 'Same here.', ['Yes, sunny and warm.', 'Yes, it is the best.', 'Good morning!']),
+    q('Is the coffee good here?', "Yes, it's the best.", ['Yes, about ten minutes.', 'Same here.', 'Really windy!']),
+    q('So windy today!', "Yes, it's terrible!", ['Yes, it is the best coffee.', 'Good luck!', 'Thanks, you too.']),
+    q('Take care!', 'You too!', ['Me too!', 'Really?', 'Yes, very busy.']),
+    q("The bus is twenty minutes late.", 'Really? Oh no!', ['Have a good day!', 'Yes, it is sunny.', 'Good morning.']),
+    q("It's a quiet day at work today.", 'Nice!', ['Good luck!', "Oh no, I'm late!", 'You too!']),
+    q('Bad weather today, right?', 'Yes, cloudy and cold.', ['Yes, very good food.', 'Thanks, you too!', 'Same here, good luck.']),
+    q("I'm early today!", 'Me too!', ['Take care!', 'Is the bus late?', 'Nice weather.']),
+    q('Is the food good here?', "Yes, it's very good.", ['Yes, about ten minutes.', 'Me too!', 'Sunny and hot.']),
+    q("Very hot today!", 'Yes! Finally some sun!', ['Yes, very busy line.', 'Take care.', 'Good luck!']),
+    q("I'm very busy this morning.", 'Same here. Good luck!', ['Nice weather!', 'Yes, sunny.', 'Is the coffee good?']),
+    q('Is the elevator slow today?', 'Yes, very slow!', ['Yes, very sunny!', 'Have a nice day!', 'Same here, good food.']),
+    q('Have a nice day!', 'Thanks! You too.', ['Good luck to me!', 'Really?', 'Yes, very hot.']),
+    q("It's a busy morning!", 'Yes, it is!', ['Yes, I am!', 'Good morning, take care?', 'Nice to meet you!'])
   ]
 });
 </script>
