@@ -5403,3 +5403,67 @@ grant execute on function public.aluno_acessos(uuid) to authenticated;
 alter table public.extras_professor drop constraint if exists extras_professor_tipo_check;
 alter table public.extras_professor add constraint extras_professor_tipo_check
   check (tipo in ('speaking_club','bonus_coordenadora','pagamento_retroativo','outro'));
+
+-- ======================================================================
+-- 46) PARCERIAS CORPORATIVAS — interessados vindos das páginas de
+-- parceria (ex.: /parceria-neovia). O público (anon) só INSERE um
+-- cadastro novo; ler, editar e apagar é só da gestão (is_admin()).
+-- O botão "Matricular" da gestão cria o aluno e grava aluno_id aqui.
+-- Idempotente.
+-- ======================================================================
+create table if not exists public.parceria_interessados (
+  id uuid primary key default gen_random_uuid(),
+  criado_em timestamptz not null default now(),
+  atualizado_em timestamptz not null default now(),
+  parceria text not null default 'neovia',
+  nome text not null,
+  email text not null,
+  whatsapp text not null,
+  cargo text not null,
+  incluir_dependentes boolean not null default false,
+  conjuge_nome text,
+  filhos jsonb not null default '[]'::jsonb,
+  modalidade text,
+  nivel text,
+  horario text,
+  mensagem text,
+  consentimento boolean not null default false,
+  status text not null default 'novo',
+  observacao text,
+  aluno_id uuid references public.profiles(id) on delete set null,
+  constraint parceria_interessados_parceria_chk check (parceria ~ '^[a-z0-9-]{2,40}$'),
+  constraint parceria_interessados_filhos_chk check (jsonb_typeof(filhos) = 'array' and jsonb_array_length(filhos) <= 10),
+  constraint parceria_interessados_modalidade_chk check (modalidade is null or modalidade in ('tarde','livre','dupla','vip','nao_sei')),
+  constraint parceria_interessados_status_chk check (status in ('novo','em_contato','matriculado','descartado')),
+  constraint parceria_interessados_tamanhos_chk check (
+    char_length(nome) between 2 and 120 and char_length(email) between 5 and 160
+    and char_length(whatsapp) between 8 and 30
+    and char_length(cargo) between 2 and 80
+    and coalesce(char_length(conjuge_nome),0) <= 120 and coalesce(char_length(nivel),0) <= 40
+    and coalesce(char_length(horario),0) <= 120 and coalesce(char_length(mensagem),0) <= 1000
+    and coalesce(char_length(observacao),0) <= 2000
+    and char_length(filhos::text) <= 2000)
+);
+create index if not exists parceria_interessados_parceria_idx on public.parceria_interessados (parceria, criado_em desc);
+
+alter table public.parceria_interessados enable row level security;
+
+drop policy if exists "publico envia cadastro de parceria" on public.parceria_interessados;
+create policy "publico envia cadastro de parceria" on public.parceria_interessados
+  for insert to anon, authenticated
+  with check (status = 'novo' and aluno_id is null and observacao is null and consentimento = true);
+
+drop policy if exists "gestao le cadastros de parceria" on public.parceria_interessados;
+create policy "gestao le cadastros de parceria" on public.parceria_interessados
+  for select to authenticated using ((select public.is_admin()));
+
+drop policy if exists "gestao edita cadastros de parceria" on public.parceria_interessados;
+create policy "gestao edita cadastros de parceria" on public.parceria_interessados
+  for update to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
+
+drop policy if exists "gestao apaga cadastros de parceria" on public.parceria_interessados;
+create policy "gestao apaga cadastros de parceria" on public.parceria_interessados
+  for delete to authenticated using ((select public.is_admin()));
+
+grant insert on public.parceria_interessados to anon;
+grant select, insert, update, delete on public.parceria_interessados to authenticated;
