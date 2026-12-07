@@ -2984,9 +2984,14 @@ body.dyse-modal-open{overflow:hidden;}
     const fone = (p.whatsapp || '').replace(/\D/g, '');
     const wa = fone ? 'https://wa.me/' + (fone.length <= 11 ? '55' + fone : fone) : '';
     const data = p.criado_em ? new Date(p.criado_em).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '';
+    const dia = d => d ? new Date(d).toLocaleDateString('pt-BR') : '';
+    const chip = (txt, bg, cor) => '<span style="font-size:.75rem; font-weight:700; padding:4px 10px; border-radius:999px; background:' + bg + '; color:' + cor + '; white-space:nowrap;">' + txt + '</span>';
+    const chipChegou = p.criado_em ? chip('Chegou em ' + dia(p.criado_em), '#f3ede6', '#6b4a36') : '';
+    const chipMatric = (p.status === 'matriculado' && p.matriculado_em) ? chip('Matriculado em ' + dia(p.matriculado_em), '#e3f4ea', '#1f7a45')
+      : (p.aluno_id && p.status !== 'matriculado' ? chip('Aguardando turma', '#fff4dc', '#8a6110') : '');
     const filhos = Array.isArray(p.filhos) ? p.filhos : [];
     const fam = [];
-    if(p.conjuge_nome) fam.push('Cônjuge: ' + escapeHtmlLocal(p.conjuge_nome));
+    if(p.conjuge_nome) fam.push('Cônjuge: ' + escapeHtmlLocal(p.conjuge_nome) + (p.conjuge_matriculado_em ? ' (matriculado(a) em ' + dia(p.conjuge_matriculado_em) + ')' : p.conjuge_aluno_id ? ' (cadastrado(a), aguardando turma)' : ''));
     if(filhos.length) fam.push(filhos.length + (filhos.length === 1 ? ' filho' : ' filhos') + ' (' + filhos.map(f => (f.idade || '?') + ' anos, ' + (f.alfabetizado === 'sim' ? 'alfabetizado' : f.alfabetizado === 'nao' ? 'não alfabetizado' : '?')).join('; ') + ')');
     const statusSel = '<select onchange="mudarStatusParceria(\'' + p.id + '\', this.value)" style="font-size:.8rem; padding:4px 8px; border-radius:999px; border:0; ' + stt.css + '">' +
       Object.entries(PARCERIA_STATUS).map(([k, v]) => '<option value="' + k + '"' + (k === p.status ? ' selected' : '') + '>' + v.label + '</option>').join('') + '</select>';
@@ -2994,11 +2999,11 @@ body.dyse-modal-open{overflow:hidden;}
     const acoes = [];
     if(!p.aluno_id) acoes.push('<button type="button" class="btn btn-primary btn-xs" onclick="matricularParceria(\'' + p.id + '\', \'colaborador\')">Matricular</button>');
     else acoes.push('<button type="button" class="btn btn-ghost btn-xs" onclick="abrirAlunoParceria(\'' + p.aluno_id + '\')">Ver aluno' + (aluno ? ': ' + escapeHtmlLocal(aluno.full_name || '') : '') + '</button>');
-    if(p.conjuge_nome) acoes.push('<button type="button" class="btn btn-ghost btn-xs" onclick="matricularParceria(\'' + p.id + '\', \'conjuge\')">Matricular cônjuge</button>');
+    if(p.conjuge_nome && !p.conjuge_aluno_id) acoes.push('<button type="button" class="btn btn-ghost btn-xs" onclick="matricularParceria(\'' + p.id + '\', \'conjuge\')">Matricular cônjuge</button>');
     if(wa) acoes.push('<a class="btn btn-ghost btn-xs" href="' + wa + '" target="_blank" rel="noopener">WhatsApp</a>');
     return '<div class="tr-clean">' +
-      '<div class="tr-top"><span class="tr-nome">' + escapeHtmlLocal(p.nome || '(sem nome)') + '</span>' +
-        '<span class="tr-nivel" style="background:#f4ecec; color:#7a3b3b;">' + escapeHtmlLocal((p.parceria || '').toUpperCase()) + '</span>' + statusSel + '</div>' +
+      '<div class="tr-top" style="flex-wrap:wrap;"><span class="tr-nome">' + escapeHtmlLocal(p.nome || '(sem nome)') + '</span>' +
+        '<span class="tr-nivel" style="background:#f4ecec; color:#7a3b3b;">' + escapeHtmlLocal((p.parceria || '').toUpperCase()) + '</span>' + statusSel + chipMatric + chipChegou + '</div>' +
       '<div class="tr-info"><span class="msr" aria-hidden="true">badge</span><span>' + escapeHtmlLocal(p.cargo || '-') + '</span></div>' +
       '<div class="tr-info"><span class="msr" aria-hidden="true">mail</span><span>' + escapeHtmlLocal(p.email || '-') + ' · ' + escapeHtmlLocal(p.whatsapp || '-') + '</span></div>' +
       '<div class="tr-info"><span class="msr" aria-hidden="true">school</span><span>' + escapeHtmlLocal(PARCERIA_MODALIDADE[p.modalidade] || '-') + (p.nivel ? ' · Nível: ' + escapeHtmlLocal(p.nivel) : '') + (p.horario ? ' · ' + escapeHtmlLocal(p.horario) : '') + '</span></div>' +
@@ -3010,9 +3015,12 @@ body.dyse-modal-open{overflow:hidden;}
   }
 
   async function mudarStatusParceria(id, status){
-    const { error } = await sb.from('parceria_interessados').update({ status, atualizado_em: new Date().toISOString() }).eq('id', id);
-    if(error){ alert('Não foi possível atualizar: ' + error.message); return; }
-    const p = PARCERIAS.find(x => x.id === id); if(p) p.status = status;
+    const p = PARCERIAS.find(x => x.id === id);
+    const upd = { status, atualizado_em: new Date().toISOString() };
+    upd.matriculado_em = status === 'matriculado' ? ((p && p.matriculado_em) || new Date().toISOString()) : null;
+    const { error } = await sb.from('parceria_interessados').update(upd).eq('id', id);
+    if(error){ alert('Não foi possível atualizar: ' + error.message); renderParcerias(); return; }
+    if(p) Object.assign(p, upd);
     renderParcerias();
   }
 
@@ -3025,8 +3033,8 @@ body.dyse-modal-open{overflow:hidden;}
     document.getElementById('newStudentName').value = quem === 'conjuge' ? (p.conjuge_nome || '') : (p.nome || '');
     document.getElementById('newStudentEmail').value = quem === 'conjuge' ? '' : (p.email || '');
     flashMsg('newStudentMsg', quem === 'conjuge'
-      ? 'Matrícula do cônjuge de ' + (p.nome || '') + ' (parceria ' + (p.parceria || '') + '). Informe o e-mail do cônjuge. O responsável financeiro é o colaborador.'
-      : 'Matrícula vinda da parceria ' + (p.parceria || '') + '. Confira os dados e cadastre; em seguida abrimos o financeiro do aluno.', true);
+      ? 'Matrícula do cônjuge de ' + (p.nome || '') + ' (parceria ' + (p.parceria || '').replace(/^./, c => c.toUpperCase()) + '). Informe o e-mail do cônjuge. O responsável financeiro é o colaborador. A matrícula é registrada quando você vincular o aluno a uma turma.'
+      : 'Matrícula vinda da parceria ' + (p.parceria || '').replace(/^./, c => c.toUpperCase()) + '. Confira os dados e cadastre; em seguida abrimos o financeiro do aluno. O status muda para Matriculado (com a data) quando você vincular o aluno a uma turma.', true);
   }
 
   async function concluirMatriculaParceria(alunoId){
@@ -3034,8 +3042,9 @@ body.dyse-modal-open{overflow:hidden;}
     if(!pend || !alunoId) return;
     const p = PARCERIAS.find(x => x.id === pend.id);
     const upd = { atualizado_em: new Date().toISOString() };
-    if(pend.quem === 'colaborador'){ upd.status = 'matriculado'; upd.aluno_id = alunoId; }
-    else { upd.observacao = ((p && p.observacao) ? p.observacao + '\n' : '') + 'Cônjuge matriculado em ' + new Date().toLocaleDateString('pt-BR') + ' (aluno ' + alunoId + ').'; }
+    // Só vira "matriculado" quando o aluno for vinculado a uma turma (trigger no banco grava a data).
+    if(pend.quem === 'colaborador'){ upd.aluno_id = alunoId; if(!p || p.status === 'novo') upd.status = 'em_contato'; }
+    else { upd.conjuge_aluno_id = alunoId; }
     const { error } = await sb.from('parceria_interessados').update(upd).eq('id', pend.id);
     if(error) alert('Aluno criado, mas não consegui marcar o cadastro da parceria: ' + error.message);
     else if(p) Object.assign(p, upd);

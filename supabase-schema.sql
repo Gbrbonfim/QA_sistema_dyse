@@ -5467,3 +5467,33 @@ create policy "gestao apaga cadastros de parceria" on public.parceria_interessad
 
 grant insert on public.parceria_interessados to anon;
 grant select, insert, update, delete on public.parceria_interessados to authenticated;
+
+-- ======================================================================
+-- 47) PARCERIAS — data da matrícula. O cadastro só vira "matriculado"
+-- quando o aluno criado pelo botão "Matricular" é vinculado a uma turma
+-- (profiles.turma_id preenchido), e a data fica em matriculado_em.
+-- O cônjuge matriculado fica em conjuge_aluno_id / conjuge_matriculado_em.
+alter table public.parceria_interessados
+  add column if not exists matriculado_em timestamptz,
+  add column if not exists conjuge_aluno_id uuid references public.profiles(id) on delete set null,
+  add column if not exists conjuge_matriculado_em timestamptz;
+
+create or replace function public.parceria_marca_matricula()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  if new.turma_id is not null and (tg_op = 'INSERT' or old.turma_id is distinct from new.turma_id) then
+    update public.parceria_interessados
+       set status = 'matriculado', matriculado_em = coalesce(matriculado_em, now()), atualizado_em = now()
+     where aluno_id = new.id and (status <> 'matriculado' or matriculado_em is null);
+    update public.parceria_interessados
+       set conjuge_matriculado_em = now(), atualizado_em = now()
+     where conjuge_aluno_id = new.id and conjuge_matriculado_em is null;
+  end if;
+  return new;
+end $$;
+revoke all on function public.parceria_marca_matricula() from public, anon, authenticated;
+
+drop trigger if exists trg_parceria_marca_matricula on public.profiles;
+create trigger trg_parceria_marca_matricula
+  after insert or update of turma_id on public.profiles
+  for each row execute function public.parceria_marca_matricula();
