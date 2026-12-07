@@ -107,6 +107,9 @@ html.dyse-auth-ready #dyseAuthGate{display:none;}
 .sidebar-tagline{font-size:.62rem; letter-spacing:.1em; text-transform:uppercase; font-weight:600; opacity:.85; line-height:1.5;}
 
 .sidebar-nav{display:flex; flex-direction:column; gap:4px; flex:1 1 auto;}
+.nav-count{margin-left:auto; min-width:22px; height:22px; padding:0 7px; border-radius:999px; background:#fff; color:#D03B55; font-size:12px; font-weight:800; display:inline-flex; align-items:center; justify-content:center; line-height:1; box-shadow:0 2px 6px rgba(0,0,0,.15);}
+.nav-count[hidden]{display:none;}
+.sidebar-item.active .nav-count{background:#D03B55; color:#fff;}
 .sidebar-item{
   display:flex; align-items:center; gap:12px; padding:11px 14px; border-radius:var(--radius-sm);
   color:var(--antique-soft); font-weight:600; font-size:.9rem; background:transparent; border:none;
@@ -240,6 +243,7 @@ html.dyse-auth-ready #dyseAuthGate{display:none;}
   .mob-icon-btn .msr{font-size:24px; vertical-align:0;}
 
   .sidebar-nav{display:grid; grid-template-columns:repeat(3, 1fr); gap:8px;}
+  .nav-count{position:absolute; top:5px; right:6px; margin:0; min-width:19px; height:19px; font-size:11px; padding:0 5px;}
   .sidebar-item{position:relative; flex-direction:column; justify-content:center; text-align:center; gap:4px; min-height:64px; padding:9px 4px;
     font-size:.72rem; font-weight:600; line-height:1.2; color:#fff; border-radius:12px;
     background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.24);
@@ -948,6 +952,7 @@ body.dyse-modal-open{overflow:hidden;}
       <button type="button" class="sidebar-item" id="tabParcerias" onclick="showPanel('parcerias')">
         <span class="msr nav-ic" aria-hidden="true">handshake</span>
         <span>Parcerias</span>
+        <span class="nav-count" id="parceriasBadge" hidden></span>
       </button>
       <button type="button" class="sidebar-item" id="tabRegistro" onclick="showPanel('registro')">
         <span class="msr nav-ic" aria-hidden="true">assignment</span>
@@ -2941,6 +2946,18 @@ body.dyse-modal-open{overflow:hidden;}
   };
   const PARCERIA_MODALIDADE = { tarde: 'Diurna, seg a sex 8h–17h (R$ 220)', livre: 'Noite 18h–21h ou sábado 9h–11h (R$ 297)', dupla: 'Dupla', vip: 'VIP (individual)', nao_sei: 'Ainda não sabe' };
 
+  // Badge no menu: quantos cadastros de parceria estão com status "Novo".
+  function atualizarBadgeParcerias(n){
+    const el = document.getElementById('parceriasBadge');
+    if(!el) return;
+    if(n > 0){ el.textContent = n > 99 ? '99+' : String(n); el.hidden = false; el.title = n + (n === 1 ? ' cadastro novo' : ' cadastros novos'); }
+    else { el.hidden = true; }
+  }
+  async function contarParceriasNovas(){
+    const { count, error } = await sb.from('parceria_interessados').select('id', { count: 'exact', head: true }).eq('status', 'novo');
+    if(!error) atualizarBadgeParcerias(count || 0);
+  }
+
   async function carregarParcerias(){
     const wrap = document.getElementById('parceriasWrap');
     if(!wrap) return;
@@ -2956,6 +2973,7 @@ body.dyse-modal-open{overflow:hidden;}
     const st = document.getElementById('filterParceriaStatus').value;
     const q = (document.getElementById('filterParceriaBusca').value || '').trim().toLowerCase();
     const rows = PARCERIAS.filter(p => (!st || p.status === st) && (!q || (p.nome || '').toLowerCase().includes(q) || (p.email || '').toLowerCase().includes(q)));
+    atualizarBadgeParcerias(PARCERIAS.filter(p => p.status === 'novo').length);
     document.getElementById('parceriasCount').textContent = rows.length + (rows.length === 1 ? ' cadastro' : ' cadastros');
     if(!rows.length){ wrap.innerHTML = '<div class="turmas-card-list"><p style="text-align:center; opacity:.6; padding:24px;">Nenhum cadastro encontrado.</p></div>'; return; }
     wrap.innerHTML = '<div class="turmas-card-list">' + rows.map(renderParceriaCard).join('') + '</div>';
@@ -6659,6 +6677,8 @@ body.dyse-modal-open{overflow:hidden;}
     showPanel(['turmas','materias','alunos','parcerias','registro','professores','contas','financeiro','calendario','ranking','speaking'].includes(hashPanel) ? hashPanel : 'turmas');
     await loadAll();
     carregarAvisos();
+    contarParceriasNovas();
+    setInterval(contarParceriasNovas, 120000);
   })();
 </script>
 </body>
