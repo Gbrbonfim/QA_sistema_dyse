@@ -125,6 +125,9 @@
   .form-wrap{ display:grid; grid-template-columns:.85fr 1.15fr; gap:48px; align-items:start; }
   .form-side p{ color:var(--muted); margin-bottom:18px; }
   .wa{ display:inline-flex; gap:10px; align-items:center; font-weight:700; color:#fff; background:#25D366; text-decoration:none; padding:13px 22px; border-radius:999px; box-shadow:0 8px 20px rgba(37,211,102,.28); transition:transform .15s, box-shadow .15s; }
+  .help-wa{ display:flex; align-items:center; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:20px; font-size:14px; color:var(--muted); text-align:center; }
+  .help-wa .wa{ padding:9px 16px; font-size:14px; gap:8px; box-shadow:0 6px 14px rgba(37,211,102,.22); }
+  .form-tip{ margin-top:16px; text-align:center; }
   .wa:hover{ transform:translateY(-1px); box-shadow:0 10px 24px rgba(37,211,102,.38); }
   .wa svg{ flex:0 0 auto; }
   form.card{ background:#fff; border-radius:24px; padding:32px; border:1px solid var(--line); box-shadow:0 18px 40px rgba(86,41,21,.10); }
@@ -201,7 +204,7 @@
     .hero .ctas .btn{ flex:1 1 0; padding:14px 12px; font-size:14.5px; white-space:nowrap; }
     .form-side h2{ font-size:26px; }
     .form-side p{ font-size:14px; line-height:1.5; margin-top:10px; }
-    .form-side .wa{ display:flex; justify-content:center; width:100%; margin-top:14px; padding:13px 16px; font-size:15px; }
+    .help-wa{ flex-direction:column; gap:10px; }
     #cadastro .form-wrap{ gap:24px; }
   }
 </style>
@@ -255,10 +258,9 @@
         <span class="eyebrow">Cadastro</span>
         <h2>Garanta sua vaga com a condição Neovia</h2>
         <p>Para garantir a condição exclusiva da parceria, é necessário preencher este formulário. Com o seu cadastro, nossa equipe entra em contato para tirar suas dúvidas, fazer o nivelamento e concluir sua matrícula.</p>
-        <p>Ficou com alguma dúvida antes de se inscrever?</p>
-        <a class="wa" href="https://wa.me/554187355010?text=Ol%C3%A1!%20Sou%20da%20Neovia%20e%20quero%20saber%20mais%20sobre%20a%20parceria%20com%20a%20DYSE." target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.3-.2z"/></svg>Falar com a DYSE no WhatsApp</a>
       </div>
 
+      <div class="form-col">
       <form class="card" id="formParceria" novalidate>
         <div id="formFields">
           <p class="hint" style="margin-bottom:14px;">Preencha com os dados do(a) colaborador(a) Neovia.</p>
@@ -309,6 +311,14 @@
           <p style="margin-top:12px;">Enquanto isso, siga a DYSE no Instagram: <a class="ig-link" href="https://www.instagram.com/escoladeingles.dyse/" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>@escoladeingles.dyse</a></p>
         </div>
       </form>
+      <div class="help-wa">
+        <span>Ficou com alguma dúvida antes de se inscrever?</span>
+        <a class="wa" href="https://wa.me/554187355010?text=Ol%C3%A1!%20Sou%20da%20Neovia%20e%20quero%20saber%20mais%20sobre%20a%20parceria%20com%20a%20DYSE." target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.3-.2z"/></svg>Falar com a DYSE no WhatsApp</a>
+      </div>
+      <div class="plans-tip form-tip">
+        Uma dica: se fizer sentido para você, converse com a sua gestão sobre a possibilidade de fazer as aulas durante o horário de expediente. É apenas uma possibilidade, que depende do alinhamento com a sua liderança, mas pode tornar a sua rotina de estudos ainda mais leve!
+      </div>
+      </div>
     </div>
   </section>
 
@@ -382,9 +392,7 @@
         <div><i></i><b>Calendário letivo</b><span>As aulas seguem o calendário da DYSE, sempre disponível na plataforma.</span></div>
       </div>
       <p class="plans-note">Os valores de dupla e VIP seguem o mesmo percentual de desconto das turmas em grupo. A condição da parceria não é cumulativa com outras promoções da DYSE.</p>
-      <div class="plans-tip">
-        Uma dica: se fizer sentido para você, converse com a sua gestão sobre a possibilidade de fazer as aulas durante o horário de expediente. É apenas uma possibilidade, que depende do alinhamento com a sua liderança, mas pode tornar a sua rotina de estudos ainda mais leve!
-      </div>
+
 
     </div>
   </section>
