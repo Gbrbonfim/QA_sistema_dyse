@@ -130,6 +130,36 @@ const idDoLink = url => { const m = /\/d\/([a-zA-Z0-9_-]{20,})/.exec(url || '');
 // comparar como texto acusava alteração em toda sincronização.
 const mesmoInstante = (a, b) => !!a && !!b && new Date(a).getTime() === new Date(b).getTime();
 
+/* ---------- Pasta da turma no Drive do professor ----------
+   Uma pasta por turma, com duas subpastas, pra professora saber o que é o quê:
+     DYSE - <turma>/
+       Material/     cópias dos slides (cada uma liberada por link)
+       Gravações/    gravações do Meet (pasta liberada; link na área do aluno)
+   Cópias que ficaram soltas na raiz (versão anterior) são movidas pra Material. */
+const aspas = t => String(t).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+async function acharOuCriarPasta(email, nome, pai){
+  const ex = await drive(email, 'GET', '/files', null, {
+    q: "mimeType = '" + FOLDER_MIME + "' and name = '" + aspas(nome) + "' and '" + pai + "' in parents and trashed = false",
+    fields: 'files(id, name, webViewLink)'
+  });
+  if(ex.files && ex.files[0]) return { pasta: ex.files[0], criada: false };
+  const pasta = await drive(email, 'POST', '/files', { name: nome, mimeType: FOLDER_MIME, parents: [pai] }, { fields: 'id, name, webViewLink' });
+  return { pasta, criada: true };
+}
+async function estruturaTurma(opts, anota, prof, turma){
+  opts.estruturas = opts.estruturas || {};
+  const chave = prof.email + '|' + turma.id;
+  if(opts.estruturas[chave]) return opts.estruturas[chave];
+  const nomeRaiz = 'DYSE - ' + turma.name;
+  const raiz = await acharOuCriarPasta(prof.email, nomeRaiz, 'root');
+  if(raiz.criada) anota('pasta', turma.name + ': pasta "' + nomeRaiz + '" criada na conta de ' + (prof.full_name || prof.email) + '.');
+  const material = await acharOuCriarPasta(prof.email, 'Material', raiz.pasta.id);
+  const soltas = await listarPasta(prof.email, raiz.pasta.id, "mimeType = '" + SLIDES_MIME + "'");
+  for(const f of soltas) await drive(prof.email, 'PATCH', '/files/' + f.id, {}, { addParents: material.pasta.id, removeParents: raiz.pasta.id });
+  if(soltas.length) anota('pasta', turma.name + ': ' + soltas.length + ' slide(s) organizados na subpasta "Material".');
+  return (opts.estruturas[chave] = { raiz: raiz.pasta.id, material: material.pasta.id });
+}
+
 /* ---------- Sincronização ---------- */
 async function sincronizar(sb, opts){
   const log = [];
@@ -206,18 +236,8 @@ async function sincronizarTurma(sb, opts, anota, mat, turma, aulasDrive){
   const { data: tams } = await sb.from('turma_aula_material').select('*').eq('turma_id', turma.id).in('nivel_aula_id', aulasDrive.map(a => a.id).filter(id => !String(id).startsWith('novo-')));
   const porAula = {}; (tams || []).forEach(t => { porAula[t.nivel_aula_id] = t; });
 
-  let pastaId = null;
-  const pastaDaTurma = async () => {
-    if(pastaId) return pastaId;
-    const nome = 'DYSE - ' + turma.name;
-    const ex = await drive(prof.email, 'GET', '/files', null, {
-      q: "mimeType = '" + FOLDER_MIME + "' and name = '" + nome.replace(/'/g, "\\'") + "' and 'root' in parents and trashed = false",
-      fields: 'files(id)'
-    });
-    pastaId = (ex.files && ex.files[0] && ex.files[0].id) ||
-      (await drive(prof.email, 'POST', '/files', { name: nome, mimeType: FOLDER_MIME, parents: ['root'] }, { fields: 'id' })).id;
-    return pastaId;
-  };
+  const pastaDaTurma = async () => (await estruturaTurma(opts, anota, prof, turma)).material;
+  if(!opts.dry) await estruturaTurma(opts, anota, prof, turma);
 
   // Agrupa por slide pai: um slide de duas aulas = uma cópia só.
   const porArquivo = {};
@@ -322,27 +342,86 @@ async function gravacoesDaTurma(sb, opts, anota, turma, dominio){
   const prof = (profs || []).find(p => String(p.email || '').toLowerCase().endsWith('@' + dominio));
   if(!prof){ anota('aviso', rotulo + ': sem professora com conta @' + dominio + ' — pulada.'); return; }
 
-  // 1) Pasta da turma (reaproveita a que já existe)
-  const nome = nomePastaGravacoes(turma);
-  let pasta = null;
-  const pastaAtual = turma.gravacoes_pasta_id || idPastaDoLink(turma.link_drive);
-  if(pastaAtual){
-    try{
-      pasta = await drive(prof.email, 'GET', '/files/' + pastaAtual, null, { fields: 'id, name, webViewLink, trashed' });
-      if(pasta.trashed) pasta = null;
-    }catch(e){
-      anota('aviso', rotulo + ': a pasta cadastrada não abre na conta de ' + prof.email + ' (' + e.message + ') — vou criar uma nova.');
+  // 1) O que o Meet gravou na sala da turma (usado também pra achar a pasta que a professora já usa)
+  const { data: feitas } = await sb.from('turma_gravacoes').select('drive_arquivo_id').eq('turma_id', turma.id);
+  const jaFeitas = new Set((feitas || []).map(f => f.drive_arquivo_id));
+  const registros = [];
+  let pageToken = '';
+  do{
+    const j = await meet(prof.email, '/conferenceRecords', Object.assign({ filter: 'space.meeting_code = "' + codigo + '"', pageSize: '50' }, pageToken ? { pageToken } : {}));
+    registros.push(...(j.conferenceRecords || []));
+    pageToken = j.nextPageToken || '';
+  } while(pageToken && registros.length < 300);
+  const gravacoes = [];
+  for(const reg of registros){
+    if(Date.now() - opts.inicio > 45000) break;
+    const gravs = (await meet(prof.email, '/' + reg.name + '/recordings')).recordings || [];
+    for(const g of gravs){
+      const fileId = g.driveDestination && g.driveDestination.file;
+      if(fileId && g.state === 'FILE_GENERATED') gravacoes.push({ fileId, reg });
     }
   }
+
+  // 2) Subpasta "Gravações" dentro de "DYSE - <turma>" (reaproveita a que já existe)
+  let pasta = null;
+  // O link colado na turma ("Links gravações") manda: se a gestão/professora
+  // trocou por uma pasta que já existia, ela passa a ser a pasta da turma e o
+  // conteúdo da pasta anterior criada pelo sistema vai pra lá.
+  let pastaAtual = idPastaDoLink(turma.link_drive) || turma.gravacoes_pasta_id;
+  const anterior = turma.gravacoes_pasta_id && turma.gravacoes_pasta_id !== pastaAtual ? turma.gravacoes_pasta_id : null;
+  if(!pastaAtual){
+    // Sem pasta cadastrada: se a professora já organizava as gravações numa
+    // pasta própria (fora da "Meet Recordings"), reaproveita essa pasta.
+    const contagem = {};
+    for(const { fileId } of gravacoes.slice(0, 8)){
+      try{
+        const a = await drive(prof.email, 'GET', '/files/' + fileId, null, { fields: 'parents, owners(emailAddress)' });
+        (a.parents || []).forEach(pid => { contagem[pid] = (contagem[pid] || 0) + 1; });
+      }catch(e){}
+    }
+    for(const [pid] of Object.entries(contagem).sort((a, b) => b[1] - a[1])){
+      try{
+        const f = await drive(prof.email, 'GET', '/files/' + pid, null, { fields: 'id, name, parents, owners(emailAddress)' });
+        const padraoMeet = /meet recordings|gravações do meet|^google meet$|^meu drive$|^my drive$/i.test(f.name || '') || !(f.parents && f.parents.length);
+        const daProf = String((f.owners && f.owners[0] && f.owners[0].emailAddress) || '').toLowerCase() === String(prof.email).toLowerCase();
+        if(!padraoMeet && daProf){ pastaAtual = f.id; anota('gravacao', rotulo + ': encontrei a pasta que a professora já usava ("' + f.name + '") e vou reaproveitar.'); }
+      }catch(e){}
+      break;
+    }
+  }
+  if(pastaAtual){
+    try{
+      pasta = await drive(prof.email, 'GET', '/files/' + pastaAtual, null, { fields: 'id, name, webViewLink, trashed, parents, owners(emailAddress)' });
+      if(pasta.trashed) pasta = null;
+    }catch(e){
+      // Só cria outra se a pasta não existe mais. Falha passageira do Google: tenta na próxima rodada.
+      if(!/not found|404/i.test(e.message)){ anota('aviso', rotulo + ': não consegui abrir a pasta cadastrada (' + e.message + ') — tento de novo na próxima rodada.'); return; }
+      anota('aviso', rotulo + ': a pasta cadastrada não existe mais — vou criar uma nova.');
+    }
+  }
+  const est = opts.dry ? null : await estruturaTurma(opts, anota, prof, turma);
   if(!pasta){
-    anota('gravacao', rotulo + ': pasta "' + nome + '" criada na conta de ' + (prof.full_name || prof.email) + '.');
+    anota('gravacao', rotulo + ': subpasta "Gravações" criada em "DYSE - ' + turma.name + '".');
     if(opts.dry) return;
-    pasta = await drive(prof.email, 'POST', '/files', { name: nome, mimeType: FOLDER_MIME, parents: ['root'] }, { fields: 'id, name, webViewLink' });
-  } else if(pasta.name !== nome){
-    anota('gravacao', rotulo + ': pasta "' + pasta.name + '" renomeada para "' + nome + '".');
-    if(!opts.dry){
-      try{ await drive(prof.email, 'PATCH', '/files/' + pasta.id, { name: nome }); }
-      catch(e){ anota('aviso', rotulo + ': não consegui renomear a pasta (' + e.message + ').'); }
+    pasta = (await acharOuCriarPasta(prof.email, 'Gravações', est.raiz)).pasta;
+  } else {
+    const dono = String((pasta.owners && pasta.owners[0] && pasta.owners[0].emailAddress) || '').toLowerCase();
+    const dentro = est && (pasta.parents || []).includes(est.raiz);
+    const podeMover = dono === String(prof.email).toLowerCase();
+    const nomeFinal = (dentro || podeMover) ? 'Gravações' : nomePastaGravacoes(turma);
+    if(opts.dry){ /* simulação: não descreve mudança de lugar */ }
+    else if(!dentro && podeMover){
+      anota('gravacao', rotulo + ': pasta "' + pasta.name + '" levada para dentro de "DYSE - ' + turma.name + '".');
+      if(!opts.dry) await drive(prof.email, 'PATCH', '/files/' + pasta.id, {}, { addParents: est.raiz, removeParents: (pasta.parents || []).join(',') });
+    } else if(!dentro){
+      anota('aviso', rotulo + ': a pasta de gravações é de ' + (dono || 'outra conta') + ' e fica onde está.');
+    }
+    if(pasta.name !== nomeFinal){
+      anota('gravacao', rotulo + ': pasta "' + pasta.name + '" renomeada para "' + nomeFinal + '".');
+      if(!opts.dry){
+        try{ await drive(prof.email, 'PATCH', '/files/' + pasta.id, { name: nomeFinal }); }
+        catch(e){ anota('aviso', rotulo + ': não consegui renomear a pasta (' + e.message + ').'); }
+      }
     }
   }
   const link = pasta.webViewLink || ('https://drive.google.com/drive/folders/' + pasta.id);
@@ -361,23 +440,22 @@ async function gravacoesDaTurma(sb, opts, anota, turma, dominio){
     }
   }
 
-  // 2) Gravações da sala do Meet da turma
-  const { data: feitas } = await sb.from('turma_gravacoes').select('drive_arquivo_id').eq('turma_id', turma.id);
-  const jaFeitas = new Set((feitas || []).map(f => f.drive_arquivo_id));
-  const registros = [];
-  let pageToken = '';
-  do{
-    const j = await meet(prof.email, '/conferenceRecords', Object.assign({ filter: 'space.meeting_code = "' + codigo + '"', pageSize: '50' }, pageToken ? { pageToken } : {}));
-    registros.push(...(j.conferenceRecords || []));
-    pageToken = j.nextPageToken || '';
-  } while(pageToken && registros.length < 300);
 
-  for(const reg of registros){
-    if(Date.now() - opts.inicio > 45000) return;
-    const gravs = (await meet(prof.email, '/' + reg.name + '/recordings')).recordings || [];
-    for(const g of gravs){
-      const fileId = g.driveDestination && g.driveDestination.file;
-      if(!fileId || g.state !== 'FILE_GENERATED' || jaFeitas.has(fileId)) continue;
+  // 3) Pasta anterior criada pelo sistema (antes de a turma apontar pra pasta certa): traz o conteúdo e manda pra lixeira se ficar vazia.
+  if(anterior && !opts.dry && pasta && pasta.id !== anterior){
+    try{
+      const itens = await listarPasta(prof.email, anterior);
+      for(const f of itens) await drive(prof.email, 'PATCH', '/files/' + f.id, {}, { addParents: pasta.id, removeParents: anterior });
+      await drive(prof.email, 'PATCH', '/files/' + anterior, { trashed: true });
+      anota('gravacao', rotulo + ': ' + itens.length + ' item(ns) trazidos da pasta duplicada, que foi para a lixeira.');
+    }catch(e){ anota('aviso', rotulo + ': não consegui esvaziar a pasta duplicada (' + e.message + ').'); }
+  }
+
+  // 4) Gravações → pasta
+  for(const { fileId, reg } of gravacoes){
+    {
+      if(jaFeitas.has(fileId)) continue;
+      if(Date.now() - opts.inicio > 50000) return;
       const arq = await drive(prof.email, 'GET', '/files/' + fileId, null, { fields: 'id, name, parents, owners(emailAddress)' });
       const dono = String((arq.owners && arq.owners[0] && arq.owners[0].emailAddress) || '').toLowerCase();
       const dataAula = String(reg.startTime || '').slice(0, 10);
@@ -404,6 +482,59 @@ async function gravacoesDaTurma(sb, opts, anota, turma, dominio){
   }
 }
 
+/* ======================================================================
+   RESUMO DIÁRIO POR E-MAIL (?parte=resumo, agendado no pg_cron às 22h)
+   Junta o que a sincronização registrou nas últimas 24h (material_drive_log)
+   e manda pra gestão pelo Gmail, como a própria conta (GOOGLE_ADMIN_EMAIL).
+   Mensagens repetidas (o mesmo aviso a cada 15 min) viram uma linha só.
+   Precisa do escopo https://www.googleapis.com/auth/gmail.send na delegação.
+   Destinatário: RESUMO_EMAIL_PARA (opcional; padrão = GOOGLE_ADMIN_EMAIL).
+   ====================================================================== */
+const SCOPE_GMAIL = 'https://www.googleapis.com/auth/gmail.send';
+const GRUPOS_RESUMO = [
+  ['base', 'Material base (pasta central)'], ['copia', 'Cópias das turmas'], ['pasta', 'Pastas das turmas'],
+  ['gravacao', 'Gravações'], ['acesso', 'Acessos liberados'], ['aviso', 'Avisos'], ['erro', 'Erros']
+];
+const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+async function enviarResumoDiario(sb){
+  const desde = new Date(Date.now() - 24 * 3600 * 1000).toISOString();
+  const { data: linhas, error } = await sb.from('material_drive_log').select('criado_em, tipo, mensagem').gte('criado_em', desde).order('criado_em', { ascending: true });
+  if(error) throw error;
+  const porTipo = {};
+  for(const l of (linhas || [])){
+    const g = (porTipo[l.tipo] = porTipo[l.tipo] || new Map());
+    g.set(l.mensagem, (g.get(l.mensagem) || 0) + 1);
+  }
+  const hoje = new Date().toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+  const total = (linhas || []).length;
+  const secoes = GRUPOS_RESUMO.filter(([t]) => porTipo[t]).map(([t, titulo]) =>
+    '<h3 style="font:600 15px Arial;color:' + (t === 'erro' ? '#b3261e' : t === 'aviso' ? '#8a5a00' : '#5b1a24') + ';margin:18px 0 6px;">' + titulo + ' (' + porTipo[t].size + ')</h3>' +
+    '<ul style="font:14px Arial;color:#333;margin:0;padding-left:20px;">' +
+    [...porTipo[t]].map(([m, n]) => '<li style="margin:3px 0;">' + esc(m) + (n > 1 ? ' <span style="color:#888;">(' + n + 'x)</span>' : '') + '</li>').join('') +
+    '</ul>').join('');
+  const corpo = '<div style="max-width:680px;">' +
+    '<p style="font:14px Arial;color:#333;">Olá! Este é o resumo automático do que o sistema DYSE fez no Google Drive nas últimas 24 horas (material das turmas e gravações das aulas).</p>' +
+    (secoes || '<p style="font:14px Arial;color:#333;"><b>Nenhuma mudança hoje.</b> Tudo em dia.</p>') +
+    '<p style="font:12px Arial;color:#888;margin-top:22px;">Enviado automaticamente pelo sistema DYSE · doyouspeakenglish.com.br/gestao</p></div>';
+  const para = process.env.RESUMO_EMAIL_PARA || ADMIN_EMAIL;
+  const assunto = 'DYSE · Resumo do dia ' + hoje + (total ? '' : ' — sem mudanças');
+  const mime = [
+    'From: Sistema DYSE <' + ADMIN_EMAIL + '>', 'To: ' + para,
+    'Subject: =?UTF-8?B?' + Buffer.from(assunto).toString('base64') + '?=',
+    'MIME-Version: 1.0', 'Content-Type: text/html; charset=UTF-8', 'Content-Transfer-Encoding: base64', '',
+    Buffer.from(corpo).toString('base64')
+  ].join('\r\n');
+  const r = await fetch('https://gmail.googleapis.com/gmail/v1/users/me/messages/send', {
+    method: 'POST',
+    headers: { Authorization: 'Bearer ' + await tokenGoogle(ADMIN_EMAIL, SCOPE_GMAIL), 'Content-Type': 'application/json' },
+    body: JSON.stringify({ raw: Buffer.from(mime).toString('base64url') })
+  });
+  const j = await r.json().catch(() => ({}));
+  if(!r.ok) throw new Error('Gmail: ' + ((j.error && j.error.message) || r.status));
+  return { para, total };
+}
+
 module.exports = async function handler(req, res){
   if(!SERVICE_ROLE_KEY){ res.status(500).json({ error: 'SUPABASE_SERVICE_ROLE_KEY não configurada.' }); return; }
   const sb = createClient(SUPABASE_URL, SERVICE_ROLE_KEY, { auth: { autoRefreshToken: false, persistSession: false } });
@@ -428,6 +559,11 @@ module.exports = async function handler(req, res){
     return;
   }
   const q = req.query || {};
+  if(q.parte === 'resumo'){
+    try{ res.status(200).json(Object.assign({ ok: true }, await enviarResumoDiario(sb))); }
+    catch(e){ res.status(500).json({ error: String(e.message || e) }); }
+    return;
+  }
   const opts = { dry: q.dry === '1', materia: q.materia || null, inicio: Date.now() };
   try{
     // ?parte=material | gravacoes limita; o botão da matéria (materia=...) só faz o material.

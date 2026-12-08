@@ -5645,3 +5645,13 @@ create index if not exists turma_gravacoes_turma_idx on public.turma_gravacoes (
 alter table public.turma_gravacoes enable row level security;
 drop policy if exists turma_gravacoes_admin_select on public.turma_gravacoes;
 create policy turma_gravacoes_admin_select on public.turma_gravacoes for select to authenticated using (public.is_admin());
+
+-- 51.1) Resumo diário por e-mail (22h de Brasília = 01:00 UTC), mesmo segredo:
+--   select cron.schedule('dyse-resumo-diario', '0 1 * * *', $$
+--     select net.http_post(
+--       url := 'https://doyouspeakenglish.com.br/api/material-drive?parte=resumo',
+--       headers := jsonb_build_object('x-dyse-cron',
+--         (select decrypted_secret from vault.decrypted_secrets where name = 'dyse_cron_secret')),
+--       timeout_milliseconds := 60000
+--     ) $$);
+--   Google: escopo https://www.googleapis.com/auth/gmail.send na delegação.
