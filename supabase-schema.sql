@@ -5584,3 +5584,40 @@ drop trigger if exists trg_turma_saida_e_arquivo on public.profiles;
 create trigger trg_turma_saida_e_arquivo
   after update of turma_id on public.profiles
   for each row execute function public.fn_turma_saida_e_arquivo();
+
+-- ======================================================================
+-- 50) MATERIAL PELO GOOGLE DRIVE (api/material-drive.js)
+-- Pasta central de cada nível no Drive → Material base (nivel_aulas) e, para
+-- cada turma, uma cópia na conta do professor, só para os alunos da turma.
+alter table public.materias add column if not exists drive_pasta_id text;
+alter table public.nivel_aulas
+  add column if not exists drive_arquivo_id text,
+  add column if not exists drive_modificado_em timestamptz;
+alter table public.turma_aula_material
+  add column if not exists drive_copia_id text,
+  add column if not exists copiado_de_modificado_em timestamptz;
+
+create table if not exists public.material_drive_log (
+  id bigint generated always as identity primary key,
+  criado_em timestamptz not null default now(),
+  tipo text not null,
+  mensagem text not null
+);
+create index if not exists idx_material_drive_log on public.material_drive_log (criado_em desc);
+alter table public.material_drive_log enable row level security;
+drop policy if exists "gestao le log do drive" on public.material_drive_log;
+create policy "gestao le log do drive" on public.material_drive_log
+  for select to authenticated using ((select public.is_admin()));
+grant select on public.material_drive_log to authenticated;
+
+-- Agendamento a cada 15 minutos (pg_cron + pg_net). O segredo fica no Vault
+-- do Supabase com o nome 'dyse_cron_secret' (o mesmo valor de DYSE_CRON_SECRET
+-- na Vercel). Rodar só depois de configurar o Google e a Vercel:
+--   create extension if not exists pg_net;
+--   select vault.create_secret('<segredo>', 'dyse_cron_secret');
+--   select cron.schedule('dyse-material-drive', '*/15 * * * *', $$
+--     select net.http_post(
+--       url := 'https://doyouspeakenglish.com.br/api/material-drive',
+--       headers := jsonb_build_object('x-dyse-cron',
+--         (select decrypted_secret from vault.decrypted_secrets where name = 'dyse_cron_secret'))
+--     ) $$);

@@ -1,0 +1,290 @@
+/* ======================================================================
+   DYSE · Função serverless (Vercel) — material das turmas pelo Google Drive
+   ----------------------------------------------------------------------
+   Seção 50 do supabase-schema.sql. Automatiza o que o professor fazia à mão:
+   abrir o slide "pai" do nível, fazer uma cópia na conta dele e liberar para
+   os alunos da turma.
+
+   Como funciona
+   - Cada matéria (nível) pode ter uma PASTA CENTRAL no Drive
+     (materias.drive_pasta_id). Os arquivos dela seguem o nome do Classroom:
+       "Class 03: Guess the Country"            → aula 3
+       "Class 01 and 02: The World of English"  → aulas 1 e 2 (mesmo slide)
+   - Sincronizar (acao=sincronizar):
+     1. Pasta central → Material base: aula nova vira linha em nivel_aulas
+        (com o link do slide); slide trocado/alterado atualiza a linha.
+     2. Para cada turma ativa (não arquivada) que usa a matéria e tem
+        professor: cria a cópia do slide NA CONTA DO PROFESSOR (pasta
+        "DYSE - <turma>"), compartilha só com os e-mails dos alunos da turma
+        (leitor) e grava o link em turma_aula_material. Um slide de duas aulas
+        vira UMA cópia ligada às duas.
+     3. Slide pai alterado depois da cópia: turma que ainda NÃO teve a aula
+        (ministrada_em vazio) ganha cópia nova (a antiga é renomeada e
+        mantida); turma que já teve fica com a cópia anotada.
+     4. Acesso: aluno novo na turma ganha acesso; ex-aluno perde.
+     Cópias feitas à mão (sem drive_copia_id) nunca são tocadas.
+   - Áudio: trocar a "versão" do arquivo de áudio no Drive (mesmo ID) chega a
+     todas as cópias sem copiar nada.
+
+   Quem chama
+   - Gestão (botão "Sincronizar agora"): Authorization: Bearer <token admin>.
+   - Agendamento (pg_cron no Supabase, a cada 15 min): cabeçalho
+     x-dyse-cron: <DYSE_CRON_SECRET>.
+   - ?dry=1: só diz o que faria, sem mexer no Drive nem no banco.
+   - ?materia=<slug>: só uma matéria.
+
+   Configuração (uma vez, Vercel → Settings → Environment Variables):
+     SUPABASE_SERVICE_ROLE_KEY  (já existe)
+     GOOGLE_SA_EMAIL            e-mail da conta de serviço do Google Cloud
+     GOOGLE_SA_PRIVATE_KEY      chave privada da conta de serviço (o campo
+                                "private_key" do JSON, com os \n)
+     GOOGLE_ADMIN_EMAIL         conta Workspace dona das pastas centrais
+     DYSE_CRON_SECRET           segredo longo e aleatório (o mesmo do pg_cron)
+   No Admin do Workspace: Segurança → Acesso e controle de dados → Controles
+   de API → Delegação em todo o domínio → adicionar o Client ID da conta de
+   serviço com o escopo https://www.googleapis.com/auth/drive
+   ====================================================================== */
+
+const { createClient } = require('@supabase/supabase-js');
+const crypto = require('crypto');
+
+const SUPABASE_URL = 'https://vnpjsjrqghttsagbssxx.supabase.co';
+const SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
+const SA_EMAIL = process.env.GOOGLE_SA_EMAIL;
+const SA_KEY = (process.env.GOOGLE_SA_PRIVATE_KEY || '').replace(/\\n/g, '\n');
+const ADMIN_EMAIL = process.env.GOOGLE_ADMIN_EMAIL;
+const CRON_SECRET = process.env.DYSE_CRON_SECRET;
+const DRIVE = 'https://www.googleapis.com/drive/v3';
+const SLIDES_MIME = 'application/vnd.google-apps.presentation';
+const FOLDER_MIME = 'application/vnd.google-apps.folder';
+
+/* ---------- Google: token da conta de serviço agindo como um usuário ---------- */
+const TOKENS = {};
+async function tokenGoogle(subject){
+  const c = TOKENS[subject];
+  if(c && c.exp > Date.now() + 60000) return c.token;
+  const agora = Math.floor(Date.now() / 1000);
+  const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url');
+  const corpo = b64({ alg: 'RS256', typ: 'JWT' }) + '.' + b64({
+    iss: SA_EMAIL, sub: subject, scope: 'https://www.googleapis.com/auth/drive',
+    aud: 'https://oauth2.googleapis.com/token', iat: agora, exp: agora + 3600
+  });
+  const assinatura = crypto.createSign('RSA-SHA256').update(corpo).sign(SA_KEY, 'base64url');
+  const r = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({ grant_type: 'urn:ietf:params:oauth:grant-type:jwt-bearer', assertion: corpo + '.' + assinatura })
+  });
+  const j = await r.json();
+  if(!r.ok) throw new Error('Google recusou o acesso como ' + subject + ': ' + (j.error_description || j.error || r.status));
+  TOKENS[subject] = { token: j.access_token, exp: Date.now() + (j.expires_in || 3600) * 1000 };
+  return j.access_token;
+}
+async function drive(subject, metodo, caminho, corpo, query){
+  const url = new URL(DRIVE + caminho);
+  Object.entries(Object.assign({ supportsAllDrives: 'true' }, query || {})).forEach(([k, v]) => url.searchParams.set(k, v));
+  const r = await fetch(url, {
+    method: metodo,
+    headers: Object.assign({ Authorization: 'Bearer ' + await tokenGoogle(subject) }, corpo ? { 'Content-Type': 'application/json' } : {}),
+    body: corpo ? JSON.stringify(corpo) : undefined
+  });
+  if(r.status === 204) return {};
+  const j = await r.json().catch(() => ({}));
+  if(!r.ok) throw new Error('Drive ' + metodo + ' ' + caminho + ': ' + ((j.error && j.error.message) || r.status));
+  return j;
+}
+async function listarPasta(subject, pastaId, extraQ){
+  const itens = [];
+  let pageToken = '';
+  do{
+    const j = await drive(subject, 'GET', '/files', null, Object.assign({
+      q: "'" + pastaId + "' in parents and trashed = false" + (extraQ ? ' and ' + extraQ : ''),
+      fields: 'nextPageToken, files(id, name, mimeType, modifiedTime, webViewLink, owners(emailAddress))',
+      pageSize: '200', includeItemsFromAllDrives: 'true', corpora: 'allDrives'
+    }, pageToken ? { pageToken } : {}));
+    itens.push(...(j.files || []));
+    pageToken = j.nextPageToken || '';
+  } while(pageToken);
+  return itens;
+}
+
+/* "Class 01 and 02: The World of English" → { aulas: [1, 2], topico } */
+function lerNomeAula(nome){
+  const m = /^\s*(?:class|aula)\s*0*(\d{1,3})(?:\s*(?:and|e|&|a|-|–)\s*0*(\d{1,3}))?\s*[:\-–]\s*(.+?)\s*$/i.exec(nome || '');
+  if(!m) return null;
+  const a = Number(m[1]), b = m[2] ? Number(m[2]) : null;
+  const aulas = b && b > a && b - a < 6 ? Array.from({ length: b - a + 1 }, (_, i) => a + i) : [a];
+  return { aulas, topico: m[3] };
+}
+const idDoLink = url => { const m = /\/d\/([a-zA-Z0-9_-]{20,})/.exec(url || ''); return m ? m[1] : null; };
+
+/* ---------- Sincronização ---------- */
+async function sincronizar(sb, opts){
+  const log = [];
+  const anota = (tipo, msg, extra) => log.push(Object.assign({ tipo, msg }, extra || {}));
+  let q = sb.from('materias').select('slug, name, drive_pasta_id').not('drive_pasta_id', 'is', null);
+  if(opts.materia) q = q.eq('slug', opts.materia);
+  const { data: materias, error } = await q;
+  if(error) throw error;
+  if(!materias || !materias.length){ anota('info', 'Nenhuma matéria com pasta central do Drive.'); return log; }
+
+  for(const mat of materias){
+    // 1) Pasta central → Material base
+    const arquivos = (await listarPasta(ADMIN_EMAIL, mat.drive_pasta_id, "mimeType = '" + SLIDES_MIME + "'"));
+    const { data: aulasDb } = await sb.from('nivel_aulas').select('*').eq('materia_slug', mat.slug);
+    const porNumero = {}; (aulasDb || []).forEach(a => { porNumero[a.numero] = a; });
+    for(const f of arquivos){
+      const info = lerNomeAula(f.name);
+      if(!info){ anota('aviso', mat.name + ': "' + f.name + '" não segue o padrão "Class NN: Tópico" e foi ignorado.'); continue; }
+      for(const n of info.aulas){
+        const atual = porNumero[n];
+        const linha = { materia_slug: mat.slug, numero: n, topico: info.topico, material_url: f.webViewLink, drive_arquivo_id: f.id, drive_modificado_em: f.modifiedTime, ativo: true };
+        if(!atual){
+          anota('base', mat.name + ': Aula ' + n + ' nova ("' + info.topico + '").');
+          if(!opts.dry){ const { data: nova, error: e } = await sb.from('nivel_aulas').insert(linha).select().single(); if(e) throw e; porNumero[n] = nova; }
+          else porNumero[n] = Object.assign({ id: 'novo-' + n }, linha);
+        } else if(atual.drive_arquivo_id !== f.id || atual.drive_modificado_em !== f.modifiedTime || atual.material_url !== f.webViewLink){
+          const trocou = atual.drive_arquivo_id && atual.drive_arquivo_id !== f.id;
+          anota('base', mat.name + ': Aula ' + n + (atual.drive_arquivo_id ? (trocou ? ' trocou de slide.' : ' foi alterada no Drive.') : ' ligada ao slide da pasta central.'));
+          const patch = { topico: info.topico, material_url: f.webViewLink, drive_arquivo_id: f.id, drive_modificado_em: f.modifiedTime };
+          if(!opts.dry){ const { error: e } = await sb.from('nivel_aulas').update(patch).eq('id', atual.id); if(e) throw e; }
+          Object.assign(atual, patch);
+        }
+      }
+    }
+    const aulasDrive = Object.values(porNumero).filter(a => a.drive_arquivo_id && a.ativo !== false);
+
+    // 2) Turmas que usam a matéria
+    const { data: tms } = await sb.from('turma_materias').select('turma_id').eq('materia_slug', mat.slug);
+    const turmaIds = (tms || []).map(t => t.turma_id);
+    if(!turmaIds.length) continue;
+    const { data: turmas } = await sb.from('turmas').select('id, name, arquivada').in('id', turmaIds);
+    for(const turma of (turmas || []).filter(t => !t.arquivada)){
+      await sincronizarTurma(sb, opts, anota, mat, turma, aulasDrive);
+    }
+  }
+  return log;
+}
+
+async function sincronizarTurma(sb, opts, anota, mat, turma, aulasDrive){
+  const { data: vinc } = await sb.from('teacher_turmas').select('teacher_id').eq('turma_id', turma.id);
+  const profIds = (vinc || []).map(v => v.teacher_id);
+  if(!profIds.length){ anota('aviso', turma.name + ': sem professor, cópias não criadas.'); return; }
+  const { data: profs } = await sb.from('profiles').select('id, email, full_name').in('id', profIds);
+  const prof = (profs || []).find(p => p.email);
+  if(!prof){ anota('aviso', turma.name + ': professor sem e-mail cadastrado.'); return; }
+  const { data: alunos } = await sb.from('profiles').select('email').eq('turma_id', turma.id).eq('role', 'student');
+  const emailsAlunos = new Set((alunos || []).map(a => String(a.email || '').trim().toLowerCase()).filter(Boolean));
+  const { data: tams } = await sb.from('turma_aula_material').select('*').eq('turma_id', turma.id).in('nivel_aula_id', aulasDrive.map(a => a.id).filter(id => !String(id).startsWith('novo-')));
+  const porAula = {}; (tams || []).forEach(t => { porAula[t.nivel_aula_id] = t; });
+
+  let pastaId = null;
+  const pastaDaTurma = async () => {
+    if(pastaId) return pastaId;
+    const nome = 'DYSE - ' + turma.name;
+    const ex = await drive(prof.email, 'GET', '/files', null, {
+      q: "mimeType = '" + FOLDER_MIME + "' and name = '" + nome.replace(/'/g, "\\'") + "' and 'root' in parents and trashed = false",
+      fields: 'files(id)'
+    });
+    pastaId = (ex.files && ex.files[0] && ex.files[0].id) ||
+      (await drive(prof.email, 'POST', '/files', { name: nome, mimeType: FOLDER_MIME, parents: ['root'] }, { fields: 'id' })).id;
+    return pastaId;
+  };
+
+  // Agrupa por slide pai: um slide de duas aulas = uma cópia só.
+  const porArquivo = {};
+  aulasDrive.forEach(a => { (porArquivo[a.drive_arquivo_id] = porArquivo[a.drive_arquivo_id] || []).push(a); });
+  for(const [arquivoId, aulas] of Object.entries(porArquivo)){
+    const linhas = aulas.map(a => porAula[a.id]).filter(Boolean);
+    if(linhas.some(l => l.material_url && !l.drive_copia_id)) continue;   // cópia feita à mão: não mexe
+    const copia = linhas.find(l => l.drive_copia_id);
+    const base = aulas[0];
+    const desatualizada = copia && copia.copiado_de_modificado_em && new Date(copia.copiado_de_modificado_em) < new Date(base.drive_modificado_em);
+    const jaDada = linhas.some(l => l.ministrada_em);
+    const rotulo = turma.name + ' · Aula ' + aulas.map(a => a.numero).join(' e ');
+    let copiaId = copia ? copia.drive_copia_id : null;
+
+    if(!copia || (desatualizada && !jaDada)){
+      anota('copia', rotulo + (copia ? ': slide pai mudou, cópia refeita.' : ': cópia criada na conta de ' + (prof.full_name || prof.email) + '.'));
+      if(!opts.dry){
+        const nomeBase = (await drive(ADMIN_EMAIL, 'GET', '/files/' + arquivoId, null, { fields: 'name' })).name;
+        const nova = await drive(prof.email, 'POST', '/files/' + arquivoId + '/copy', { name: nomeBase + ' - ' + turma.name, parents: [await pastaDaTurma()] }, { fields: 'id, webViewLink' });
+        if(copia){
+          // A versão antiga fica guardada na pasta do professor, sem acesso de alunos.
+          try{
+            await drive(prof.email, 'PATCH', '/files/' + copia.drive_copia_id, { name: nomeBase + ' - ' + turma.name + ' (versão antiga)' });
+            const velhas = (await drive(prof.email, 'GET', '/files/' + copia.drive_copia_id + '/permissions', null, { fields: 'permissions(id, role, type)' })).permissions || [];
+            for(const p of velhas.filter(p => p.type === 'user' && p.role === 'reader')) await drive(prof.email, 'DELETE', '/files/' + copia.drive_copia_id + '/permissions/' + p.id);
+          }catch(e){}
+        }
+        copiaId = nova.id;
+        const agora = new Date().toISOString();
+        const up = aulas.filter(a => !String(a.id).startsWith('novo-')).map(a => ({
+          turma_id: turma.id, nivel_aula_id: a.id, material_url: nova.webViewLink, drive_copia_id: nova.id,
+          copiado_de_modificado_em: base.drive_modificado_em, atualizado_em: agora, ativo: true,
+          ministrada_em: (porAula[a.id] && porAula[a.id].ministrada_em) || null
+        }));
+        const { error: e } = await sb.from('turma_aula_material').upsert(up, { onConflict: 'turma_id,nivel_aula_id' });
+        if(e) throw e;
+      }
+    } else if(desatualizada && jaDada){
+      anota('info', rotulo + ': slide pai mudou, mas a turma já teve a aula; cópia anotada mantida.');
+    }
+
+    // Acesso: só os alunos atuais da turma (leitores) + o professor (dono).
+    if(copiaId && !opts.dry){
+      const perms = (await drive(prof.email, 'GET', '/files/' + copiaId + '/permissions', null, { fields: 'permissions(id, emailAddress, role, type)' })).permissions || [];
+      const tem = new Set(perms.filter(p => p.type === 'user').map(p => String(p.emailAddress || '').toLowerCase()));
+      for(const email of emailsAlunos){
+        if(tem.has(email)) continue;
+        try{
+          await drive(prof.email, 'POST', '/files/' + copiaId + '/permissions', { type: 'user', role: 'reader', emailAddress: email }, { sendNotificationEmail: 'false' });
+          anota('acesso', rotulo + ': acesso liberado para ' + email + '.');
+        }catch(e){ anota('erro', rotulo + ': não foi possível liberar para ' + email + ' (' + e.message + ').'); }
+      }
+      for(const p of perms){
+        const email = String(p.emailAddress || '').toLowerCase();
+        if(p.type === 'user' && p.role === 'reader' && !emailsAlunos.has(email)){
+          await drive(prof.email, 'DELETE', '/files/' + copiaId + '/permissions/' + p.id);
+          anota('acesso', rotulo + ': acesso removido de ' + email + ' (não está mais na turma).');
+        }
+      }
+    }
+  }
+}
+
+module.exports = async function handler(req, res){
+  if(!SERVICE_ROLE_KEY){ res.status(500).json({ error: 'SUPABASE_SERVICE_ROLE_KEY não configurada.' }); return; }
+  const sb = createClient(SUPABASE_URL, SERVICE_ROLE_KEY, { auth: { autoRefreshToken: false, persistSession: false } });
+
+  // Quem pode chamar: o agendamento (segredo) ou alguém da gestão logado.
+  let autorizado = !!(CRON_SECRET && req.headers['x-dyse-cron'] === CRON_SECRET);
+  if(!autorizado){
+    const auth = req.headers.authorization || '';
+    const token = auth.startsWith('Bearer ') ? auth.slice(7) : null;
+    if(token){
+      const { data: u } = await sb.auth.getUser(token);
+      if(u && u.user){
+        const { data: p } = await sb.from('profiles').select('role').eq('id', u.user.id).maybeSingle();
+        autorizado = !!(p && String(p.role || '').toLowerCase() === 'admin');
+      }
+    }
+  }
+  if(!autorizado){ res.status(401).json({ error: 'Não autorizado.' }); return; }
+  if(!SA_EMAIL || !SA_KEY || !ADMIN_EMAIL){
+    res.status(500).json({ error: 'Integração com o Google Drive ainda não configurada (GOOGLE_SA_EMAIL, GOOGLE_SA_PRIVATE_KEY, GOOGLE_ADMIN_EMAIL). Veja o topo de api/material-drive.js.' });
+    return;
+  }
+  const q = req.query || {};
+  const opts = { dry: q.dry === '1', materia: q.materia || null };
+  try{
+    const log = await sincronizar(sb, opts);
+    if(!opts.dry && log.some(l => l.tipo !== 'info')){
+      await sb.from('material_drive_log').insert(log.filter(l => l.tipo !== 'info').map(l => ({ tipo: l.tipo, mensagem: l.msg })));
+    }
+    res.status(200).json({ ok: true, dry: opts.dry, log });
+  }catch(e){
+    console.error('material-drive', e);
+    try{ await sb.from('material_drive_log').insert({ tipo: 'erro', mensagem: String(e.message || e).slice(0, 900) }); }catch(_){}
+    res.status(500).json({ error: String(e.message || e) });
+  }
+};

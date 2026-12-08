@@ -2831,6 +2831,7 @@ body.dyse-modal-open{overflow:hidden;}
     const materia = MATERIAS.find(x => x.slug === slug) || {};
     const extra = !!materia.sem_registro;
     document.getElementById('curriculoModalBody').innerHTML =
+      (extra ? '' : blocoDriveMateria(materia)) +
       (extra
         ? '<p class="report-line" style="margin-bottom:14px;"><b>Material extra</b> — cadastre cada item (1, 2, 3...) com o título e o link do slide. Funciona igual ao material das aulas: libere pra turma em <b>Turmas → Matérias liberadas</b> e o aluno vê "' + escapeHtmlLocal(materia.name || '') + '" no painel dele, com os links numerados. O professor pode ligar/desligar item por turma em "Gerenciar Material". A única diferença: <b>não entra no Registro de Classe</b> nem no Report Card.</p>'
         : '<p class="report-line" style="margin-bottom:14px;">Cole aqui o link do Google Slides/Drive <b>base (modelo)</b> de cada aula. Cada turma pode ter uma cópia própria com as anotações dela — quem cadastra a cópia é o professor, na tela do Registro de Classe. Turma sem cópia usa este material base. A professora vê no Plano da Aula e o aluno vê depois que a aula for registrada em nome dele.</p>') +
@@ -2854,6 +2855,54 @@ body.dyse-modal-open{overflow:hidden;}
         '<button type="submit" class="btn btn-primary">' + (extra ? '+ Adicionar item' : '+ Adicionar aula') + '</button>' +
       '</form>' +
       '<p class="report-line" id="curriculoAddMsg" style="margin-top:8px;"></p>';
+  }
+
+  /* Pasta central no Google Drive (seção 50, api/material-drive.js): os slides
+     da pasta viram o Material base e cada turma ganha a sua cópia na conta do
+     professor, só para os alunos dela. O sistema confere sozinho a cada 15 min. */
+  function blocoDriveMateria(materia){
+    const id = materia.drive_pasta_id || '';
+    return '<div style="border:1px solid #e4d4c4; border-radius:14px; padding:14px 16px; margin-bottom:16px; background:#fffaf5;">' +
+      '<p class="report-line" style="margin:0 0 8px;"><b>Pasta central no Google Drive</b> — coloque aqui os slides pai do nível com o nome no padrão ' +
+        '<i>Class 03: Tópico</i> (ou <i>Class 01 and 02: Tópico</i>). Aula nova na pasta vira aula no Material, e cada turma que usa este nível ' +
+        'ganha a própria cópia na conta do professor, só para os alunos dela. Slide alterado atualiza as turmas que ainda não tiveram a aula.</p>' +
+      '<div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">' +
+        '<input type="url" id="driveMateriaPasta" placeholder="Link da pasta no Drive" value="' + (id ? 'https://drive.google.com/drive/folders/' + escapeHtmlLocal(id) : '') + '" style="flex:1 1 320px;">' +
+        '<button type="button" class="btn btn-ghost btn-xs" onclick="salvarPastaDriveMateria(\'' + materia.slug + '\')">Salvar pasta</button>' +
+        (id ? '<button type="button" class="btn btn-ghost btn-xs" onclick="sincronizarDriveMateria(\'' + materia.slug + '\', true)">Simular</button>' +
+              '<button type="button" class="btn btn-primary btn-xs" onclick="sincronizarDriveMateria(\'' + materia.slug + '\', false)">Sincronizar agora</button>' : '') +
+      '</div>' +
+      '<div id="driveMateriaLog" class="report-line" style="margin-top:10px; font-size:.8rem; max-height:180px; overflow:auto;"></div>' +
+    '</div>';
+  }
+  async function salvarPastaDriveMateria(slug){
+    const v = (document.getElementById('driveMateriaPasta').value || '').trim();
+    const m = /folders\/([a-zA-Z0-9_-]{10,})/.exec(v) || /^([a-zA-Z0-9_-]{20,})$/.exec(v);
+    if(v && !m){ alert('Cole o link de uma PASTA do Drive (…/drive/folders/…).'); return; }
+    const pastaId = m ? m[1] : null;
+    const { error } = await sb.from('materias').update({ drive_pasta_id: pastaId }).eq('slug', slug);
+    if(error){ alert('Não foi possível salvar: ' + error.message); return; }
+    const materia = MATERIAS.find(x => x.slug === slug); if(materia) materia.drive_pasta_id = pastaId;
+    renderCurriculoModalBody(slug);
+  }
+  async function sincronizarDriveMateria(slug, simular){
+    const box = document.getElementById('driveMateriaLog');
+    box.innerHTML = simular ? 'Simulando (nada é alterado)…' : 'Sincronizando com o Drive…';
+    try{
+      const session = await dyseGetSession();
+      const r = await fetch('/api/material-drive?materia=' + encodeURIComponent(slug) + (simular ? '&dry=1' : ''), {
+        method: 'POST', headers: { Authorization: 'Bearer ' + session.access_token }
+      });
+      const j = await r.json().catch(() => ({}));
+      if(!r.ok){ box.innerHTML = '<span style="color:var(--bad);">' + escapeHtmlLocal(j.error || ('Erro ' + r.status)) + '</span>'; return; }
+      const linhas = (j.log || []).map(l => '• ' + escapeHtmlLocal(l.msg));
+      box.innerHTML = (simular ? '<b>Simulação</b> — o que seria feito:<br>' : '<b>Pronto.</b><br>') + (linhas.length ? linhas.join('<br>') : 'Nada para atualizar: tudo em dia.');
+      if(!simular){
+        CURRICULO_AULAS_CACHE[slug] = await dyseListNivelAulas(slug, true);
+        const log = box.innerHTML; renderCurriculoModalBody(slug);
+        document.getElementById('driveMateriaLog').innerHTML = log;
+      }
+    }catch(e){ box.innerHTML = '<span style="color:var(--bad);">Falha: ' + escapeHtmlLocal(e.message || String(e)) + '</span>'; }
   }
 
   /* Botão "+ Adicionar aula" — genérico, funciona pra qualquer matéria com
