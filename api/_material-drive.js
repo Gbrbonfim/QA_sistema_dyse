@@ -134,7 +134,7 @@ async function sincronizar(sb, opts){
   if(error) throw error;
   if(!materias || !materias.length){ anota('info', 'Nenhuma matéria com pasta central do Drive.'); return log; }
 
-  for(const mat of materias){
+  for(const mat of materias){ try{
     // 1) Pasta central → Material base
     const arquivos = (await listarPasta(ADMIN_EMAIL, mat.drive_pasta_id, "mimeType = '" + SLIDES_MIME + "'"));
     const { data: aulasDb } = await sb.from('nivel_aulas').select('*').eq('materia_slug', mat.slug);
@@ -175,10 +175,13 @@ async function sincronizar(sb, opts){
     const turmaIds = (tms || []).map(t => t.turma_id);
     if(!turmaIds.length) continue;
     const { data: turmas } = await sb.from('turmas').select('id, name, arquivada').in('id', turmaIds);
+    // Uma turma com problema (ex.: professora fora do Workspace) não pode
+    // travar as outras: registra o erro e segue.
     for(const turma of (turmas || []).filter(t => !t.arquivada)){
-      await sincronizarTurma(sb, opts, anota, mat, turma, aulasDrive);
+      try{ await sincronizarTurma(sb, opts, anota, mat, turma, aulasDrive); }
+      catch(e){ anota('erro', turma.name + ': pulada (' + (e.message || String(e)) + ').'); }
     }
-  }
+  }catch(e){ anota('erro', mat.name + ': sincronização interrompida (' + (e.message || String(e)) + ').'); } }
   return log;
 }
 
@@ -189,6 +192,11 @@ async function sincronizarTurma(sb, opts, anota, mat, turma, aulasDrive){
   const { data: profs } = await sb.from('profiles').select('id, email, full_name').in('id', profIds);
   const prof = (profs || []).find(p => p.email);
   if(!prof){ anota('aviso', turma.name + ': professor sem e-mail cadastrado.'); return; }
+  const dominio = String(ADMIN_EMAIL || '').split('@')[1];
+  if(dominio && !String(prof.email).toLowerCase().endsWith('@' + dominio.toLowerCase())){
+    anota('aviso', turma.name + ': professora com conta fora do Workspace (' + prof.email + ') — pulada; vincule uma conta @' + dominio + '.');
+    return;
+  }
   const { data: tams } = await sb.from('turma_aula_material').select('*').eq('turma_id', turma.id).in('nivel_aula_id', aulasDrive.map(a => a.id).filter(id => !String(id).startsWith('novo-')));
   const porAula = {}; (tams || []).forEach(t => { porAula[t.nivel_aula_id] = t; });
 
