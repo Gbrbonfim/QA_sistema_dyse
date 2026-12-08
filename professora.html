@@ -3301,7 +3301,7 @@ body.dyse-modal-open{overflow:hidden;}
     return PRATICAS_CTX.turmaMaterias.filter(tm => tm.turma_id === turmaId).map(tm => tm.materia_slug)
       .filter(slug => window.DYSE_PRATICAS && DYSE_PRATICAS[slug] && DYSE_PRATICAS[slug].aulas.some(a => a.atividades.length));
   }
-  const totalAtividadesPratica = slug => DYSE_PRATICAS[slug].aulas.reduce((s, a) => s + a.atividades.length, 0);
+  const totalAtividadesPratica = slug => DYSE_PRATICAS[slug].aulas.reduce((s, a) => s + a.atividades.filter(at => !dyseAtividadeInativa(DYSE_PRATICAS[slug].course, a.aula, at.num)).length, 0);
   function caixaMaterialPratica(info, corpo){
     return '<details class="dyse-collapsible manage-course-block">' +
       '<summary class="manage-course-title"><span>' + escapeHtmlLocal(info.nome) + (info.extra ? ' <span style="font-size:.72rem; font-weight:500; opacity:.65;">· material extra</span>' : '') +
@@ -3339,7 +3339,7 @@ body.dyse-modal-open{overflow:hidden;}
   }
   async function loadPraticasAlunos(){
     const sel = document.getElementById('praticaAlunoSel');
-    const [alunos, turmas, tms, niveis, meusVinculos] = await Promise.all([dyseListProfilesByRole('student'), dyseListTurmas(), dyseListAllTurmaMaterias(), niveisTodosCache(), dyseListMyTurmas()]);
+    const [alunos, turmas, tms, niveis, meusVinculos] = await Promise.all([dyseListProfilesByRole('student'), dyseListTurmas(), dyseListAllTurmaMaterias(), niveisTodosCache(), dyseListMyTurmas(), dyseStatusAtividades()]);
     PRATICAS_CTX.turmas = {}; turmas.forEach(t => PRATICAS_CTX.turmas[t.id] = t);
     PRATICAS_CTX.turmaMaterias = tms;
     PRATICAS_CTX.niveis = niveis;
@@ -3569,7 +3569,7 @@ body.dyse-modal-open{overflow:hidden;}
     const corpo = await blocosDaTurmaPratica(aluno.turma_id, info => {
       const slug = info.slug;
       const nivel = DYSE_PRATICAS[slug];
-      return caixaMaterialPratica(info, gruposAulaPratica(nivel).map(g => {
+      return caixaMaterialPratica(info, gruposAulaPratica(nivel, resMap).map(g => {
         const aula = g.aula;
         const chaves = g.atividades.map(at => nivel.course + ':' + aula.aula + ':' + at.num);
         const todas = chaves.every(c => liberadas.has(c));
@@ -3598,7 +3598,9 @@ body.dyse-modal-open{overflow:hidden;}
           }
           return '<div class="manage-row">' +
             '<div class="info"><b>' + String(at.num).padStart(2, '0') + '.</b> ' + escapeHtmlLocal(at.titulo) +
-              ' <span style="opacity:.6;">(' + escapeHtmlLocal(at.tipo) + ')</span><div>' + res + '</div></div>' +
+              ' <span style="opacity:.6;">(' + escapeHtmlLocal(at.tipo) + ')</span>' +
+              (dyseAtividadeInativa(nivel.course, aula.aula, at.num) ? ' <span style="font-size:.7rem; font-weight:700; padding:2px 8px; border-radius:999px; background:#f3ede6; color:#6b4a36;">' + (((dyseStatusAtividade(nivel.course, aula.aula, at.num) || {}).motivo === 'substituida') ? 'Substituída' : 'Desativada') + '</span>' : '') +
+              '<div>' + res + '</div></div>' +
             '<div class="manage-row-actions">' +
               refazerBtn +
               '<a class="btn btn-preview" href="' + dysePraticaUrl(slug, aula.aula, at.num) + '" target="_blank" rel="noopener">' + MI('visibility') + ' Visualizar</a>' +
@@ -3623,11 +3625,14 @@ body.dyse-modal-open{overflow:hidden;}
   /* Agrupa as atividades do material por AULA dada. Um PowerPoint que dura
      duas aulas (parte "Class 01" / "Class 02" no catálogo) vira Aula 01 e
      Aula 02; os demais usam o número da aula do catálogo. */
-  function gruposAulaPratica(nivel){
+  function gruposAulaPratica(nivel, resMap){
     const grupos = [];
     nivel.aulas.forEach(aula => {
       const titulo = String(aula.titulo || '').split(' · ').pop();
       aula.atividades.forEach(at => {
+        // Desativada/substituída (seção 48): fora da liberação; na visão do aluno
+        // só aparece se ele já fez (para ver o resultado).
+        if(dyseAtividadeInativa(nivel.course, aula.aula, at.num) && !(resMap && resMap[nivel.course + ':' + aula.aula + ':' + at.num])) return;
         const m = /(\d+)/.exec(at.parte || '');
         const num = m ? Number(m[1]) : aula.aula;
         let g = grupos.find(x => x.num === num && x.aula === aula);

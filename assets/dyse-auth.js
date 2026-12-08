@@ -582,6 +582,67 @@ async function dyseResultadosPraticasDoAluno(alunoId){
   return error ? [] : (data || []);
 }
 
+/* ---------- Status das atividades (seção 48: atividades_status) ----------
+   Quando o slide de uma aula muda, entram atividades novas e as antigas NÃO
+   são apagadas: ficam desativadas (motivo "substituida" ou "desativada").
+   Sem linha na tabela = ativa. */
+let DYSE_STATUS_ATIV = null;
+async function dyseStatusAtividades(forcar){
+  if(DYSE_STATUS_ATIV && !forcar) return DYSE_STATUS_ATIV;
+  const mapa = {};
+  try{
+    const { data, error } = await sb.from('atividades_status').select('*');
+    if(!error && data) data.forEach(r => { mapa[r.course + ':' + r.aula + ':' + r.activity_num] = r; });
+  }catch(e){}
+  DYSE_STATUS_ATIV = mapa;
+  return mapa;
+}
+function dyseStatusAtividade(course, aula, num){
+  return (DYSE_STATUS_ATIV && DYSE_STATUS_ATIV[course + ':' + aula + ':' + num]) || null;
+}
+function dyseAtividadeInativa(course, aula, num){
+  const r = dyseStatusAtividade(course, aula, num);
+  return !!(r && r.ativa === false);
+}
+/* Tira do catálogo (window.DYSE_PRATICAS) as atividades desativadas.
+   manter(chave) → true mantém a atividade mesmo desativada (ex.: o aluno já fez),
+   marcada com at.inativa = true. */
+async function dyseAplicarStatusPraticas(manter){
+  if(!window.DYSE_PRATICAS) return;
+  await dyseStatusAtividades();
+  Object.keys(DYSE_PRATICAS).forEach(slug => {
+    const nivel = DYSE_PRATICAS[slug];
+    nivel.aulas.forEach(aula => {
+      aula.atividades = aula.atividades.filter(at => {
+        const chave = nivel.course + ':' + aula.aula + ':' + at.num;
+        const r = DYSE_STATUS_ATIV[chave];
+        if(!(r && r.ativa === false)) return true;
+        at.inativa = true; at.statusInfo = r;
+        return !!(manter && manter(chave));
+      });
+    });
+  });
+}
+/* [Gestão] grava o status de uma atividade. status = 'ativa' | 'desativada' | 'substituida'. */
+async function dyseSetStatusAtividade(course, aula, num, status, substituidaPor){
+  const session = await dyseGetSession();
+  let res;
+  if(status === 'ativa'){
+    res = await sb.from('atividades_status').delete().eq('course', course).eq('aula', aula).eq('activity_num', num);
+  } else {
+    const atual = dyseStatusAtividade(course, aula, num);
+    const hoje = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
+    res = await sb.from('atividades_status').upsert({
+      course: course, aula: aula, activity_num: num, ativa: false, motivo: status,
+      substituida_em: status === 'substituida' ? ((atual && atual.substituida_em) || hoje) : null,
+      substituida_por: status === 'substituida' ? (substituidaPor || (atual && atual.substituida_por) || null) : null,
+      atualizado_por: session ? session.user.id : null, atualizado_em: new Date().toISOString()
+    }, { onConflict: 'course,aula,activity_num' });
+  }
+  if(!res.error) await dyseStatusAtividades(true);
+  return { error: res.error };
+}
+
 /* Página de atividade: professora/gestão sempre entram (pra revisar);
    aluno só se a atividade estiver liberada PRA ELE. */
 async function dyseRequirePraticaLiberada(course, aula, activityNum){
@@ -593,6 +654,16 @@ async function dyseRequirePraticaLiberada(course, aula, activityNum){
   if(!set.has(course + ':' + aula + ':' + activityNum)){
     location.href = '/area-do-aluno.html?notice=locked#praticas';
     return false;
+  }
+  // Atividade desativada/substituída: só entra quem já tem resultado dela (refazer).
+  await dyseStatusAtividades();
+  if(dyseAtividadeInativa(course, aula, activityNum)){
+    const { data } = await sb.from('activity_results').select('activity_num').eq('user_id', session.user.id)
+      .eq('course', course).eq('aula', aula).eq('activity_num', activityNum).limit(1);
+    if(!data || !data.length){
+      location.href = '/area-do-aluno.html?notice=locked#praticas';
+      return false;
+    }
   }
   return true;
 }

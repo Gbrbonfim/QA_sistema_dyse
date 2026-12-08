@@ -1857,6 +1857,8 @@ details.dyse-collapsible .dyse-collapsible-body{padding:0 18px 18px;}
       AREA_CTX.doneMap = doneMap;
       AREA_CTX.staff = dyseIsTeacher(profile) || dyseIsAdmin(profile);
       AREA_CTX.allowedSlugs = allowedSlugs;
+      // Atividades desativadas/substituídas (seção 48) somem da lista, menos as que o aluno já fez.
+      await dyseAplicarStatusPraticas(chave => !!doneMap[chave]);
       AREA_PRONTO_RESOLVE();
 
       // Nome/descrição de cada curso vêm do que a gestão cadastrou em Matérias.

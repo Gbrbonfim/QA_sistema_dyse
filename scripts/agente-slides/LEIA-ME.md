@@ -38,14 +38,20 @@ para continuarem seguindo o slide.
    digitadas, "Date:", feedback, "What Went Well") **não** são mudança de conteúdo. Mudança de
    conteúdo = exercício, vocabulário, diálogo, gramática ou tema novo/removido/alterado.
    Se o hash não tem linha de base ainda, só registrar.
-4. Se houver mudança de conteúdo, reescrever as atividades da aula seguindo as regras:
+4. Se houver mudança de conteúdo, **NÃO apagar nem reescrever as atividades antigas**. Criar
+   atividades NOVAS para a aula, com números novos na mesma pasta e na mesma entrada do
+   catálogo (ex.: as antigas são 1 a 10, as novas viram 11 a 20). As antigas continuam nos
+   arquivos e no catálogo e, depois da aprovação do Gustavo, são marcadas no banco como
+   substituídas (tabela `atividades_status`, seção 48: ativa = false, motivo = 'substituida',
+   substituida_em = hoje, substituida_por = "Aula N, nº 11 a 20"). Assim elas somem para quem
+   ainda não fez e quem já fez continua vendo o resultado. Na gestão, isso aparece em
+   Material → atividades da matéria, com a etiqueta "Substituída em dd/mm". Regras das novas:
    - 10 atividades por aula (2 de cada: Escute e escolha, Monte a frase, Qual é a próxima
      fala?, Escute e grave, Make a Choice), mesmo formato dos arquivos existentes;
    - conteúdo SEMPRE alinhado ao slide, mas com frases novas (não copiar o exercício);
    - opções erradas nunca podem formar uma resposta também correta;
    - identidade visual da DYSE (não mexer no CSS/JS do motor);
    - nunca reproduzir letra de música do slide (usar só palavras soltas do vocabulário);
-   - atividade com resultado de aluno já salvo (`activity_results`): mudar só o necessário.
 5. Rodar `python3 scripts/gerar-fila.py` (atualiza `atividades/praticas/audio/fila.json`; os
    áudios novos são gerados pelo servidor na primeira vez que tocam e pelo cron diário).
 6. Conferir: `node -e "global.window={};require('./atividades/praticas/catalogo.js')"`
@@ -56,5 +62,7 @@ para continuarem seguindo o slide.
 
 ## Nunca
 
-- Alterar banco de dados (só leitura), alunos, notas ou liberações.
+- Alterar o banco antes da aprovação. Depois de aprovado, a única escrita permitida é marcar as
+  atividades antigas como substituídas em `atividades_status` (nada de alunos, notas ou liberações).
+- Apagar atividade antiga.
 - Publicar quando a verificação do passo 6 falhar.

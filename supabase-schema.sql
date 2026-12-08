@@ -5497,3 +5497,36 @@ drop trigger if exists trg_parceria_marca_matricula on public.profiles;
 create trigger trg_parceria_marca_matricula
   after insert or update of turma_id on public.profiles
   for each row execute function public.parceria_marca_matricula();
+
+-- ======================================================================
+-- 48) STATUS DAS ATIVIDADES (estilo Flexge, cursos "ativ-<nivel>")
+-- Quando o slide de uma aula muda, as atividades antigas NÃO são apagadas:
+-- entram atividades novas (números novos) e as antigas ficam desativadas e
+-- marcadas como substituídas. Sem linha aqui = atividade ativa.
+-- Aluno: atividade desativada some da lista, a não ser que ele já tenha feito
+-- (o resultado continua no histórico e nos relatórios).
+create table if not exists public.atividades_status (
+  course text not null,
+  aula int not null,
+  activity_num int not null,
+  ativa boolean not null default true,
+  motivo text not null default 'desativada',
+  substituida_em date,
+  substituida_por text,
+  observacao text,
+  atualizado_por uuid references public.profiles(id) on delete set null,
+  atualizado_em timestamptz not null default now(),
+  primary key (course, aula, activity_num),
+  constraint atividades_status_motivo_chk check (motivo in ('desativada','substituida')),
+  constraint atividades_status_tam_chk check (
+    char_length(course) <= 60 and coalesce(char_length(substituida_por),0) <= 200
+    and coalesce(char_length(observacao),0) <= 1000)
+);
+alter table public.atividades_status enable row level security;
+drop policy if exists "todos leem status das atividades" on public.atividades_status;
+create policy "todos leem status das atividades" on public.atividades_status
+  for select to authenticated using (true);
+drop policy if exists "gestao grava status das atividades" on public.atividades_status;
+create policy "gestao grava status das atividades" on public.atividades_status
+  for all to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
+grant select, insert, update, delete on public.atividades_status to authenticated;

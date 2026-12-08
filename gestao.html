@@ -2645,10 +2645,11 @@ body.dyse-modal-open{overflow:hidden;}
     return ACTIVITY_URL_TEMPLATE.replace('{course}', course).replace('{num}', num);
   }
 
-  function openMateriaModal(slug){
+  async function openMateriaModal(slug){
     const m = MATERIAS.find(x => x.slug === slug);
     const activities = MATERIA_ACTIVITY_NAMES[slug];
     if(!m || !activities) return;
+    if(activities.some(a => a.pratica)) await dyseStatusAtividades();
     document.getElementById('materiaModalTitle').textContent = m.name;
     renderMateriaModalBody(slug);
 
@@ -2657,14 +2658,48 @@ body.dyse-modal-open{overflow:hidden;}
     document.body.classList.add('dyse-modal-open');
   }
 
+  /* Atividades do catálogo (seção 48): Ativa / Desativada / Substituída. Nada é
+     apagado; a desativada some para o aluno que ainda não fez. */
+  function statusAtividadeHtml(slug, a){
+    const nivel = window.DYSE_PRATICAS && DYSE_PRATICAS[slug];
+    if(!nivel) return '';
+    const aula = a.aula || 1;
+    const r = dyseStatusAtividade(nivel.course, aula, a.num);
+    const st = r && r.ativa === false ? (r.motivo === 'substituida' ? 'substituida' : 'desativada') : 'ativa';
+    const cor = { ativa: 'background:#e3f4ea; color:#1f7a45;', desativada: 'background:#f1ecec; color:#7a3b3b;', substituida: 'background:#fff4dc; color:#8a6110;' }[st];
+    const chip = st === 'substituida'
+      ? '<span style="font-size:.72rem; font-weight:700; padding:3px 9px; border-radius:999px; white-space:nowrap; ' + cor + '">Substituída' +
+          (r.substituida_em ? ' em ' + new Date(r.substituida_em + 'T12:00:00').toLocaleDateString('pt-BR') : '') +
+          (r.substituida_por ? ' por ' + escapeHtmlLocal(r.substituida_por) : '') + '</span>'
+      : '';
+    return chip + '<select title="Status da atividade" style="font-size:.76rem; padding:4px 8px; border-radius:999px; border:0; ' + cor + '" ' +
+      'onchange="mudarStatusAtividade(\'' + slug + '\', ' + aula + ', ' + a.num + ', this)">' +
+      [['ativa', 'Ativa'], ['desativada', 'Desativada'], ['substituida', 'Substituída']].map(([v, l]) => '<option value="' + v + '"' + (v === st ? ' selected' : '') + '>' + l + '</option>').join('') +
+      '</select>';
+  }
+  async function mudarStatusAtividade(slug, aula, num, sel){
+    const nivel = DYSE_PRATICAS[slug];
+    let por = null;
+    if(sel.value === 'substituida'){
+      por = prompt('Substituída por qual atividade? (opcional, ex.: "Aula 3, atividades 11 a 20")', '');
+      if(por === null){ renderMateriaModalBody(slug); return; }
+      por = por.trim() || null;
+    }
+    sel.disabled = true;
+    const { error } = await dyseSetStatusAtividade(nivel.course, aula, num, sel.value, por);
+    if(error) alert('Não foi possível salvar: ' + error.message);
+    renderMateriaModalBody(slug);
+  }
+
   function materiaActivityRowHtml(slug, a){
     const aula = a.aula || 1;
     const on = materiaActivityReleased(slug, aula, a.num);
-    return '<div class="activity-row">' +
-      '<div class="activity-row-head">' +
+    const inativa = a.pratica && window.DYSE_PRATICAS && DYSE_PRATICAS[slug] && dyseAtividadeInativa(DYSE_PRATICAS[slug].course, aula, a.num);
+    return '<div class="activity-row"' + (inativa ? ' style="opacity:.7;"' : '') + '>' +
+      '<div class="activity-row-head" style="gap:8px; flex-wrap:wrap;">' +
         '<button type="button" class="activity-caret" onclick="toggleActivityPreview(\'' + slug + '\', ' + a.num + ', this, ' + aula + ')">▸</button>' +
         '<span class="name">' + String(a.num).padStart(2,'0') + '. ' + escapeHtmlLocal(a.theme) + '</span>' +
-        (a.pratica ? '' : '<label class="dyse-toggle"><input type="checkbox" ' + (on?'checked':'') + ' onchange="toggleMateriaActivity(\'' + slug + '\', ' + a.num + ', this.checked, this, ' + aula + ')"><span class="slider"></span></label>') +
+        (a.pratica ? statusAtividadeHtml(slug, a) : '<label class="dyse-toggle"><input type="checkbox" ' + (on?'checked':'') + ' onchange="toggleMateriaActivity(\'' + slug + '\', ' + a.num + ', this.checked, this, ' + aula + ')"><span class="slider"></span></label>') +
       '</div>' +
       '<div class="activity-preview" id="activity-preview-' + slug + '-' + aula + '-' + a.num + '"></div>' +
     '</div>';
@@ -2676,7 +2711,8 @@ body.dyse-modal-open{overflow:hidden;}
     const intro = pratica
       ? '<p class="report-line" style="margin-bottom:14px;">Atividades do nível, por aula. Clique na seta pra ver/testar a atividade. ' +
         'Quem libera é a professora, <b>aluno por aluno</b> (painel do professor → Gerenciar Atividades → Atividades por aluno); ' +
-        'os resultados aparecem pra ela na aba de resultados.</p>'
+        'os resultados aparecem pra ela na aba de resultados. Quando o slide muda, entram atividades novas e as antigas ficam <b>Substituídas</b> (nada é apagado: ' +
+        'some para o aluno que ainda não fez, e quem já fez continua vendo o resultado).</p>'
       : '<p class="report-line" style="margin-bottom:14px;">Clique na seta pra ver a atividade. O toggle controla se ela ' +
         'fica disponível pro professor publicar/ocultar pros alunos dele em "Gerenciar atividades" — desmarcada, nem ' +
         'aparece como opção pra ele.</p>';
@@ -2700,7 +2736,7 @@ body.dyse-modal-open{overflow:hidden;}
           '<summary>' +
             '<span class="summary-left"><span class="chevron">›</span>Aula ' + String(aula).padStart(2,'0') + (topicoPorAula[aula] ? ' — ' + escapeHtmlLocal(topicoPorAula[aula]) : '') + '</span>' +
             '<span style="font-size:.76rem; opacity:.75; white-space:nowrap; font-weight:600;">' +
-              (pratica ? lista.length + ' atividade' + (lista.length === 1 ? '' : 's') : liberadas + '/' + lista.length + ' liberadas') + '</span>' +
+              (pratica ? (() => { const nv = DYSE_PRATICAS[slug]; const ina = lista.filter(a => dyseAtividadeInativa(nv.course, aula, a.num)).length; return (lista.length - ina) + ' ativa' + (lista.length - ina === 1 ? '' : 's') + (ina ? ' · ' + ina + ' desativada' + (ina === 1 ? '' : 's') : ''); })() : liberadas + '/' + lista.length + ' liberadas') + '</span>' +
           '</summary>' +
           '<div class="dyse-collapsible-body">' +
             (pratica ? '' :
