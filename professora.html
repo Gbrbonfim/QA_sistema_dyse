@@ -2440,11 +2440,7 @@ body.dyse-modal-open{overflow:hidden;}
     const efetivo = copia || base;
     let materialLink = '';
     if(efetivo){
-      materialLink += '<p style="margin:0 0 6px;"><a href="' + escapeHtmlLocal(efetivo) + '" target="_blank" rel="noopener" class="btn btn-ghost btn-xs">↗ Abrir slides desta aula</a> ' +
-        '<span style="font-size:.72rem; color:var(--seal-soft);">' + (copia ? '(cópia desta turma)' : '(material base)') + '</span></p>';
-    }
-    if(base && copia && base !== copia){
-      materialLink += '<p style="margin:0 0 6px;"><a href="' + escapeHtmlLocal(base) + '" target="_blank" rel="noopener" style="font-size:.78rem; color:var(--seal-soft);">↗ abrir material base (modelo)</a></p>';
+      materialLink += '<p style="margin:0 0 6px;"><a href="' + escapeHtmlLocal(efetivo) + '" target="_blank" rel="noopener" class="btn btn-ghost btn-xs">↗ Abrir slides desta aula</a></p>';
     }
     materialLink +=
       '<details style="margin:2px 0 14px;">' +
