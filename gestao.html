@@ -2899,7 +2899,14 @@ body.dyse-modal-open{overflow:hidden;}
       const linhas = (j.log || []).map(l => '• ' + escapeHtmlLocal(l.msg));
       box.innerHTML = (simular ? '<b>Simulação</b> — o que seria feito:<br>' : '<b>Pronto.</b><br>') + (linhas.length ? linhas.join('<br>') : 'Nada para atualizar: tudo em dia.');
       if(!simular){
+        // Sem limpar o cache (2 min) a lista voltava vazia e parecia que nada aconteceu.
+        dyseLimparCacheNivelAulas();
         CURRICULO_AULAS_CACHE[slug] = await dyseListNivelAulas(slug, true);
+        if(NIVEL_AULAS_POR_ID) (CURRICULO_AULAS_CACHE[slug] || []).forEach(a => { NIVEL_AULAS_POR_ID[a.id] = a; });
+        const { data: mt } = await sb.from('materias').select('*').eq('slug', slug).maybeSingle();
+        const local = MATERIAS.find(x => x.slug === slug);
+        if(mt && local) Object.assign(local, mt);
+        renderMateriasTable();
         const log = box.innerHTML; renderCurriculoModalBody(slug);
         document.getElementById('driveMateriaLog').innerHTML = log;
       }

@@ -120,6 +120,10 @@ function lerNomeAula(nome){
 }
 const idDoLink = url => { const m = /\/d\/([a-zA-Z0-9_-]{20,})/.exec(url || ''); return m ? m[1] : null; };
 
+// O banco devolve "2026-12-08T15:13:32.311+00:00" e o Drive "2026-12-08T15:13:32.311Z":
+// comparar como texto acusava alteração em toda sincronização.
+const mesmoInstante = (a, b) => !!a && !!b && new Date(a).getTime() === new Date(b).getTime();
+
 /* ---------- Sincronização ---------- */
 async function sincronizar(sb, opts){
   const log = [];
@@ -145,7 +149,7 @@ async function sincronizar(sb, opts){
           anota('base', mat.name + ': Aula ' + n + ' nova ("' + info.topico + '").');
           if(!opts.dry){ const { data: nova, error: e } = await sb.from('nivel_aulas').insert(linha).select().single(); if(e) throw e; porNumero[n] = nova; }
           else porNumero[n] = Object.assign({ id: 'novo-' + n }, linha);
-        } else if(atual.drive_arquivo_id !== f.id || atual.drive_modificado_em !== f.modifiedTime || atual.material_url !== f.webViewLink){
+        } else if(atual.drive_arquivo_id !== f.id || !mesmoInstante(atual.drive_modificado_em, f.modifiedTime) || atual.material_url !== f.webViewLink){
           const trocou = atual.drive_arquivo_id && atual.drive_arquivo_id !== f.id;
           anota('base', mat.name + ': Aula ' + n + (atual.drive_arquivo_id ? (trocou ? ' trocou de slide.' : ' foi alterada no Drive.') : ' ligada ao slide da pasta central.'));
           const patch = { topico: info.topico, material_url: f.webViewLink, drive_arquivo_id: f.id, drive_modificado_em: f.modifiedTime };
