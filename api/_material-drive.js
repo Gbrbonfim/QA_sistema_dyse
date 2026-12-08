@@ -343,7 +343,7 @@ async function gravacoesDaTurma(sb, opts, anota, turma, dominio){
   if(!prof){ anota('aviso', rotulo + ': sem professora com conta @' + dominio + ' — pulada.'); return; }
 
   // 1) O que o Meet gravou na sala da turma (usado também pra achar a pasta que a professora já usa)
-  const { data: feitas } = await sb.from('turma_gravacoes').select('drive_arquivo_id').eq('turma_id', turma.id);
+  const { data: feitas } = await sb.from('turma_gravacoes').select('drive_arquivo_id, nome').eq('turma_id', turma.id);
   const jaFeitas = new Set((feitas || []).map(f => f.drive_arquivo_id));
   const registros = [];
   let pageToken = '';
@@ -452,6 +452,8 @@ async function gravacoesDaTurma(sb, opts, anota, turma, dominio){
   }
 
   // 4) Gravações → pasta
+  const nomesGravacoes = (feitas || []).map(f => f.nome).filter(Boolean);
+  const origens = new Set();
   for(const { fileId, reg } of gravacoes){
     {
       if(jaFeitas.has(fileId)) continue;
@@ -459,6 +461,8 @@ async function gravacoesDaTurma(sb, opts, anota, turma, dominio){
       const arq = await drive(prof.email, 'GET', '/files/' + fileId, null, { fields: 'id, name, parents, owners(emailAddress)' });
       const dono = String((arq.owners && arq.owners[0] && arq.owners[0].emailAddress) || '').toLowerCase();
       const dataAula = String(reg.startTime || '').slice(0, 10);
+      nomesGravacoes.push(arq.name);
+      (arq.parents || []).forEach(pid => { if(pid !== pasta.id) origens.add(pid); });
       if((arq.parents || []).includes(pasta.id)){ /* já está na pasta */ }
       else if(dono === String(prof.email).toLowerCase()){
         anota('gravacao', rotulo + ': gravação de ' + dataAula + ' movida para a pasta.');
@@ -480,6 +484,68 @@ async function gravacoesDaTurma(sb, opts, anota, turma, dominio){
       jaFeitas.add(fileId);
     }
   }
+
+  // 5) Nada da turma fica pra trás: pastas antigas da série do Meet (mesmo nome
+  //    do evento) e arquivos soltos da série (gravações antigas, anotações do
+  //    Gemini, chat) vão para Gravações; a pasta antiga, vazia, vai pra lixeira.
+  if(!opts.dry && Date.now() - opts.inicio < 50000){
+    try{ await consolidarGravacoes(sb, turma, prof, pasta.id, est, nomesGravacoes, origens, anota, rotulo); }
+    catch(e){ anota('aviso', rotulo + ': não consegui terminar de juntar as gravações antigas (' + e.message + ') — continua na próxima rodada.'); }
+  }
+}
+
+// "Saturday B1 - Livia (recurring) (2026-11-28 10:02 GMT-03:00) - Recording" → "Saturday B1 - Livia (recurring)"
+const tituloDaSerie = nome => String(nome || '').replace(/\s*[(\-–]\s*\(?\d{4}[-\/]\d{2}[-\/]\d{2}.*$/, '').trim();
+// "X (recurring)" e "X" são a mesma série (o Meet muda o nome quando o evento vira recorrente).
+const baseDaSerie = t => String(t || '').replace(/\s*\((recurring|recorrente)\)\s*$/i, '').trim();
+// Até onde procurar gravações soltas no Drive. 365 dias pra organizar o histórico agora;
+// depois dá pra voltar pra 30 (variável GRAVACOES_JANELA_DIAS na Vercel).
+const JANELA_DIAS = Number(process.env.GRAVACOES_JANELA_DIAS || 365);
+const PASTA_PADRAO_MEET = /^(meet recordings|gravações do meet|gravacoes do meet|google meet|meu drive|my drive)$/i;
+
+async function consolidarGravacoes(sb, turma, prof, destino, est, nomes, origens, anota, rotulo){
+  // Título de evento usado por outra turma (ex.: "English Class") não serve pra identificar a turma.
+  const { data: outras } = await sb.from('turma_gravacoes').select('nome, turma_id');
+  const deOutras = new Set((outras || []).filter(o => o.turma_id !== turma.id).map(o => baseDaSerie(tituloDaSerie(o.nome))));
+  const bases = [...new Set(nomes.map(n => baseDaSerie(tituloDaSerie(n))).filter(t => t.length >= 6 && !deOutras.has(t)))];
+  const titulos = [...new Set(bases.flatMap(b => [b, b + ' (recurring)']))];
+  const protegidas = new Set([destino, est && est.raiz, est && est.material].filter(Boolean));
+  const pastas = new Map();
+  // Pastas de onde as gravações saíram nesta rodada + pastas com o nome exato da série.
+  for(const pid of origens){
+    try{
+      const f = await drive(prof.email, 'GET', '/files/' + pid, null, { fields: 'id, name, mimeType, parents, owners(emailAddress)' });
+      pastas.set(f.id, f);
+    }catch(e){}
+  }
+  for(const t of titulos){
+    const r = await drive(prof.email, 'GET', '/files', null, {
+      q: "mimeType = '" + FOLDER_MIME + "' and name = '" + aspas(t) + "' and 'me' in owners and trashed = false",
+      fields: 'files(id, name, mimeType, parents, owners(emailAddress))'
+    });
+    (r.files || []).forEach(f => pastas.set(f.id, f));
+  }
+  let movidos = 0;
+  for(const f of pastas.values()){
+    if(protegidas.has(f.id) || f.mimeType !== FOLDER_MIME || PASTA_PADRAO_MEET.test(f.name || '') || !(f.parents && f.parents.length)) continue;
+    if(String((f.owners && f.owners[0] && f.owners[0].emailAddress) || '').toLowerCase() !== String(prof.email).toLowerCase()) continue;
+    const itens = await listarPasta(prof.email, f.id);
+    for(const it of itens){ await drive(prof.email, 'PATCH', '/files/' + it.id, {}, { addParents: destino, removeParents: f.id }); movidos++; }
+    await drive(prof.email, 'PATCH', '/files/' + f.id, { trashed: true });
+    anota('gravacao', rotulo + ': pasta antiga "' + f.name + '" esvaziada (' + itens.length + ' item(ns) trazidos) e enviada para a lixeira.');
+  }
+  // Arquivos soltos da série (fora de qualquer pasta da série), ex.: na "Meet Recordings".
+  const desde = new Date(Date.now() - JANELA_DIAS * 86400000).toISOString();
+  for(const t of bases){
+    const r = await drive(prof.email, 'GET', '/files', null, {
+      q: "name contains '" + aspas(t) + "' and mimeType != '" + FOLDER_MIME + "' and 'me' in owners and trashed = false and createdTime > '" + desde + "'",
+      fields: 'files(id, name, parents)', pageSize: '500'
+    });
+    const soltos = (r.files || []).filter(f => !(f.parents || []).includes(destino) && baseDaSerie(tituloDaSerie(f.name)) === t && tituloDaSerie(f.name) !== f.name);
+    for(const f of soltos){ await drive(prof.email, 'PATCH', '/files/' + f.id, {}, { addParents: destino, removeParents: (f.parents || []).join(',') }); }
+    if(soltos.length){ movidos += soltos.length; anota('gravacao', rotulo + ': ' + soltos.length + ' arquivo(s) antigos de "' + t + '" trazidos para Gravações.'); }
+  }
+  return movidos;
 }
 
 /* ======================================================================
