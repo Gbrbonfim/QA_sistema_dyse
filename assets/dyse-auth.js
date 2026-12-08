@@ -1371,7 +1371,15 @@ async function dyseInserirItemMaterialExtra(materiaSlug, numero, topico, materia
    total_aulas = 0 só pra ele entrar na lista de matérias com aulas
    (dyseListNiveis); os itens ficam todos ativos por padrão (ver
    dyseAulaAtivaPadrao). Slug gerado do nome, com sufixo se já existir. */
-async function dyseCreateMaterialExtraMateria(nome, descricao){
+/* Matéria REGULAR (nível com Registro de Classe), criada vazia (0 aulas):
+   as aulas entram pelo modal de Material ou pela pasta central do Drive,
+   que também atualiza total_aulas. Mesmo gerador de slug do extra. */
+async function dyseCreateMateriaRegular(nome, descricao){
+  return dyseCreateMaterialExtraMateria(nome, descricao, false);
+}
+
+async function dyseCreateMaterialExtraMateria(nome, descricao, semRegistro){
+  if(semRegistro === undefined) semRegistro = true;
   const base = (nome || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
     .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'material';
   const { data: existentes } = await sb.from('materias').select('slug').like('slug', base + '%');
@@ -1380,7 +1388,7 @@ async function dyseCreateMaterialExtraMateria(nome, descricao){
   while(usados.has(slug)) slug = base + '-' + (n++);
   const { data, error } = await sb
     .from('materias')
-    .insert({ slug: slug, name: nome, description: descricao || null, total_aulas: 0, sem_registro: true })
+    .insert({ slug: slug, name: nome, description: descricao || null, total_aulas: 0, sem_registro: !!semRegistro })
     .select('*')
     .maybeSingle();
   return { data, error };

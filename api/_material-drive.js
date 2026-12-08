@@ -124,7 +124,7 @@ const idDoLink = url => { const m = /\/d\/([a-zA-Z0-9_-]{20,})/.exec(url || '');
 async function sincronizar(sb, opts){
   const log = [];
   const anota = (tipo, msg, extra) => log.push(Object.assign({ tipo, msg }, extra || {}));
-  let q = sb.from('materias').select('slug, name, drive_pasta_id').not('drive_pasta_id', 'is', null);
+  let q = sb.from('materias').select('slug, name, drive_pasta_id, total_aulas, sem_registro').not('drive_pasta_id', 'is', null);
   if(opts.materia) q = q.eq('slug', opts.materia);
   const { data: materias, error } = await q;
   if(error) throw error;
@@ -155,6 +155,16 @@ async function sincronizar(sb, opts){
       }
     }
     const aulasDrive = Object.values(porNumero).filter(a => a.drive_arquivo_id && a.ativo !== false);
+
+    // Aula nova na pasta central entra no currículo do nível: total_aulas
+    // acompanha a maior aula, assim ela nasce ligada (dyseAulaAtivaPadrao)
+    // e conta no Registro de Classe. Material extra não tem total.
+    const maiorAula = Math.max(0, ...Object.keys(porNumero).map(Number));
+    if(!mat.sem_registro && maiorAula > (mat.total_aulas || 0)){
+      anota('base', mat.name + ': total de aulas ' + (mat.total_aulas || 0) + ' → ' + maiorAula + '.');
+      if(!opts.dry){ const { error: e } = await sb.from('materias').update({ total_aulas: maiorAula }).eq('slug', mat.slug); if(e) throw e; }
+      mat.total_aulas = maiorAula;
+    }
 
     // 2) Turmas que usam a matéria
     const { data: tms } = await sb.from('turma_materias').select('turma_id').eq('materia_slug', mat.slug);

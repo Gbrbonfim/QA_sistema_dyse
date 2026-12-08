@@ -1768,7 +1768,8 @@ body.dyse-modal-open{overflow:hidden;}
     materias: {
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
       title: 'Matérias', subtitle: 'Gerencie as matérias, atividades e material de cada nível.',
-      action: '<button type="button" class="btn btn-primary" onclick="criarMaterialExtra()" title="Material de reforço com links numerados — aparece pro aluno como os outros, mas não entra no Registro de Classe">+ Novo material extra</button>'
+      action: '<button type="button" class="btn btn-primary" onclick="criarMaterialRegular()" title="Nível com aulas (A1, A2...): entra no Registro de Classe e no Report Card, e pode puxar as aulas de uma pasta central do Drive" style="margin-right:8px;">+ Novo material regular</button>' +
+              '<button type="button" class="btn btn-ghost" onclick="criarMaterialExtra()" title="Material de reforço com links numerados — aparece pro aluno como os outros, mas não entra no Registro de Classe">+ Novo material extra</button>'
     },
     alunos: {
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
@@ -2584,17 +2585,17 @@ body.dyse-modal-open{overflow:hidden;}
               const comLink = itens.filter(a => a.material_url).length;
               return materiaStatBox(MATERIA_ICON_SVG, comLink + '/' + itens.length, 'itens com link', itens.length ? (comLink / itens.length) * 100 : 0);
             })()
-          : m.total_aulas
+          : m.total_aulas != null
           ? (() => {
               const aulasComMaterial = Object.values(NIVEL_AULAS_POR_ID).filter(a => a.materia_slug === m.slug && a.material_url).length;
-              return materiaStatBox(MATERIA_ICON_SVG, aulasComMaterial + '/' + m.total_aulas, 'aulas com material', (aulasComMaterial / m.total_aulas) * 100);
+              return materiaStatBox(MATERIA_ICON_SVG, aulasComMaterial + '/' + m.total_aulas, 'aulas com material', m.total_aulas ? (aulasComMaterial / m.total_aulas) * 100 : 0);
             })()
           : '');
 
       const activitiesBtn = activities
         ? '<button type="button" class="btn btn-primary btn-sm" onclick="openMateriaModal(\'' + m.slug + '\')">Atividades →</button>'
         : '';
-      const materialBtn = (m.total_aulas || m.sem_registro)
+      const materialBtn = (m.total_aulas != null || m.sem_registro)
         ? '<button type="button" class="btn ' + (m.sem_registro ? 'btn-primary' : 'btn-ghost') + ' btn-sm" onclick="openCurriculoModal(\'' + m.slug + '\')">Material →</button>'
         : '';
       const extraPill = m.sem_registro
@@ -3012,6 +3013,26 @@ body.dyse-modal-open{overflow:hidden;}
      "Material Black Friday") e já abre o modal de Material pra cadastrar os
      itens numerados (título + link). Libera pra turma igual qualquer matéria
      (Turmas → Matérias liberadas). Ver dyseCreateMaterialExtraMateria. */
+  /* "+ Novo material regular" — cria um nível (com Registro de Classe e
+     Report Card) vazio e abre o modal de Material, onde fica a pasta
+     central do Drive. Ver dyseCreateMateriaRegular. */
+  async function criarMaterialRegular(){
+    const nome = (prompt('Nome do material regular (ex: A1, B1 Kids):') || '').trim();
+    if(!nome) return;
+    const { data, error } = await dyseCreateMateriaRegular(nome);
+    if(error || !data){
+      if(error) console.error('criarMaterialRegular:', error);
+      alert('Não foi possível criar o material agora. Tente de novo em instantes.');
+      return;
+    }
+    MATERIAS.push(data);
+    MATERIAS.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+    NIVEIS = MATERIAS.filter(m => m.total_aulas != null && !m.sem_registro);
+    renderMateriasTable();
+    renderTurmasTable();
+    openCurriculoModal(data.slug);
+  }
+
   async function criarMaterialExtra(){
     const nome = (prompt('Nome do material extra (ex: Material Black Friday):') || '').trim();
     if(!nome) return;
