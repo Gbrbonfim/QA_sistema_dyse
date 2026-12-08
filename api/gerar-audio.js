@@ -152,6 +152,10 @@ async function run(req, res){
 }
 
 async function handler(req, res){
+  // O plano Hobby da Vercel aceita no máximo 12 funções: a sincronização do
+  // material com o Google Drive (api/_material-drive.js, seção 50) roda por
+  // aqui. /api/material-drive chega com ?modulo=material-drive (vercel.json).
+  if(req.query && req.query.modulo === 'material-drive') return require('./_material-drive.js')(req, res);
   try{
     await run(req, res);
   }catch(err){

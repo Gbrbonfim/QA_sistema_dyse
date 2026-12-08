@@ -16,6 +16,9 @@
       "includeFiles": "atividades/praticas/audio/fila.json"
     }
   },
+  "rewrites": [
+    { "source": "/api/material-drive", "destination": "/api/gerar-audio?modulo=material-drive" }
+  ],
   "crons": [
     { "path": "/api/gerar-audio?pendentes=20", "schedule": "0 7 * * *" }
   ],

@@ -1,5 +1,8 @@
 /* ======================================================================
-   DYSE · Função serverless (Vercel) — material das turmas pelo Google Drive
+   DYSE · Módulo (Vercel) — material das turmas pelo Google Drive
+   Roda dentro de api/gerar-audio.js (?modulo=material-drive): o plano Hobby
+   da Vercel aceita no máximo 12 funções. A URL pública continua
+   /api/material-drive (rewrite no vercel.json).
    ----------------------------------------------------------------------
    Seção 50 do supabase-schema.sql. Automatiza o que o professor fazia à mão:
    abrir o slide "pai" do nível, fazer uma cópia na conta dele e liberar para
