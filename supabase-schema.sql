@@ -5621,3 +5621,27 @@ grant select on public.material_drive_log to authenticated;
 --       headers := jsonb_build_object('x-dyse-cron',
 --         (select decrypted_secret from vault.decrypted_secrets where name = 'dyse_cron_secret'))
 --     ) $$);
+
+-- ======================================================================
+-- 51) GRAVAÇÕES DAS AULAS (Meet → pasta da turma) — api/_material-drive.js
+--     Mesma rodada de 15 min do material. A pasta da turma fica em
+--     turmas.gravacoes_pasta_id e o link em turmas.link_drive (já exibido
+--     na área do aluno como "Gravações"). Cada gravação tratada vai para
+--     turma_gravacoes, pra não ser movida de novo.
+--     Google: ativar a Google Meet API no projeto e acrescentar o escopo
+--     https://www.googleapis.com/auth/meetings.space.readonly na delegação.
+-- ======================================================================
+alter table public.turmas add column if not exists gravacoes_pasta_id text;
+
+create table if not exists public.turma_gravacoes (
+  drive_arquivo_id text primary key,
+  turma_id uuid not null references public.turmas(id) on delete cascade,
+  conferencia text,
+  gravada_em timestamptz,
+  nome text,
+  criado_em timestamptz not null default now()
+);
+create index if not exists turma_gravacoes_turma_idx on public.turma_gravacoes (turma_id, gravada_em desc);
+alter table public.turma_gravacoes enable row level security;
+drop policy if exists turma_gravacoes_admin_select on public.turma_gravacoes;
+create policy turma_gravacoes_admin_select on public.turma_gravacoes for select to authenticated using (public.is_admin());

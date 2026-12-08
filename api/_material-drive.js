@@ -63,13 +63,19 @@ const FOLDER_MIME = 'application/vnd.google-apps.folder';
 
 /* ---------- Google: token da conta de serviço agindo como um usuário ---------- */
 const TOKENS = {};
-async function tokenGoogle(subject){
-  const c = TOKENS[subject];
+const SCOPE_DRIVE = 'https://www.googleapis.com/auth/drive';
+const SCOPE_MEET = 'https://www.googleapis.com/auth/meetings.space.readonly';
+// Escopos pedidos separados: se a delegação do Meet não estiver liberada,
+// só as gravações falham — o material continua sincronizando.
+async function tokenGoogle(subject, scope){
+  scope = scope || SCOPE_DRIVE;
+  const chave = subject + '|' + scope;
+  const c = TOKENS[chave];
   if(c && c.exp > Date.now() + 60000) return c.token;
   const agora = Math.floor(Date.now() / 1000);
   const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url');
   const corpo = b64({ alg: 'RS256', typ: 'JWT' }) + '.' + b64({
-    iss: SA_EMAIL, sub: subject, scope: 'https://www.googleapis.com/auth/drive',
+    iss: SA_EMAIL, sub: subject, scope: scope,
     aud: 'https://oauth2.googleapis.com/token', iat: agora, exp: agora + 3600
   });
   const assinatura = crypto.createSign('RSA-SHA256').update(corpo).sign(SA_KEY, 'base64url');
@@ -79,7 +85,7 @@ async function tokenGoogle(subject){
   });
   const j = await r.json();
   if(!r.ok) throw new Error('Google recusou o acesso como ' + subject + ': ' + (j.error_description || j.error || r.status));
-  TOKENS[subject] = { token: j.access_token, exp: Date.now() + (j.expires_in || 3600) * 1000 };
+  TOKENS[chave] = { token: j.access_token, exp: Date.now() + (j.expires_in || 3600) * 1000 };
   return j.access_token;
 }
 async function drive(subject, metodo, caminho, corpo, query){
@@ -268,6 +274,136 @@ async function sincronizarTurma(sb, opts, anota, mat, turma, aulasDrive){
   }
 }
 
+/* ======================================================================
+   GRAVAÇÕES DAS AULAS (Google Meet → pasta da turma)
+   Para cada turma ativa com link do Meet cadastrado:
+   1. Pasta "DYSE - <turma> - Gravações" na conta da professora base. Se a
+      turma já tinha pasta (turmas.link_drive), usa a MESMA pasta e só
+      renomeia para o padrão. A pasta fica "qualquer pessoa com o link pode
+      ver" e o link vai para turmas.link_drive (o aluno vê na área dele).
+   2. Pergunta ao Meet quais gravações saíram daquela sala (código do link
+      fixo da turma) e move cada arquivo novo para a pasta. Se a gravação
+      for de outra conta, cria um atalho na pasta e libera o link do arquivo.
+   Cada gravação tratada fica em turma_gravacoes (não é movida duas vezes).
+   Precisa: Google Meet API ativa no projeto e o escopo
+   meetings.space.readonly na delegação do Admin. Seção 51 do schema.
+   ====================================================================== */
+const MEET = 'https://meet.googleapis.com/v2';
+async function meet(subject, caminho, query){
+  const url = new URL(MEET + caminho);
+  Object.entries(query || {}).forEach(([k, v]) => url.searchParams.set(k, v));
+  const r = await fetch(url, { headers: { Authorization: 'Bearer ' + await tokenGoogle(subject, SCOPE_MEET) } });
+  const j = await r.json().catch(() => ({}));
+  if(!r.ok) throw new Error('Meet ' + caminho + ': ' + ((j.error && j.error.message) || r.status));
+  return j;
+}
+const codigoMeet = link => { const m = /meet\.google\.com\/([a-z]{3}-[a-z]{4}-[a-z]{3})/i.exec(link || ''); return m ? m[1].toLowerCase() : null; };
+const idPastaDoLink = url => { const m = /\/folders\/([a-zA-Z0-9_-]{10,})/.exec(url || ''); return m ? m[1] : null; };
+const nomePastaGravacoes = turma => 'DYSE - ' + turma.name + ' - Gravações';
+
+async function sincronizarGravacoes(sb, opts, anota){
+  const dominio = String(ADMIN_EMAIL || '').split('@')[1].toLowerCase();
+  const { data: turmas, error } = await sb.from('turmas').select('id, name, link_meet, link_drive, gravacoes_pasta_id, arquivada').not('link_meet', 'is', null);
+  if(error) throw error;
+  for(const turma of (turmas || []).filter(t => !t.arquivada)){
+    if(Date.now() - opts.inicio > 45000){ anota('info', 'Gravações: tempo da rodada esgotado, continua na próxima.'); return; }
+    try{ await gravacoesDaTurma(sb, opts, anota, turma, dominio); }
+    catch(e){ anota('erro', turma.name + ' · gravações: pulada (' + (e.message || String(e)) + ').'); }
+  }
+}
+
+async function gravacoesDaTurma(sb, opts, anota, turma, dominio){
+  const rotulo = turma.name + ' · gravações';
+  const codigo = codigoMeet(turma.link_meet);
+  if(!codigo){ anota('aviso', rotulo + ': link do Meet não reconhecido (' + turma.link_meet + ').'); return; }
+  const { data: vinc } = await sb.from('teacher_turmas').select('teacher_id').eq('turma_id', turma.id);
+  const ids = (vinc || []).map(v => v.teacher_id);
+  const { data: profs } = ids.length ? await sb.from('profiles').select('id, email, full_name').in('id', ids) : { data: [] };
+  const prof = (profs || []).find(p => String(p.email || '').toLowerCase().endsWith('@' + dominio));
+  if(!prof){ anota('aviso', rotulo + ': sem professora com conta @' + dominio + ' — pulada.'); return; }
+
+  // 1) Pasta da turma (reaproveita a que já existe)
+  const nome = nomePastaGravacoes(turma);
+  let pasta = null;
+  const pastaAtual = turma.gravacoes_pasta_id || idPastaDoLink(turma.link_drive);
+  if(pastaAtual){
+    try{
+      pasta = await drive(prof.email, 'GET', '/files/' + pastaAtual, null, { fields: 'id, name, webViewLink, trashed' });
+      if(pasta.trashed) pasta = null;
+    }catch(e){
+      anota('aviso', rotulo + ': a pasta cadastrada não abre na conta de ' + prof.email + ' (' + e.message + ') — vou criar uma nova.');
+    }
+  }
+  if(!pasta){
+    anota('gravacao', rotulo + ': pasta "' + nome + '" criada na conta de ' + (prof.full_name || prof.email) + '.');
+    if(opts.dry) return;
+    pasta = await drive(prof.email, 'POST', '/files', { name: nome, mimeType: FOLDER_MIME, parents: ['root'] }, { fields: 'id, name, webViewLink' });
+  } else if(pasta.name !== nome){
+    anota('gravacao', rotulo + ': pasta "' + pasta.name + '" renomeada para "' + nome + '".');
+    if(!opts.dry){
+      try{ await drive(prof.email, 'PATCH', '/files/' + pasta.id, { name: nome }); }
+      catch(e){ anota('aviso', rotulo + ': não consegui renomear a pasta (' + e.message + ').'); }
+    }
+  }
+  const link = pasta.webViewLink || ('https://drive.google.com/drive/folders/' + pasta.id);
+  if(!opts.dry){
+    const perms = (await drive(prof.email, 'GET', '/files/' + pasta.id + '/permissions', null, { fields: 'permissions(id, role, type)' })).permissions || [];
+    if(!perms.some(p => p.type === 'anyone' && p.role === 'reader')){
+      try{
+        await drive(prof.email, 'POST', '/files/' + pasta.id + '/permissions', { type: 'anyone', role: 'reader' });
+        anota('acesso', rotulo + ': pasta liberada (qualquer pessoa com o link pode ver).');
+      }catch(e){ anota('erro', rotulo + ': não foi possível liberar o link da pasta (' + e.message + ').'); }
+    }
+    if(turma.gravacoes_pasta_id !== pasta.id || turma.link_drive !== link){
+      const { error: e } = await sb.from('turmas').update({ gravacoes_pasta_id: pasta.id, link_drive: link }).eq('id', turma.id);
+      if(e) throw e;
+      if(turma.link_drive !== link) anota('gravacao', rotulo + ': link da pasta publicado na área dos alunos.');
+    }
+  }
+
+  // 2) Gravações da sala do Meet da turma
+  const { data: feitas } = await sb.from('turma_gravacoes').select('drive_arquivo_id').eq('turma_id', turma.id);
+  const jaFeitas = new Set((feitas || []).map(f => f.drive_arquivo_id));
+  const registros = [];
+  let pageToken = '';
+  do{
+    const j = await meet(prof.email, '/conferenceRecords', Object.assign({ filter: 'space.meeting_code = "' + codigo + '"', pageSize: '50' }, pageToken ? { pageToken } : {}));
+    registros.push(...(j.conferenceRecords || []));
+    pageToken = j.nextPageToken || '';
+  } while(pageToken && registros.length < 300);
+
+  for(const reg of registros){
+    if(Date.now() - opts.inicio > 45000) return;
+    const gravs = (await meet(prof.email, '/' + reg.name + '/recordings')).recordings || [];
+    for(const g of gravs){
+      const fileId = g.driveDestination && g.driveDestination.file;
+      if(!fileId || g.state !== 'FILE_GENERATED' || jaFeitas.has(fileId)) continue;
+      const arq = await drive(prof.email, 'GET', '/files/' + fileId, null, { fields: 'id, name, parents, owners(emailAddress)' });
+      const dono = String((arq.owners && arq.owners[0] && arq.owners[0].emailAddress) || '').toLowerCase();
+      const dataAula = String(reg.startTime || '').slice(0, 10);
+      if((arq.parents || []).includes(pasta.id)){ /* já está na pasta */ }
+      else if(dono === String(prof.email).toLowerCase()){
+        anota('gravacao', rotulo + ': gravação de ' + dataAula + ' movida para a pasta.');
+        if(!opts.dry) await drive(prof.email, 'PATCH', '/files/' + fileId, {}, { addParents: pasta.id, removeParents: (arq.parents || []).join(',') });
+      } else {
+        anota('gravacao', rotulo + ': gravação de ' + dataAula + ' (de ' + (dono || 'outra conta') + ') ligada à pasta por atalho.');
+        if(!opts.dry){
+          if(dono.endsWith('@' + dominio)){
+            try{ await drive(dono, 'POST', '/files/' + fileId + '/permissions', { type: 'anyone', role: 'reader' }); }
+            catch(e){ anota('aviso', rotulo + ': não consegui liberar o link da gravação de ' + dataAula + ' (' + e.message + ').'); }
+          }
+          await drive(prof.email, 'POST', '/files', { name: arq.name, mimeType: 'application/vnd.google-apps.shortcut', shortcutDetails: { targetId: fileId }, parents: [pasta.id] }, { fields: 'id' });
+        }
+      }
+      if(!opts.dry){
+        const { error: e } = await sb.from('turma_gravacoes').upsert({ drive_arquivo_id: fileId, turma_id: turma.id, conferencia: reg.name, gravada_em: reg.startTime || null, nome: arq.name }, { onConflict: 'drive_arquivo_id' });
+        if(e) throw e;
+      }
+      jaFeitas.add(fileId);
+    }
+  }
+}
+
 module.exports = async function handler(req, res){
   if(!SERVICE_ROLE_KEY){ res.status(500).json({ error: 'SUPABASE_SERVICE_ROLE_KEY não configurada.' }); return; }
   const sb = createClient(SUPABASE_URL, SERVICE_ROLE_KEY, { auth: { autoRefreshToken: false, persistSession: false } });
@@ -292,9 +428,15 @@ module.exports = async function handler(req, res){
     return;
   }
   const q = req.query || {};
-  const opts = { dry: q.dry === '1', materia: q.materia || null };
+  const opts = { dry: q.dry === '1', materia: q.materia || null, inicio: Date.now() };
   try{
-    const log = await sincronizar(sb, opts);
+    // ?parte=material | gravacoes limita; o botão da matéria (materia=...) só faz o material.
+    const log = q.parte === 'gravacoes' ? [] : await sincronizar(sb, opts);
+    if(!opts.materia && q.parte !== 'material'){
+      const anota = (tipo, msg) => log.push({ tipo, msg });
+      try{ await sincronizarGravacoes(sb, opts, anota); }
+      catch(e){ anota('erro', 'Gravações: ' + (e.message || String(e))); }
+    }
     if(!opts.dry && log.some(l => l.tipo !== 'info')){
       await sb.from('material_drive_log').insert(log.filter(l => l.tipo !== 'info').map(l => ({ tipo: l.tipo, mensagem: l.msg })));
     }
