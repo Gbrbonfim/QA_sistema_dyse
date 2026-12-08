@@ -278,7 +278,8 @@ module.exports = async function handler(req, res){
       const { data: u } = await sb.auth.getUser(token);
       if(u && u.user){
         const { data: p } = await sb.from('profiles').select('role').eq('id', u.user.id).maybeSingle();
-        autorizado = !!(p && String(p.role || '').toLowerCase() === 'admin');
+        // Mesma regra do public.is_admin(): a gestão entra com o papel "financeiro".
+        autorizado = !!(p && ['admin', 'financeiro'].includes(String(p.role || '').trim().toLowerCase()));
       }
     }
   }
