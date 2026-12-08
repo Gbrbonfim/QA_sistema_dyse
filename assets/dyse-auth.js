@@ -1146,7 +1146,27 @@ async function dyseListMyTurmas(){
   const session = await dyseGetSession();
   if(!session) return [];
   const { data, error } = await sb.from('teacher_turmas').select('turma_id').eq('teacher_id', session.user.id);
-  return error ? [] : data;
+  if(error || !data) return [];
+  // Turma arquivada (seção 49: todos os alunos cancelados) some do painel do
+  // professor e libera a agenda dele. A gestão continua vendo tudo.
+  if(!data.length) return data;
+  const { data: arq } = await sb.from('turmas').select('id, arquivada').in('id', data.map(d => d.turma_id));
+  const fora = new Set((arq || []).filter(t => t.arquivada === true).map(t => t.id));
+  return data.filter(d => !fora.has(d.turma_id));
+}
+
+/* [Gestão] arquiva/desarquiva uma turma à mão (seção 49). */
+async function dyseSetTurmaArquivada(turmaId, arquivada){
+  const { error } = await sb.from('turmas').update(arquivada
+    ? { arquivada: true, arquivada_em: new Date().toISOString(), arquivada_motivo: 'manual' }
+    : { arquivada: false, arquivada_em: null, arquivada_motivo: null }).eq('id', turmaId);
+  return { error };
+}
+
+/* [Gestão] histórico de saídas de alunos das turmas (cancelado/encerrado). */
+async function dyseListTurmaSaidas(){
+  const { data, error } = await sb.from('turma_alunos_saidas').select('*').order('saiu_em', { ascending: false });
+  return error ? [] : (data || []);
 }
 
 async function dyseSetTeacherTurma(teacherId, turmaId, enabled){
@@ -3427,8 +3447,7 @@ async function dyseGerarReportCard(alunoId, materiaSlug, semestre, aulaInicio, a
 async function dyseContarReportCardsParaRevisar(){
   const session = await dyseGetSession();
   if(!session) return 0;
-  const { data: vinculos } = await sb.from('teacher_turmas').select('turma_id').eq('teacher_id', session.user.id);
-  const turmas = (vinculos || []).map(v => v.turma_id);
+  const turmas = (await dyseListMyTurmas()).map(v => v.turma_id);
   if(!turmas.length) return 0;
   const { data: cards } = await sb.from('report_cards').select('aluno_id').eq('status', 'liberado_professor');
   if(!cards || !cards.length) return 0;

@@ -5530,3 +5530,57 @@ drop policy if exists "gestao grava status das atividades" on public.atividades_
 create policy "gestao grava status das atividades" on public.atividades_status
   for all to authenticated using ((select public.is_admin())) with check ((select public.is_admin()));
 grant select, insert, update, delete on public.atividades_status to authenticated;
+
+-- ======================================================================
+-- 49) TURMAS ARQUIVADAS
+-- Quando o aluno é cancelado/encerrado no financeiro, o app tira ele da turma
+-- (profiles.turma_id = null). Agora a saída fica registrada em
+-- turma_alunos_saidas (histórico) e, se a turma ficar sem nenhum aluno, ela é
+-- ARQUIVADA: some do painel do professor e libera a agenda dele, mas a gestão
+-- continua vendo a turma, os ex-alunos e todo o histórico. Se um aluno entrar
+-- de novo numa turma arquivada, ela volta a ficar ativa.
+alter table public.turmas
+  add column if not exists arquivada boolean not null default false,
+  add column if not exists arquivada_em timestamptz,
+  add column if not exists arquivada_motivo text;
+
+create table if not exists public.turma_alunos_saidas (
+  id bigint generated always as identity primary key,
+  turma_id uuid not null references public.turmas(id) on delete cascade,
+  aluno_id uuid not null references public.profiles(id) on delete cascade,
+  situacao text,
+  saiu_em timestamptz not null default now()
+);
+create index if not exists idx_turma_saidas_turma on public.turma_alunos_saidas (turma_id, saiu_em desc);
+alter table public.turma_alunos_saidas enable row level security;
+drop policy if exists "gestao le saidas de turma" on public.turma_alunos_saidas;
+create policy "gestao le saidas de turma" on public.turma_alunos_saidas
+  for select to authenticated using ((select public.is_admin()));
+grant select on public.turma_alunos_saidas to authenticated;
+
+create or replace function public.fn_turma_saida_e_arquivo()
+returns trigger language plpgsql security definer set search_path = public as $$
+begin
+  -- Saiu de uma turma por cancelamento/encerramento: registra e arquiva se esvaziou.
+  if old.turma_id is not null and new.turma_id is distinct from old.turma_id
+     and coalesce(new.situacao_financeira, 'ativo') in ('cancelado', 'encerrado') then
+    insert into public.turma_alunos_saidas (turma_id, aluno_id, situacao)
+    values (old.turma_id, new.id, new.situacao_financeira);
+    if not exists (select 1 from public.profiles p where p.turma_id = old.turma_id and p.id <> new.id) then
+      update public.turmas set arquivada = true, arquivada_em = now(), arquivada_motivo = 'automatica'
+       where id = old.turma_id and not arquivada;
+    end if;
+  end if;
+  -- Entrou numa turma arquivada: ela volta a ficar ativa.
+  if new.turma_id is not null and new.turma_id is distinct from old.turma_id then
+    update public.turmas set arquivada = false, arquivada_em = null, arquivada_motivo = null
+     where id = new.turma_id and arquivada;
+  end if;
+  return new;
+end $$;
+revoke all on function public.fn_turma_saida_e_arquivo() from public, anon, authenticated;
+
+drop trigger if exists trg_turma_saida_e_arquivo on public.profiles;
+create trigger trg_turma_saida_e_arquivo
+  after update of turma_id on public.profiles
+  for each row execute function public.fn_turma_saida_e_arquivo();

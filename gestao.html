@@ -1898,7 +1898,7 @@ body.dyse-modal-open{overflow:hidden;}
   }
 
   async function loadAll(){
-    [TURMAS, MATERIAS, STUDENTS, TEACHERS, TURMA_MATERIAS, TEACHER_TURMAS, MATERIA_ACTIVITIES_DB, MODALIDADES, MODALIDADE_VALORES, ALUNO_FIN_HISTORICO, CONTAS, DISPONIBILIDADE] = await Promise.all([
+    [TURMAS, MATERIAS, STUDENTS, TEACHERS, TURMA_MATERIAS, TEACHER_TURMAS, MATERIA_ACTIVITIES_DB, MODALIDADES, MODALIDADE_VALORES, ALUNO_FIN_HISTORICO, CONTAS, DISPONIBILIDADE, TURMA_SAIDAS] = await Promise.all([
       dyseListTurmas(),
       dyseListMaterias(),
       dyseListProfilesByRole('student'),
@@ -1910,7 +1910,8 @@ body.dyse-modal-open{overflow:hidden;}
       dyseListModalidadeValores(),
       dyseListAlunoFinanceiroHistorico(),
       dyseListGestaoAccounts(),
-      dyseListAllDisponibilidade()
+      dyseListAllDisponibilidade(),
+      dyseListTurmaSaidas()
     ]);
     // "Nível" (A1, A2...) é uma matéria com currículo — reconhecida por ter
     // total_aulas preenchido (matérias comuns, tipo TOEFL, ficam sem isso).
@@ -2105,7 +2106,9 @@ body.dyse-modal-open{overflow:hidden;}
      menu Professores) — dentro de cada grupo, cada turma aparece como uma
      linha com nível/matérias/alunos e os botões Editar/Excluir sempre
      visíveis (não escondidos atrás de menu). */
-  let TURMA_STATUS_FILTER = 'todos'; // todos | ativos | com-vagas | sem-vagas
+  let TURMA_STATUS_FILTER = 'todos'; // todos | ativos | com-vagas | sem-vagas | arquivadas
+  let TURMA_SAIDAS = []; // seção 49: alunos que saíram (cancelado/encerrado) de cada turma
+  const turmaArquivada = t => !!(t && t.arquivada === true);
 
   function setTurmaStatusFilter(v){
     TURMA_STATUS_FILTER = v;
@@ -2115,17 +2118,20 @@ body.dyse-modal-open{overflow:hidden;}
   function renderTurmaStatusChips(enriquecidas){
     // Contadores sempre calculados sobre TODAS as turmas (ignora busca/nível),
     // pra funcionar como estatística rápida fixa, não como resultado do filtro atual.
+    const vivas = enriquecidas.filter(x => !turmaArquivada(x.t));
     const contagens = {
-      todos: enriquecidas.length,
-      ativos: enriquecidas.filter(x => x.alunosDaTurma.length > 0).length,
-      'com-vagas': enriquecidas.filter(x => x.vagas !== null && x.vagas > 0).length,
-      'sem-vagas': enriquecidas.filter(x => x.vagas !== null && x.vagas <= 0).length
+      todos: vivas.length,
+      ativos: vivas.filter(x => x.alunosDaTurma.length > 0).length,
+      'com-vagas': vivas.filter(x => x.vagas !== null && x.vagas > 0).length,
+      'sem-vagas': vivas.filter(x => x.vagas !== null && x.vagas <= 0).length,
+      arquivadas: enriquecidas.length - vivas.length
     };
     const chips = [
       { key:'todos', label:'Todos' },
       { key:'ativos', label:'Ativos' },
       { key:'com-vagas', label:'Com vagas' },
-      { key:'sem-vagas', label:'Sem vagas' }
+      { key:'sem-vagas', label:'Sem vagas' },
+      { key:'arquivadas', label:'Arquivadas' }
     ];
     document.getElementById('turmaStatusChips').innerHTML = chips.map(c =>
       '<button type="button" class="turma-status-chip' + (TURMA_STATUS_FILTER === c.key ? ' active' : '') + '" onclick="setTurmaStatusFilter(\'' + c.key + '\')">' +
@@ -2162,6 +2168,8 @@ body.dyse-modal-open{overflow:hidden;}
 
     const turmasFiltradas = enriquecidas.filter(({ t, professoresDaTurma, nivel, vagas, alunosDaTurma }) => {
       if(nivelFiltro && (!nivel || nivel.slug !== nivelFiltro)) return false;
+      // Arquivadas (seção 49) só aparecem no filtro "Arquivadas".
+      if((TURMA_STATUS_FILTER === 'arquivadas') !== turmaArquivada(t)) return false;
       if(TURMA_STATUS_FILTER === 'ativos' && !(alunosDaTurma.length > 0)) return false;
       if(TURMA_STATUS_FILTER === 'com-vagas' && !(vagas !== null && vagas > 0)) return false;
       if(TURMA_STATUS_FILTER === 'sem-vagas' && !(vagas !== null && vagas <= 0)) return false;
@@ -2196,6 +2204,7 @@ body.dyse-modal-open{overflow:hidden;}
     container.innerHTML = html;
   }
 
+  const MI_ARQ = '<span class="msr" aria-hidden="true" style="font-size:14px; vertical-align:-2px;">inventory_2</span>';
   function renderTurmaGroupHtml(professor, itens){
     const totalAlunos = itens.reduce((sum, x) => sum + x.alunosDaTurma.length, 0);
     const avatarColor = professor ? dyseColorForSlug(professor.id, TURMA_AVATAR_COLORS) : { bg:'#e4d4c4', fg:'#6b5a45' };
@@ -2224,15 +2233,23 @@ body.dyse-modal-open{overflow:hidden;}
       const nomesAlunos = alunosDaTurma.map(s => s.full_name || s.email || '').filter(Boolean);
       const vagasTxt = vagas === null ? ''
         : (vagas > 0 ? '<span class="tr-ok">' + vagas + ' vaga' + (vagas === 1 ? '' : 's') + '</span>' : '<span class="tr-bad">Sem vagas</span>');
-      return '<div class="tr-clean">' +
-        '<div class="tr-top">' +
+      const arq = turmaArquivada(t);
+      const saidas = arq ? TURMA_SAIDAS.filter(x => x.turma_id === t.id) : [];
+      const exAlunos = [...new Map(saidas.map(x => [x.aluno_id, x])).values()].map(x => {
+        const s = STUDENTS.find(st => st.id === x.aluno_id);
+        return escapeHtmlLocal((s && (s.full_name || s.email)) || 'Aluno removido') + ' <span style="opacity:.65;">(' + escapeHtmlLocal(x.situacao || 'saiu') + ' em ' + new Date(x.saiu_em).toLocaleDateString('pt-BR') + ')</span>';
+      });
+      return '<div class="tr-clean"' + (arq ? ' style="opacity:.85;"' : '') + '>' +
+        '<div class="tr-top" style="flex-wrap:wrap;">' +
           '<span class="tr-nome">' + escapeHtmlLocal(t.name) + '</span>' +
+          (arq ? '<span style="font-size:.72rem; font-weight:700; padding:3px 10px; border-radius:999px; background:#f1ecec; color:#7a3b3b; white-space:nowrap;">' + MI_ARQ + ' Arquivada' + (t.arquivada_em ? ' em ' + new Date(t.arquivada_em).toLocaleDateString('pt-BR') : '') + '</span>' : '') +
           (nivel ? '<span class="tr-nivel" style="background:' + nivelBadge.bg + '; color:' + nivelBadge.fg + ';">' + escapeHtmlLocal(nivel.name) + '</span>' : '') +
           '<button type="button" class="btn-kebab tr-menu" onclick="openTurmaActionsMenu(event, \'' + t.id + '\')" aria-label="Ações da turma ' + escapeHtmlLocal(t.name) + '"><span class="msr" aria-hidden="true">more_vert</span></button>' +
         '</div>' +
         (quando ? '<div class="tr-info"><span class="msr" aria-hidden="true">schedule</span><span>' + escapeHtmlLocal(quando) + '</span></div>' : '') +
         '<div class="tr-info" title="' + escapeHtmlLocal(nomesAlunos.join(', ')) + '"><span class="msr" aria-hidden="true">group</span><span>' +
           (nomesAlunos.length ? escapeHtmlLocal(nomesAlunos.join(', ')) : '<i>Nenhum aluno nesta turma</i>') + '</span></div>' +
+        (arq ? '<div class="tr-info"><span class="msr" aria-hidden="true">history</span><span>Ex-alunos: ' + (exAlunos.length ? exAlunos.join(', ') : '<i>saídas anteriores ao arquivamento não foram registradas</i>') + '</span></div>' : '') +
         '<div class="tr-foot">' + alunosDaTurma.length + ' aluno' + (alunosDaTurma.length === 1 ? '' : 's') +
           ' · ' + materiasCount + ' matéria' + (materiasCount === 1 ? '' : 's') + (vagasTxt ? ' · ' + vagasTxt : '') + '</div>' +
       '</div>';
@@ -3761,7 +3778,7 @@ body.dyse-modal-open{overflow:hidden;}
     const turmaIds = new Set(TEACHER_TURMAS.filter(tt => tt.teacher_id === teacherId).map(tt => tt.turma_id));
     const ocupados = [];
     TURMAS.forEach(t => {
-      if(!turmaIds.has(t.id)) return;
+      if(!turmaIds.has(t.id) || turmaArquivada(t)) return;   // arquivada libera a agenda
       turmaOcupacoes(t).forEach(en => ocupados.push({ turma: t, dia: en.dia, horario: en.horario }));
     });
     return ocupados;
@@ -6689,12 +6706,29 @@ body.dyse-modal-open{overflow:hidden;}
     modal.classList.remove('open'); modal.setAttribute('aria-hidden', 'true'); document.body.classList.remove('dyse-modal-open');
   }
 
+  /* Arquivar à mão (seção 49): some do painel do professor e libera a agenda
+     dele; nada é apagado. O sistema também arquiva sozinho quando o último
+     aluno é cancelado/encerrado, e desarquiva quando entra aluno de novo. */
+  async function handleArquivarTurma(id, arquivar){
+    const t = TURMAS.find(x => x.id === id);
+    if(!t) return;
+    if(arquivar && !confirm('Arquivar "' + t.name + '"? O professor deixa de ver a turma e a agenda dele fica livre nesse horário. A gestão continua vendo a turma e o histórico.')) return;
+    const { error } = await dyseSetTurmaArquivada(id, arquivar);
+    if(error){ alert('Não foi possível salvar: ' + error.message); return; }
+    Object.assign(t, arquivar ? { arquivada: true, arquivada_em: new Date().toISOString(), arquivada_motivo: 'manual' } : { arquivada: false, arquivada_em: null, arquivada_motivo: null });
+    renderTurmasTable();
+    if(typeof renderProfessoresPanel === 'function') renderProfessoresPanel();
+  }
+
   function openTurmaActionsMenu(event, id){
     const n = nivelAtualDaTurma(id);
     const html =
       '<button type="button" onclick="closeRowMenu(); openTurmaEditModal(\'' + id + '\')">Editar turma</button>' +
       (n && n.proximo ? '<button type="button" onclick="closeRowMenu(); handleGraduarTurma(\'' + id + '\')">🎓 Graduar (' + escapeHtmlLocal(nomeMateria(n.atual)) + ' → ' + escapeHtmlLocal(nomeMateria(n.proximo)) + ')</button>' : '') +
       '<button type="button" onclick="closeRowMenu(); openGraduacoesModal(\'' + id + '\')">Histórico de níveis</button>' +
+      (turmaArquivada(TURMAS.find(t => t.id === id))
+        ? '<button type="button" onclick="closeRowMenu(); handleArquivarTurma(\'' + id + '\', false)">Desarquivar turma</button>'
+        : '<button type="button" onclick="closeRowMenu(); handleArquivarTurma(\'' + id + '\', true)">Arquivar turma</button>') +
       '<button type="button" class="danger" onclick="closeRowMenu(); handleDeleteTurma(\'' + id + '\')">Excluir turma</button>';
     toggleRowMenu(event, html);
   }

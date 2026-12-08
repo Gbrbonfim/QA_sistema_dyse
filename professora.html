@@ -2416,7 +2416,7 @@ body.dyse-modal-open{overflow:hidden;}
     const valorAnterior = sel.value;
     sel.innerHTML = REGISTRO_AULAS_DA_TURMA.map(a => {
       const feitos = (registrosPorAula[a.id] || new Set()).size;
-      const status = !feitos ? '' : (feitos >= totalRegistravel ? ' · registrada' : ' · parcial');
+      const status = !feitos ? '' : (feitos >= totalRegistravel ? '  ✓' : ' · parcial');
       return '<option value="' + a.id + '">' + String(a.numero).padStart(2,'0') + '. ' + escapeHtmlLocal(a.topico) + status + '</option>';
     }).join('');
     if(REGISTRO_AULAS_DA_TURMA.some(a => a.id === valorAnterior)) sel.value = valorAnterior;
