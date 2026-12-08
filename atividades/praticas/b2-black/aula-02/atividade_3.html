@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 BLACK · Aula 2 · Planning a trip to Vancouver</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 BLACK · Class 02 · Leitura (Vancouver, Canada - Top Things To Do)
+   Alinhado ao Listening e ao Talking Point do slide (os lugares do vídeo e o que fazer em cada
+   um) e ao Vocabulary. Conteúdo NOVO: Julia e Diego. 20 questões: 12 de "próxima fala" + 8 de
+   compreensão. */
+const D = [
+  ["Julia", "I'm finally going to Vancouver next month! Have you ever been there?"],
+  ["Diego", "Yes, twice. It's often ranked one of the best places to live in the world."],
+  ["Julia", "I can see why. What's the first thing I should do?"],
+  ["Diego", "Rent a bike and ride along the Seawall. You go all the way around Stanley Park."],
+  ["Julia", "Perfect. I need a break from the hustle and bustle of São Paulo."],
+  ["Diego", "Then you'll love it. It's like a breath of fresh air."],
+  ["Julia", "Is it true that you can see wild animals near the city?"],
+  ["Diego", "Absolutely. On Grouse Mountain you can experience wildlife, even bears in summer."],
+  ["Julia", "Bears? I think I prefer the food. Where should I eat?"],
+  ["Diego", "Granville Island Public Market. You can taste a bit of everything there."],
+  ["Julia", "And what about the old part of the city?"],
+  ["Diego", "Go to Gastown. The streets are really charming and there is a famous steam clock."],
+  ["Julia", "I'm a bit afraid of heights. Is the Capilano bridge scary?"],
+  ["Diego", "A little, but it's very strong. Thousands of people cross it every day."]
+];
+const lado = q => q === "Julia" ? 'a' : 'b';
+const prox = (k, opcoes, certa, traducao) => ({
+  chat: D.slice(0, k).map(([quem, texto]) => ({ quem, texto, lado: lado(quem) })),
+  quemProximo: D[k][0], ladoProximo: lado(D[k][0]), opcoes, certa, completa: D[k][1], traducao
+});
+DysePratica.iniciar({
+  course: 'ativ-b2-black', aula: 2, num: 3, tipo: 'escolha',
+  instrucao: "Read the conversation and choose the next line",
+  itens: [
+    prox(1, ["Yes, twice. It's often ranked one of the best places to live in the world.", "Yes, twice. It's often ranking one of the best places to live in the world.", "Yes, twice. It often ranks as one of the best places for live in the world."], 0, "Sim, duas vezes. Ela é frequentemente classificada como um dos melhores lugares do mundo para morar."),
+    prox(2, ["I can see why. What's the first thing should I do?", "I can see why. What's the first thing I should do?", "I can see why. What the first thing I should do?"], 1, "Dá para entender. Qual é a primeira coisa que eu deveria fazer?"),
+    prox(3, ["Rent a bike and ride along the Seawall. You go all the way around Stanley Park.", "Rent a bike and ride along the Seawall. You goes all the way around Stanley Park.", "Rent a bike and riding along the Seawall. You go all the way around Stanley Park."], 0, "Alugue uma bicicleta e pedale pelo Seawall. Você dá a volta inteira no Stanley Park."),
+    prox(4, ["Perfect. I need a break from the hustle and bubble of São Paulo.", "Perfect. I need a break from the hustle and bustle of São Paulo.", "Perfect. I need a break of the hustle and bustle from São Paulo."], 1, "Perfeito. Preciso de uma pausa da agitação de São Paulo."),
+    prox(5, ["Then you'll love it. It's like a breath of fresh air.", "Then you'll love it. It's like a breathe of fresh air.", "Then you'll love it. It's like a breath of air fresh."], 0, "Então você vai adorar. É como um sopro de ar fresco."),
+    prox(6, ["Is it true that you can seeing wild animals near the city?", "Is it true that can you see wild animals near the city?", "Is it true that you can see wild animals near the city?"], 2, "É verdade que dá para ver animais selvagens perto da cidade?"),
+    prox(7, ["Absolutely. On Grouse Mountain you can experience wildlife, even bears in summer.", "Absolutely. On Grouse Mountain you can experience wildlifes, even bears in summer.", "Absolutely. In Grouse Mountain you can experiencing wildlife, even bears in summer."], 0, "Com certeza. Na Grouse Mountain dá para ver a vida selvagem, até ursos no verão."),
+    prox(8, ["Bears? I think I prefer the food. Where I should eat?", "Bears? I think I prefer the food. Where should I eat?", "Bears? I think I prefer the food. Where should I eating?"], 1, "Ursos? Acho que prefiro a comida. Onde eu deveria comer?"),
+    prox(9, ["Granville Island Public Market. You can taste a bit of everything there.", "Granville Island Public Market. You can tasting a bit of everything there.", "Granville Island Public Market. You can taste a bit of every there."], 0, "No Granville Island Public Market. Dá para provar um pouco de tudo lá."),
+    prox(10, ["And what about the old part of the city?", "And what about the oldest part from the city?", "And how about the old part city?"], 0, "E a parte antiga da cidade?"),
+    prox(11, ["Go to Gastown. The streets is really charming and there is a famous steam clock.", "Go to Gastown. The streets are really charming and there are a famous steam clock.", "Go to Gastown. The streets are really charming and there is a famous steam clock."], 2, "Vá a Gastown. As ruas são muito charmosas e tem um famoso relógio a vapor."),
+    prox(13, ["A little, but it's very strong. Thousands of people cross it every day.", "A little, but it's very strong. Thousands of people crosses it every day.", "A little, but it's very strong. Thousand of people cross it every day."], 0, "Um pouco, mas ela é muito resistente. Milhares de pessoas atravessam todos os dias."),
+    { instrucao: "When is Julia going to Vancouver?", frase: "Next ___.", opcoes: ["week", "month", "year"], certa: 1, traducao: "No mês que vem." },
+    { instrucao: "How many times has Diego been to Vancouver?", frase: "___", opcoes: ["Once.", "Twice.", "Never."], certa: 1, traducao: "Duas vezes." },
+    { instrucao: "What does Julia need a break from?", frase: "The hustle and bustle of ___.", opcoes: ["São Paulo", "Vancouver", "Gastown"], certa: 0, traducao: "Da agitação de São Paulo." },
+    { instrucao: "What is Diego's first tip?", frase: "Ride a bike along ___.", opcoes: ["Grouse Mountain", "the Seawall", "Gastown"], certa: 1, traducao: "Pedalar pelo Seawall." },
+    { instrucao: "Where can you see bears in summer?", frase: "On ___.", opcoes: ["Granville Island", "Stanley Park", "Grouse Mountain"], certa: 2, traducao: "Na Grouse Mountain." },
+    { instrucao: "Where can Julia taste a bit of everything?", frase: "At ___.", opcoes: ["Granville Island Public Market", "Butchart Gardens", "the Seawall"], certa: 0, traducao: "No Granville Island Public Market." },
+    { instrucao: "What is Gastown famous for?", frase: "Its charming streets and ___.", opcoes: ["a suspension bridge", "a steam clock", "a gondola"], certa: 1, traducao: "As ruas charmosas e o relógio a vapor." },
+    { instrucao: "Why is Julia worried about the Capilano bridge?", frase: "She's ___.", opcoes: ["afraid of heights", "afraid of bears", "tired of walking"], certa: 0, traducao: "Ela tem medo de altura." }
+  ]
+});
+</script>
+</body>
+</html>

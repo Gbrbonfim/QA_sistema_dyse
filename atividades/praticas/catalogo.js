@@ -1785,6 +1785,22 @@ window.DYSE_PRATICAS = {
           { num: 9, titulo: 'If you could, would you?', tipo: 'Make a Choice', treina: 'Gramática · Second conditional e relativas', minutos: '10 - 12', questoes: 24 },
           { num: 10, titulo: 'Passion, purpose and work', tipo: 'Make a Choice', treina: 'Gramática · Vocabulário e formação de palavras', minutos: '10 - 12', questoes: 24 }
         ]
+      },
+      {
+        aula: 2,
+        titulo: 'Class 02 and 03 · Vancouver, Canada - Top Things To Do',
+        atividades: [
+          { num: 1, parte: 'Class 02', titulo: 'Top things to do in Vancouver', tipo: 'Escute e escolha', treina: 'Escuta · Lugares e vocabulário', minutos: '10 - 12', questoes: 24 },
+          { num: 2, parte: 'Class 02', titulo: 'A breath of fresh air', tipo: 'Monte a frase', treina: 'Escrita · Vocabulário', minutos: '10 - 12', questoes: 20 },
+          { num: 3, parte: 'Class 02', titulo: 'Planning a trip to Vancouver', tipo: 'Qual é a próxima fala?', treina: 'Leitura · Diálogo', minutos: '10 - 12', questoes: 20 },
+          { num: 4, parte: 'Class 02', titulo: 'What makes a great destination?', tipo: 'Escute e grave', treina: 'Fala · Lugares e opiniões', minutos: '12 - 15', questoes: 20, microfone: true },
+          { num: 5, parte: 'Class 02', titulo: 'Ranked, surrounded, fresh air', tipo: 'Make a Choice', treina: 'Gramática · Vocabulário', minutos: '10 - 12', questoes: 24 },
+          { num: 6, parte: 'Class 03', titulo: 'Habits, facts and timetables', tipo: 'Escute e escolha', treina: 'Escuta · Present Simple', minutos: '10 - 12', questoes: 24 },
+          { num: 7, parte: 'Class 03', titulo: 'The café opens at 8', tipo: 'Monte a frase', treina: 'Escrita · Present Simple', minutos: '10 - 12', questoes: 20 },
+          { num: 8, parte: 'Class 03', titulo: 'Excuse me, do you live here?', tipo: 'Qual é a próxima fala?', treina: 'Leitura · Diálogo', minutos: '10 - 12', questoes: 20 },
+          { num: 9, parte: 'Class 03', titulo: 'Welcome to my city', tipo: 'Escute e grave', treina: 'Fala · Present Simple', minutos: '12 - 15', questoes: 20, microfone: true },
+          { num: 10, parte: 'Class 03', titulo: "Do, does, doesn't", tipo: 'Make a Choice', treina: 'Gramática · Present Simple', minutos: '10 - 12', questoes: 24 }
+        ]
       }
     ]
   }

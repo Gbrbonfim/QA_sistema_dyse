@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 BLACK · Aula 3 · Habits, facts and timetables</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 BLACK · Class 03 · Escuta (Vancouver, Canada - Top Things To Do)
+   Alinhado ao Grammar Point: Present Simple do slide (fatos, hábitos e horários; does/doesn't,
+   perguntas com do/does). O aluno ouve a frase e reconhece a forma certa. Conteúdo NOVO (só
+   as frases-modelo do slide aparecem como estão). 24 questões. */
+let n = 0;
+const q = (audioTexto, certa, iscas, icon) => {
+  const pos = n++ % 3;
+  const ns = iscas.slice(0, 2);
+  ns.splice(pos, 0, certa);
+  return { audioTexto, opcoes: ns.map(c => ({ label: c, icon })), certa: pos };
+};
+DysePratica.iniciar({
+  course: 'ativ-b2-black', aula: 2, num: 6, tipo: 'imagem',
+  instrucao: "Listen. Which sentence did you hear?",
+  itens: [
+    q("The museum opens at nine in the morning.", "The museum opens at nine in the morning.", ["The museum open at nine in the morning.", "The museum is open at nine in the morning."], "hearing"),
+    q("Julian doesn't drink coffee very often.", "Julian doesn't drink coffee very often.", ["Julian don't drink coffee very often.", "Julian didn't drink coffee very often."], "hearing"),
+    q("It usually takes me an hour to get to work.", "It usually takes me an hour to get to work.", ["It usually took me an hour to get to work.", "It usually take me an hour to get to work."], "hearing"),
+    q("We don't use the car very much here.", "We don't use the car very much here.", ["We doesn't use the car very much here.", "We didn't use the car very much here."], "hearing"),
+    q("Tourists normally go on guided tours.", "Tourists normally go on guided tours.", ["Tourists normally goes on guided tours.", "Tourists normally went on guided tours."], "hearing"),
+    q("What time do the banks close here?", "What time do the banks close here?", ["What time does the banks close here?", "What time did the banks close here?"], "hearing"),
+    q("Does this bus go downtown?", "Does this bus go downtown?", ["Do this bus go downtown?", "Did this bus go downtown?"], "hearing"),
+    q("Where does Angela come from?", "Where does Angela come from?", ["Where do Angela come from?", "Where did Angela come from?"], "hearing"),
+    q("People speak English and French in Canada.", "People speak English and French in Canada.", ["People speaks English and French in Canada.", "People spoke English and French in Canada."], "hearing"),
+    q("The city attracts a lot of tourists in summer.", "The city attracts a lot of tourists in summer.", ["The city attract a lot of tourists in summer.", "The city attracted a lot of tourists in summer."], "hearing"),
+    q("The festival happens once a year.", "The festival happens once a year.", ["The festival happen once a year.", "The festival happened once a year."], "hearing"),
+    q("Visitors come from all over the country.", "Visitors come from all over the country.", ["Visitors comes from all over the country.", "Visitors came from all over the country."], "hearing"),
+    q("She doesn't speak English.", "She doesn't speak English.", ["She don't speak English.", "She didn't speak English."], "hearing"),
+    q("Bars and restaurants open all day.", "Bars and restaurants open all day.", ["Bars and restaurants opens all day.", "Bars and restaurants opened all day."], "hearing"),
+    q("I don't go downtown very often.", "I don't go downtown very often.", ["I doesn't go downtown very often.", "I didn't go downtown very often."], "hearing"),
+    q("Does he work in Vancouver?", "Does he work in Vancouver?", ["Do he work in Vancouver?", "Did he work in Vancouver?"], "hearing"),
+    { instrucao: "Listen. Is it a fact, a habit or a timetable?", ...q("The café opens at eight every morning.", "A timetable", ["A habit", "A fact"], "schedule") },
+    { instrucao: "Listen. Is it a fact, a habit or a timetable?", ...q("I usually go away at weekends.", "A habit", ["A timetable", "A fact"], "repeat") },
+    { instrucao: "Listen. Is it a fact, a habit or a timetable?", ...q("Water boils at one hundred degrees.", "A fact", ["A habit", "A timetable"], "science") },
+    { instrucao: "Listen. Is it a fact, a habit or a timetable?", ...q("The last train leaves at eleven fifteen.", "A timetable", ["A fact", "A habit"], "schedule") },
+    { instrucao: "Listen. Is it a fact, a habit or a timetable?", ...q("My brother cycles to work every day.", "A habit", ["A fact", "A timetable"], "repeat") },
+    { instrucao: "Listen. Is it a fact, a habit or a timetable?", ...q("Canada has two official languages.", "A fact", ["A timetable", "A habit"], "science") },
+    q("The shops close early on Sundays.", "The shops close early on Sundays.", ["The shops closes early on Sundays.", "The shops closed early on Sundays."], "hearing"),
+    q("Do you live near the city centre?", "Do you live near the city centre?", ["Does you live near the city centre?", "Did you live near the city centre?"], "hearing")
+  ]
+});
+</script>
+</body>
+</html>

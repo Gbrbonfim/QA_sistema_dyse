@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 BLACK · Aula 2 · Top things to do in Vancouver</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 BLACK · Class 02 · Escuta (Vancouver, Canada - Top Things To Do)
+   Alinhado ao Listening do slide (os 7 lugares do vídeo e "find something really old", "go up
+   to a place to enjoy a view"...) e ao Vocabulary (ranked, breath of fresh air, hustle and
+   bustle, surrounded, experience wildlife). Conteúdo NOVO. 24 questões. */
+let n = 0;
+const q = (audioTexto, certa, iscas, icon) => {
+  const pos = n++ % 3;
+  const ns = iscas.slice(0, 2);
+  ns.splice(pos, 0, certa);
+  return { audioTexto, opcoes: ns.map(c => ({ label: c, icon })), certa: pos };
+};
+DysePratica.iniciar({
+  course: 'ativ-b2-black', aula: 2, num: 1, tipo: 'imagem',
+  instrucao: "Listen. Which place in Vancouver is it?",
+  itens: [
+    q("A huge green park right next to downtown, full of old trees and walking trails.", "Stanley Park", ["Gastown", "Granville Island Public Market"], "park"),
+    q("An indoor market where you can taste fresh seafood, cheese and handmade chocolate.", "Granville Island Public Market", ["Seawall Promenade", "Capilano Suspension Bridge"], "storefront"),
+    q("The city's oldest neighbourhood, famous for its cobbled streets and a clock that runs on steam.", "Gastown", ["Grouse Mountain", "Butchart Gardens"], "history"),
+    q("You take a gondola to the top and enjoy an amazing view of the whole city.", "Grouse Mountain", ["Stanley Park", "Granville Island Public Market"], "landscape"),
+    q("A long path along the water where locals go jogging, cycling and skating.", "Seawall Promenade", ["Butchart Gardens", "Gastown"], "directions_run"),
+    q("Beautiful flower gardens that feel like a little paradise, about an hour from the city.", "Butchart Gardens", ["Grouse Mountain", "Seawall Promenade"], "local_florist"),
+    q("You walk over a very long, very strong bridge, high above a river in the forest.", "Capilano Suspension Bridge", ["Stanley Park", "Granville Island Public Market"], "nature"),
+    q("Where would you go to see people exercising by the sea?", "Seawall Promenade", ["Granville Island Public Market", "Gastown"], "directions_run"),
+    q("Where would you go to try delicious local food?", "Granville Island Public Market", ["Capilano Suspension Bridge", "Grouse Mountain"], "storefront"),
+    q("Where would you find something really old?", "Gastown", ["Seawall Promenade", "Butchart Gardens"], "history"),
+    q("Where would you go up to enjoy a view?", "Grouse Mountain", ["Gastown", "Seawall Promenade"], "landscape"),
+    q("Where would you walk over something very strong?", "Capilano Suspension Bridge", ["Granville Island Public Market", "Stanley Park"], "nature"),
+    q("Where would you visit a paradise-like place full of flowers?", "Butchart Gardens", ["Gastown", "Granville Island Public Market"], "local_florist"),
+    q("In winter, people go skiing and snowboarding there, just twenty minutes from downtown.", "Grouse Mountain", ["Granville Island Public Market", "Gastown"], "landscape"),
+    q("It has a famous steam clock that whistles every fifteen minutes.", "Gastown", ["Stanley Park", "Butchart Gardens"], "history"),
+    q("Totem poles, beaches and a forest, all inside one park.", "Stanley Park", ["Granville Island Public Market", "Grouse Mountain"], "park"),
+    q("It surrounds Stanley Park and is about twenty-eight kilometres long.", "Seawall Promenade", ["Capilano Suspension Bridge", "Gastown"], "directions_run"),
+    q("Artists, street musicians and food stalls, on a small island under a bridge.", "Granville Island Public Market", ["Seawall Promenade", "Butchart Gardens"], "storefront"),
+    { instrucao: "Listen and choose the best word", ...q("Vancouver is often called one of the greatest places to live: it is very well...", "ranked", ["ranking", "rank"], "military_tech") },
+    { instrucao: "Listen and choose the best word", ...q("After a week in a crowded city, a day in the mountains is a real breath of...", "fresh air", ["new air", "clean wind"], "air") },
+    { instrucao: "Listen and choose the best word", ...q("All the noise, traffic and people rushing around downtown: the hustle and...", "bustle", ["hassle", "bubble"], "location_city") },
+    { instrucao: "Listen and choose the best word", ...q("In ten minutes you leave the city and you are completely surrounded by...", "nature", ["natural", "naturally"], "forest") },
+    { instrucao: "Listen and choose the best word", ...q("On the mountain you can see bears and eagles: you can experience...", "wildlife", ["wild life style", "wilderness life"], "pets") },
+    q("Which place would you choose for a quiet afternoon among flowers?", "Butchart Gardens", ["Gastown", "Seawall Promenade"], "local_florist")
+  ]
+});
+</script>
+</body>
+</html>

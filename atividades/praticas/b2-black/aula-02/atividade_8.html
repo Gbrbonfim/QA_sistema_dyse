@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 BLACK · Aula 3 · Excuse me, do you live here?</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 BLACK · Class 03 · Leitura (Vancouver, Canada - Top Things To Do)
+   Alinhado ao Grammar Point: Present Simple do slide ("Does this bus go downtown?", "What time
+   do the banks close?", "Where does Angela come from?"). Conteúdo NOVO: Mike, turista, e Ana,
+   moradora. 20 questões: 12 de "próxima fala" + 8 de compreensão. */
+const D = [
+  ["Mike", "Excuse me, do you live here? I need some help."],
+  ["Ana", "Yes, I do. How can I help you?"],
+  ["Mike", "Does this bus go downtown?"],
+  ["Ana", "No, it doesn't. You need the number 19. It stops right over there."],
+  ["Mike", "Thanks! And what time do the museums close?"],
+  ["Ana", "Most of them close at five, but on Sundays they close at four."],
+  ["Mike", "OK. Where do people usually go in the evening?"],
+  ["Ana", "Locals usually go to Gastown. The bars and restaurants open until late."],
+  ["Mike", "Great. I don't drink much, but I love good food."],
+  ["Ana", "Then try the public market tomorrow. It opens at nine."],
+  ["Mike", "Does it get very crowded?"],
+  ["Ana", "It does at weekends. Tourists come from all over the world."],
+  ["Mike", "Where do you come from, by the way? Your accent is different."],
+  ["Ana", "I come from Brazil, but I've lived here for six years."]
+];
+const lado = q => q === "Mike" ? 'a' : 'b';
+const prox = (k, opcoes, certa, traducao) => ({
+  chat: D.slice(0, k).map(([quem, texto]) => ({ quem, texto, lado: lado(quem) })),
+  quemProximo: D[k][0], ladoProximo: lado(D[k][0]), opcoes, certa, completa: D[k][1], traducao
+});
+DysePratica.iniciar({
+  course: 'ativ-b2-black', aula: 2, num: 8, tipo: 'escolha',
+  instrucao: "Read the conversation and choose the next line",
+  itens: [
+    prox(1, ["Yes, I do. How can I help you?", "Yes, I am. How can I help you?", "Yes, I live. How can I help you?"], 0, "Sim, moro. Como posso te ajudar?"),
+    prox(2, ["Do this bus go downtown?", "Does this bus go downtown?", "Does this bus goes downtown?"], 1, "Este ônibus vai para o centro?"),
+    prox(3, ["No, it don't. You need the number 19. It stops right over there.", "No, it doesn't. You need the number 19. It stop right over there.", "No, it doesn't. You need the number 19. It stops right over there."], 2, "Não. Você precisa do 19. Ele para logo ali."),
+    prox(4, ["Thanks! And what time do the museums close?", "Thanks! And what time does the museums close?", "Thanks! And what time the museums close?"], 0, "Obrigado! E que horas os museus fecham?"),
+    prox(5, ["Most of them closes at five, but on Sundays they close at four.", "Most of them close at five, but on Sundays they close at four.", "Most of them close at five, but in Sundays they close at four."], 1, "A maioria fecha às cinco, mas aos domingos fecham às quatro."),
+    prox(6, ["OK. Where do people usually goes in the evening?", "OK. Where people usually go in the evening?", "OK. Where do people usually go in the evening?"], 2, "Certo. Aonde as pessoas costumam ir à noite?"),
+    prox(7, ["Locals usually go to Gastown. The bars and restaurants open until late.", "Locals usually goes to Gastown. The bars and restaurants open until late.", "Locals usually go to Gastown. The bars and restaurants opens until late."], 0, "Os moradores costumam ir a Gastown. Os bares e restaurantes ficam abertos até tarde."),
+    prox(8, ["Great. I doesn't drink much, but I love good food.", "Great. I don't drink much, but I love good food.", "Great. I don't drinks much, but I love good food."], 1, "Ótimo. Eu não bebo muito, mas adoro comida boa."),
+    prox(9, ["Then try the public market tomorrow. It open at nine.", "Then try the public market tomorrow. It opening at nine.", "Then try the public market tomorrow. It opens at nine."], 2, "Então experimente o mercado público amanhã. Ele abre às nove."),
+    prox(10, ["Does it get very crowded?", "Do it get very crowded?", "Does it gets very crowded?"], 0, "Ele fica muito cheio?"),
+    prox(11, ["It does at weekends. Tourists comes from all over the world.", "It does at weekends. Tourists come from all over the world.", "It do at weekends. Tourists come from all over the world."], 1, "Fica nos fins de semana. Vêm turistas do mundo todo."),
+    prox(12, ["Where do you comes from, by the way? Your accent is different.", "Where you come from, by the way? Your accent is different.", "Where do you come from, by the way? Your accent is different."], 2, "De onde você é, aliás? Seu sotaque é diferente."),
+    { instrucao: "Does Ana live in the city?", frase: "___", opcoes: ["Yes, she does.", "No, she doesn't.", "Yes, she is."], certa: 0, traducao: "Sim, ela mora." },
+    { instrucao: "Which bus goes downtown?", frase: "The number ___.", opcoes: ["9", "19", "90"], certa: 1, traducao: "O 19." },
+    { instrucao: "When do the museums close on Sundays?", frase: "At ___.", opcoes: ["five", "nine", "four"], certa: 2, traducao: "Às quatro." },
+    { instrucao: "Where do locals usually go in the evening?", frase: "To ___.", opcoes: ["Gastown", "the public market", "the museums"], certa: 0, traducao: "A Gastown." },
+    { instrucao: "What does Mike love?", frase: "Good ___.", opcoes: ["drinks", "food", "museums"], certa: 1, traducao: "Comida boa." },
+    { instrucao: "What time does the public market open?", frase: "At ___.", opcoes: ["eight", "four", "nine"], certa: 2, traducao: "Às nove." },
+    { instrucao: "When does the market get very crowded?", frase: "At ___.", opcoes: ["weekends", "night", "lunchtime"], certa: 0, traducao: "Nos fins de semana." },
+    { instrucao: "Where does Ana come from?", frase: "From ___.", opcoes: ["Canada", "Brazil", "Portugal"], certa: 1, traducao: "Do Brasil." }
+  ]
+});
+</script>
+</body>
+</html>

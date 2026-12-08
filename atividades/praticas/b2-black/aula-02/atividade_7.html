@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 BLACK · Aula 3 · The café opens at 8</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 BLACK · Class 03 · Escrita (Vancouver, Canada - Top Things To Do)
+   Alinhado ao Grammar Point: Present Simple do slide (exercícios 1 a 4: terceira pessoa,
+   negativas com don't/doesn't e perguntas com do/does). Conteúdo NOVO. A palavra extra nunca
+   forma outra frase certa. 20 questões. */
+const M = pt => 'Write the sentence in English: "' + pt + '"';
+DysePratica.iniciar({
+  course: 'ativ-b2-black', aula: 2, num: 7, tipo: 'montar',
+  instrucao: "Click the words and make the sentence (one word is extra)",
+  itens: [
+    { contexto: M("O café abre às 8 da manhã."), palavras: ["The", "café", "opens", "at", "8", "in", "the", "morning"], isca: ["open"], fim: ".", traducao: "O café abre às 8 da manhã." },
+    { contexto: M("Ela não fala inglês."), palavras: ["She", "doesn't", "speak", "English"], isca: ["don't"], fim: ".", traducao: "Ela não fala inglês." },
+    { contexto: M("De onde você vem?"), palavras: ["Where", "do", "you", "come", "from"], isca: ["does"], fim: "?", traducao: "De onde você vem?" },
+    { contexto: M("Ele trabalha em Vancouver?"), palavras: ["Does", "he", "work", "in", "Vancouver"], isca: ["works"], fim: "?", traducao: "Ele trabalha em Vancouver?" },
+    { contexto: M("Eu não vou ao centro com muita frequência."), palavras: ["I", "don't", "go", "downtown", "very", "often"], isca: ["doesn't"], fim: ".", traducao: "Eu não vou ao centro com muita frequência." },
+    { contexto: M("Os turistas normalmente fazem passeios guiados."), palavras: ["Tourists", "normally", "go", "on", "guided", "tours"], isca: ["goes"], fim: ".", traducao: "Os turistas normalmente fazem passeios guiados." },
+    { contexto: M("Que horas os bancos fecham aqui?"), palavras: ["What", "time", "do", "the", "banks", "close", "here"], isca: ["does"], fim: "?", traducao: "Que horas os bancos fecham aqui?" },
+    { contexto: M("Este ônibus vai para o centro?"), palavras: ["Does", "this", "bus", "go", "downtown"], isca: ["Do"], fim: "?", traducao: "Este ônibus vai para o centro?" },
+    { contexto: M("O festival acontece uma vez por ano."), palavras: ["The", "festival", "happens", "once", "a", "year"], isca: ["happen"], fim: ".", traducao: "O festival acontece uma vez por ano." },
+    { contexto: M("A cidade atrai muitos turistas no verão."), palavras: ["The", "city", "attracts", "a", "lot", "of", "tourists", "in", "summer"], isca: ["attract"], fim: ".", traducao: "A cidade atrai muitos turistas no verão." },
+    { contexto: M("Nós temos um carro, mas não o usamos muito."), palavras: ["We", "have", "a", "car,", "but", "we", "don't", "use", "it", "much"], isca: ["doesn't"], fim: ".", traducao: "Nós temos um carro, mas não o usamos muito." },
+    { contexto: M("Normalmente leva uma hora para eu chegar ao trabalho."), palavras: ["It", "usually", "takes", "me", "an", "hour", "to", "get", "to", "work"], isca: ["take"], fim: ".", traducao: "Normalmente leva uma hora para eu chegar ao trabalho." },
+    { contexto: M("O Julian não bebe café com muita frequência."), palavras: ["Julian", "doesn't", "drink", "coffee", "very", "often"], isca: ["drinks"], fim: ".", traducao: "O Julian não bebe café com muita frequência." },
+    { contexto: M("Os museus fecham às quatro aos domingos."), palavras: ["The", "museums", "close", "at", "four", "on", "Sundays"], isca: ["closes"], fim: ".", traducao: "Os museus fecham às quatro aos domingos." },
+    { contexto: M("As pessoas falam inglês e francês no Canadá."), palavras: ["People", "speak", "English", "and", "French", "in", "Canada"], isca: ["speaks"], fim: ".", traducao: "As pessoas falam inglês e francês no Canadá." },
+    { contexto: M("A Angela vem do Brasil?"), palavras: ["Does", "Angela", "come", "from", "Brazil"], isca: ["Do"], fim: "?", traducao: "A Angela vem do Brasil?" },
+    { contexto: M("O que os turistas geralmente fazem na sua cidade?"), palavras: ["What", "do", "tourists", "usually", "do", "in", "your", "city"], isca: ["does"], fim: "?", traducao: "O que os turistas geralmente fazem na sua cidade?" },
+    { contexto: M("A minha cidade não tem praia, mas tem muitos parques."), palavras: ["My", "city", "doesn't", "have", "a", "beach,", "but", "it", "has", "lots", "of", "parks"], isca: ["haves"], fim: ".", traducao: "A minha cidade não tem praia, mas tem muitos parques." },
+    { contexto: M("Os moradores sempre recomendam o mercado municipal."), palavras: ["Locals", "always", "recommend", "the", "municipal", "market"], isca: ["recommends"], fim: ".", traducao: "Os moradores sempre recomendam o mercado municipal." },
+    { contexto: M("O pôr do sol fica lindo da montanha."), palavras: ["The", "sunset", "looks", "beautiful", "from", "the", "mountain"], isca: ["look"], fim: ".", traducao: "O pôr do sol fica lindo da montanha." }
+  ]
+});
+</script>
+</body>
+</html>
