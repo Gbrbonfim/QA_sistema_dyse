@@ -18,8 +18,8 @@
         (com o link do slide); slide trocado/alterado atualiza a linha.
      2. Para cada turma ativa (não arquivada) que usa a matéria e tem
         professor: cria a cópia do slide NA CONTA DO PROFESSOR (pasta
-        "DYSE - <turma>"), compartilha só com os e-mails dos alunos da turma
-        (leitor) e grava o link em turma_aula_material. Um slide de duas aulas
+        "DYSE - <turma>"), libera "qualquer pessoa com o link pode ver" (como
+        sempre foi; por e-mail excluía quem não tem conta Google) e grava o link em turma_aula_material. Um slide de duas aulas
         vira UMA cópia ligada às duas.
      3. Slide pai alterado depois da cópia: turma que ainda NÃO teve a aula
         (ministrada_em vazio) ganha cópia nova (a antiga é renomeada e
@@ -189,8 +189,6 @@ async function sincronizarTurma(sb, opts, anota, mat, turma, aulasDrive){
   const { data: profs } = await sb.from('profiles').select('id, email, full_name').in('id', profIds);
   const prof = (profs || []).find(p => p.email);
   if(!prof){ anota('aviso', turma.name + ': professor sem e-mail cadastrado.'); return; }
-  const { data: alunos } = await sb.from('profiles').select('email').eq('turma_id', turma.id).eq('role', 'student');
-  const emailsAlunos = new Set((alunos || []).map(a => String(a.email || '').trim().toLowerCase()).filter(Boolean));
   const { data: tams } = await sb.from('turma_aula_material').select('*').eq('turma_id', turma.id).in('nivel_aula_id', aulasDrive.map(a => a.id).filter(id => !String(id).startsWith('novo-')));
   const porAula = {}; (tams || []).forEach(t => { porAula[t.nivel_aula_id] = t; });
 
@@ -226,11 +224,11 @@ async function sincronizarTurma(sb, opts, anota, mat, turma, aulasDrive){
         const nomeBase = (await drive(ADMIN_EMAIL, 'GET', '/files/' + arquivoId, null, { fields: 'name' })).name;
         const nova = await drive(prof.email, 'POST', '/files/' + arquivoId + '/copy', { name: nomeBase + ' - ' + turma.name, parents: [await pastaDaTurma()] }, { fields: 'id, webViewLink' });
         if(copia){
-          // A versão antiga fica guardada na pasta do professor, sem acesso de alunos.
+          // A versão antiga fica guardada na pasta do professor, sem o link aberto.
           try{
             await drive(prof.email, 'PATCH', '/files/' + copia.drive_copia_id, { name: nomeBase + ' - ' + turma.name + ' (versão antiga)' });
             const velhas = (await drive(prof.email, 'GET', '/files/' + copia.drive_copia_id + '/permissions', null, { fields: 'permissions(id, role, type)' })).permissions || [];
-            for(const p of velhas.filter(p => p.type === 'user' && p.role === 'reader')) await drive(prof.email, 'DELETE', '/files/' + copia.drive_copia_id + '/permissions/' + p.id);
+            for(const p of velhas.filter(p => (p.type === 'user' || p.type === 'anyone') && p.role === 'reader')) await drive(prof.email, 'DELETE', '/files/' + copia.drive_copia_id + '/permissions/' + p.id);
           }catch(e){}
         }
         copiaId = nova.id;
@@ -247,23 +245,16 @@ async function sincronizarTurma(sb, opts, anota, mat, turma, aulasDrive){
       anota('info', rotulo + ': slide pai mudou, mas a turma já teve a aula; cópia anotada mantida.');
     }
 
-    // Acesso: só os alunos atuais da turma (leitores) + o professor (dono).
+    // Acesso: "qualquer pessoa com o link pode ver", como o material sempre
+    // funcionou. Liberar por e-mail deixava de fora quem não tem conta Google
+    // (Hotmail, Outlook, iCloud...). O link só chega ao aluno pelo sistema.
     if(copiaId && !opts.dry){
-      const perms = (await drive(prof.email, 'GET', '/files/' + copiaId + '/permissions', null, { fields: 'permissions(id, emailAddress, role, type)' })).permissions || [];
-      const tem = new Set(perms.filter(p => p.type === 'user').map(p => String(p.emailAddress || '').toLowerCase()));
-      for(const email of emailsAlunos){
-        if(tem.has(email)) continue;
+      const perms = (await drive(prof.email, 'GET', '/files/' + copiaId + '/permissions', null, { fields: 'permissions(id, role, type)' })).permissions || [];
+      if(!perms.some(p => p.type === 'anyone' && p.role === 'reader')){
         try{
-          await drive(prof.email, 'POST', '/files/' + copiaId + '/permissions', { type: 'user', role: 'reader', emailAddress: email }, { sendNotificationEmail: 'false' });
-          anota('acesso', rotulo + ': acesso liberado para ' + email + '.');
-        }catch(e){ anota('erro', rotulo + ': não foi possível liberar para ' + email + ' (' + e.message + ').'); }
-      }
-      for(const p of perms){
-        const email = String(p.emailAddress || '').toLowerCase();
-        if(p.type === 'user' && p.role === 'reader' && !emailsAlunos.has(email)){
-          await drive(prof.email, 'DELETE', '/files/' + copiaId + '/permissions/' + p.id);
-          anota('acesso', rotulo + ': acesso removido de ' + email + ' (não está mais na turma).');
-        }
+          await drive(prof.email, 'POST', '/files/' + copiaId + '/permissions', { type: 'anyone', role: 'reader' });
+          anota('acesso', rotulo + ': link liberado (qualquer pessoa com o link pode ver).');
+        }catch(e){ anota('erro', rotulo + ': não foi possível liberar o link (' + e.message + ').'); }
       }
     }
   }
