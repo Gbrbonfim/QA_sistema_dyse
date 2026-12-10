@@ -667,6 +667,25 @@ details.manage-course-block .manage-course-body{padding:0 24px 20px;}
 .kpi-card{background:#fff; border-radius:var(--radius-md); padding:16px 18px; box-shadow:var(--shadow-card);}
 .kpi-value{font-family:var(--font-body); font-weight:700; color:var(--amaranth); font-size:1.4rem; line-height:1.1;}
 .kpi-label{font-size:.74rem; color:var(--seal-soft); opacity:.8; margin-top:4px; text-transform:uppercase; letter-spacing:.03em;}
+.fin-resumo{grid-column:1 / -1; padding:18px 20px;}
+.fin-resumo-title{font-size:.74rem; font-weight:700; color:var(--seal-soft); text-transform:uppercase; letter-spacing:.03em; opacity:.8; margin-bottom:6px;}
+.fin-resumo-row{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid #f0e3d2; color:var(--seal); font-size:.92rem;}
+.fin-resumo-val{font-weight:700; white-space:nowrap;}
+.fin-resumo-qtd{font-size:.78rem; opacity:.6; font-weight:400;}
+.fin-resumo-drop > summary{list-style:none; cursor:pointer;}
+.fin-resumo-drop > summary::-webkit-details-marker{display:none;}
+.fin-resumo-drop > summary .chevron{display:inline-block; transition:transform .2s; opacity:.6; margin-right:2px;}
+.fin-resumo-drop[open] > summary .chevron{transform:rotate(90deg);}
+.fin-resumo-drop.is-extra .fin-resumo-val{color:var(--ok);}
+.fin-resumo-drop.is-desconto .fin-resumo-val{color:var(--bad);}
+.fin-resumo-itens{background:var(--antique-soft); border-radius:12px; padding:4px 14px; margin:8px 0;}
+.fin-resumo-item{display:flex; justify-content:space-between; gap:12px; padding:10px 0; border-bottom:1px solid #ecdcc8; font-size:.86rem;}
+.fin-resumo-item:last-child{border-bottom:none;}
+.fin-resumo-item .t{font-weight:800; color:var(--seal);}
+.fin-resumo-item .d{margin-top:2px; overflow-wrap:anywhere;}
+.fin-resumo-item .s{font-size:.75rem; opacity:.6; margin-top:2px;}
+.fin-resumo-item .v{font-weight:800; white-space:nowrap;}
+.fin-resumo-total{border-bottom:2px solid var(--amaranth); font-weight:800; font-size:1.15rem; color:var(--amaranth);}
 .pill-count{display:inline-block; font-size:.72rem; font-weight:800; background:var(--antique-soft); color:var(--seal-soft); padding:2px 10px; border-radius:999px;}
 .pill-count.pill-ok{background:#eaf7ee; color:var(--ok);}
 .pill-count.pill-bad{background:#fbeceb; color:var(--bad);}
@@ -3177,25 +3196,66 @@ body.dyse-modal-open{overflow:hidden;}
       porModalidade[nome] = (porModalidade[nome] || 0) + 1;
     });
     const modalidadesTexto = Object.keys(porModalidade).map(n => n + ': ' + porModalidade[n]).join(' · ') || '-';
-    const descricaoTexto = (descontosMes || []).map(d =>
-      (DESCONTO_TIPO_LABELS_PROF[d.tipo] || d.tipo) + (d.descricao ? ' (' + d.descricao + ')' : '') + ': ' + formatMoney(Number(d.valor || 0))
-    ).join(' · ') || '-';
+
+    const totalPagoArred = Math.round((totalPagoMes || 0) * 100) / 100;
+    const faltaPagar = Math.max(0, Math.round((aPagar - totalPagoArred) * 100) / 100);
 
     const kpis = [
       ['Total de alunos', String(linhas.length)],
       ['Por modalidade', modalidadesTexto],
-      ['Total previsto', formatMoney(totalPrevisto)],
-      ['Extras', totalExtras > 0 ? '+ ' + formatMoney(totalExtras) : '-'],
-      ['Descontos', totalDescontos > 0 ? '− ' + formatMoney(totalDescontos) : '-'],
-      ['A pagar', formatMoney(aPagar)],
-      ['Total pago', totalPagoMes > 0 ? formatMoney(totalPagoMes) : '-'],
       ['Status', statusBadge(pagamento ? pagamento.status : 'pendente')],
       ['Data do pagamento', pagamento && pagamento.data_pagamento ? formatDateBR(pagamento.data_pagamento) : '-']
     ];
-    if(totalDescontos > 0) kpis.push(['Descrição dos descontos', descricaoTexto]);
-    document.getElementById('finProfKpis').innerHTML = kpis.map(([label,val]) =>
+    const cards = kpis.map(([label,val]) =>
       '<div class="kpi-card"><div class="kpi-value" style="font-size:1.05rem;">' + val + '</div><div class="kpi-label">' + label + '</div></div>'
-    ).join('');
+    );
+
+    // Lista suspensa (extras/descontos): toca na linha e abre o detalhe.
+    function vigenciaExtra(x){
+      const ini = String(x.mes_inicio || '').slice(0, 10);
+      const fim = x.mes_fim ? String(x.mes_fim).slice(0, 10) : null;
+      if(!ini) return '';
+      return fim === ini ? 'só em ' + formatMesLabel(ini) : 'desde ' + formatMesLabel(ini) + (fim ? ' até ' + formatMesLabel(fim) : ' · todo mês');
+    }
+    function linhaSuspensa(titulo, qtd, valorTxt, cls, itens){
+      if(!qtd){
+        return '<div class="fin-resumo-row"><span>' + titulo + '</span><span class="fin-resumo-val">-</span></div>';
+      }
+      return '<details class="fin-resumo-drop ' + cls + '">' +
+        '<summary class="fin-resumo-row"><span><span class="chevron">›</span> ' + titulo + ' <span class="fin-resumo-qtd">(' + qtd + ')</span></span><span class="fin-resumo-val">' + valorTxt + '</span></summary>' +
+        '<div class="fin-resumo-itens">' + itens + '</div>' +
+      '</details>';
+    }
+    const itemHtml = (titulo, desc, sub, valorTxt) =>
+      '<div class="fin-resumo-item"><div style="min-width:0;"><div class="t">' + titulo + '</div>' +
+      (desc ? '<div class="d">' + desc + '</div>' : '') + (sub ? '<div class="s">' + sub + '</div>' : '') +
+      '</div><div class="v">' + valorTxt + '</div></div>';
+
+    const itensExtras = (extrasMes || []).map(x => itemHtml(
+      escapeHtmlLocal(DYSE_EXTRA_TIPO_LABELS[x.tipo] || x.tipo || 'Extra'),
+      x.descricao ? escapeHtmlLocal(x.descricao) : '',
+      vigenciaExtra(x),
+      '+ ' + formatMoney(Number(x.valor || 0))
+    )).join('');
+    const itensDescontos = (descontosMes || []).map(d => itemHtml(
+      escapeHtmlLocal(DESCONTO_TIPO_LABELS_PROF[d.tipo] || d.tipo || 'Desconto'),
+      d.descricao ? escapeHtmlLocal(d.descricao) : '',
+      '',
+      '− ' + formatMoney(Number(d.valor || 0))
+    )).join('');
+
+    const resumo =
+      '<div class="kpi-card fin-resumo">' +
+        '<div class="fin-resumo-title">Resumo do mês</div>' +
+        '<div class="fin-resumo-row"><span>Alunos <span class="fin-resumo-qtd">(' + linhas.length + ' · valor proporcional às aulas do mês)</span></span><span class="fin-resumo-val">' + formatMoney(totalPrevisto) + '</span></div>' +
+        linhaSuspensa('+ Extras', (extrasMes || []).length, '+ ' + formatMoney(totalExtras), 'is-extra', itensExtras) +
+        linhaSuspensa('− Descontos', (descontosMes || []).length, '− ' + formatMoney(totalDescontos), 'is-desconto', itensDescontos) +
+        '<div class="fin-resumo-row fin-resumo-total"><span>Total do mês</span><span>' + formatMoney(aPagar) + '</span></div>' +
+        '<div class="fin-resumo-row"><span>Já pago</span><span class="fin-resumo-val">' + (totalPagoArred > 0 ? formatMoney(totalPagoArred) : '-') + '</span></div>' +
+        '<div class="fin-resumo-row"><span>Falta pagar</span><span class="fin-resumo-val">' + formatMoney(faltaPagar) + '</span></div>' +
+      '</div>';
+
+    document.getElementById('finProfKpis').innerHTML = cards.slice(0, 2).join('') + resumo + cards.slice(2).join('');
   }
 
   function renderFinanceiroTabela(linhas, isPrevisao, extrasMes){
