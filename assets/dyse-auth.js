@@ -1533,6 +1533,14 @@ function dyseSituacaoGeraMensalidade(situacao){
   return situacao === 'ativo' || situacao === 'pausado';
 }
 
+/* Período "vazio" (data_fim antes de data_inicio): sobra de troca feita no
+   mesmo dia em que o período começou. Não cobre dia nenhum, então nunca
+   entra em cálculo de mensalidade (senão vira um 2º período no mês e cai
+   no rateio de troca de professor). */
+function dysePeriodoVazio(h){
+  return !!(h && h.data_fim && h.data_fim < h.data_inicio);
+}
+
 /* Cria/edita o vínculo financeiro do aluno. Trocar professor, modalidade OU
    situação fecha o período aberto atual (data_fim = ontem) e abre um novo a
    partir de hoje — preserva o histórico (ex: um aluno cancelado e depois
@@ -1590,6 +1598,27 @@ async function dyseSetAlunoFinanceiro(alunoId, campos){
   }
 
   if(aberto && !abreNovoPeriodo){
+    /* Mudar a data de início do período aberto para trás (ex.: troca de
+       professor lançada com atraso, início corrigido para 18/11) não pode
+       deixar o período anterior "por cima" dele: ajusta o fim do anterior
+       para o dia antes do novo início. Se o novo início for antes até do
+       começo do anterior, recusa (o anterior ficaria invertido). */
+    const novoInicio = campos.data_inicio || aberto.data_inicio;
+    if(novoInicio !== aberto.data_inicio){
+      const sobrepostos = historico.filter(h => h.id !== aberto.id && !dysePeriodoVazio(h) && h.data_fim && h.data_fim >= novoInicio);
+      for(const h of sobrepostos){
+        if(novoInicio <= h.data_inicio){
+          return { error: { message: 'A data de início (' + novoInicio.split('-').reverse().join('/') + ') não pode ser antes do começo do período anterior (' + h.data_inicio.split('-').reverse().join('/') + ').' } };
+        }
+      }
+      for(const h of sobrepostos){
+        const { error: fixError } = await sb
+          .from('aluno_financeiro_historico')
+          .update({ data_fim: diaAnterior(novoInicio) })
+          .eq('id', h.id);
+        if(fixError) return { error: fixError };
+      }
+    }
     const { error } = await sb
       .from('aluno_financeiro_historico')
       .update({
@@ -1609,10 +1638,29 @@ async function dyseSetAlunoFinanceiro(alunoId, campos){
     return { error };
   }
 
+  /* Início do período novo. Regra: períodos NUNCA se sobrepõem — o novo
+     começa exatamente no dia seguinte ao fim do anterior.
+     - cancelado/encerrado com data: começa na data de cancelamento;
+     - troca com data informada DEPOIS do início do período aberto (ex.:
+       troca de professor desde 18/11): começa nessa data;
+     - qualquer outro caso (pausar, reativar, data do formulário igual ou
+       anterior ao início do período aberto, como o 01/08 que vinha
+       preenchido): começa hoje.
+     Antes, o período novo herdava a data do formulário (ex.: 01/08) e o
+     anterior fechava "ontem" — os dois cobriam os mesmos meses e o
+     professor recebia o mês cheio (caso Julia Mara, dez/2026). */
+  let inicioNovo = campos.data_inicio || dyseHoje();
   if(aberto && abreNovoPeriodo){
+    if(dataCancelamento && !jaEstavaFora) inicioNovo = dataCancelamento;
+    else if(!(campos.data_inicio && campos.data_inicio > aberto.data_inicio)) inicioNovo = dyseHoje();
+    if(inicioNovo <= aberto.data_inicio){
+      // Troca no mesmo dia em que o período aberto começou: ele vira um
+      // período vazio (fim = véspera do início), ignorado nos cálculos.
+      inicioNovo = aberto.data_inicio;
+    }
     const { error: closeError } = await sb
       .from('aluno_financeiro_historico')
-      .update({ data_fim: diaAnterior((dataCancelamento && !jaEstavaFora) ? dataCancelamento : dyseHoje()) })
+      .update({ data_fim: diaAnterior(inicioNovo) })
       .eq('id', aberto.id);
     if(closeError) return { error: closeError };
   }
@@ -1626,7 +1674,7 @@ async function dyseSetAlunoFinanceiro(alunoId, campos){
       valor_mensal_aluno: campos.valor_mensal_aluno,
       valor_professor_customizado: campos.valor_professor_customizado ?? null,
       situacao: campos.situacao || 'ativo',
-      data_inicio: campos.data_inicio || dyseHoje(),
+      data_inicio: inicioNovo,
       quantidade_parcelas: campos.quantidade_parcelas ?? null,
       observacao: campos.observacao || null,
       contrato_inicio: campos.contrato_inicio || null,
@@ -2102,6 +2150,7 @@ async function dyseGerarMensalidadesDoMes(mes){
   historico.forEach(h => {
     if(h.data_inicio > fimDoMesStr) return;
     if(h.data_fim && h.data_fim < mes) return;
+    if(dysePeriodoVazio(h)) return; // período sem nenhum dia (troca no mesmo dia)
     if(!dyseSituacaoGeraMensalidade(h.situacao)) return; // cancelado/encerrado param; pausado continua
     const ultimoMesPago = dyseUltimoMesPago(h);
     if(ultimoMesPago && mes > ultimoMesPago) return; // fora das parcelas contratadas
@@ -2623,6 +2672,7 @@ async function dysePreverFinanceiroProfessorMeses(mesInicial, qtdMeses){
       if(!dyseSituacaoGeraMensalidade(h.situacao)) return;
       if(h.data_inicio > fimDoMesStr) return;
       if(h.data_fim && h.data_fim < mes) return;
+      if(dysePeriodoVazio(h)) return;
       const ultimoMesPago = dyseUltimoMesPago(h);
       if(ultimoMesPago && mes > ultimoMesPago) return;
       const atual = porAluno[h.aluno_id];
@@ -2733,6 +2783,7 @@ async function dyseListMinhaPrevisaoHistoricoFinanceiro(){
     meusPeriodos.forEach(h => {
       if(h.data_inicio > fimDoMesStr) return;
       if(h.data_fim && h.data_fim < mes) return;
+      if(dysePeriodoVazio(h)) return;
       const ultimoMesPago = dyseUltimoMesPago(h);
       if(ultimoMesPago && mes > ultimoMesPago) return;
       const atual = porAluno[h.aluno_id];
