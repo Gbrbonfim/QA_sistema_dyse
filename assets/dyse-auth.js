@@ -1587,6 +1587,16 @@ async function dyseSetAlunoFinanceiro(alunoId, campos){
       return { error: { message: 'A data de cancelamento não pode ser antes do início do vínculo (' + periodoQueFecha.data_inicio.split('-').reverse().join('/') + ').' } };
     }
     if(jaEstavaFora && periodoQueFecha && periodoQueFecha.data_fim !== diaAnterior(dataCancelamento)){
+      // Data de cancelamento movida para DEPOIS: primeiro empurra o início do
+      // período cancelado, senão o anterior estendido ficaria por cima dele
+      // (o banco recusa períodos sobrepostos).
+      if(aberto.data_inicio < dataCancelamento){
+        const { error: movError } = await sb
+          .from('aluno_financeiro_historico')
+          .update({ data_inicio: dataCancelamento })
+          .eq('id', aberto.id);
+        if(movError) return { error: movError };
+      }
       const { error: fixError } = await sb
         .from('aluno_financeiro_historico')
         .update({ data_fim: diaAnterior(dataCancelamento) })

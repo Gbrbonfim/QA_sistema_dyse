@@ -2706,6 +2706,7 @@ as $$
 declare
   aberto public.aluno_financeiro_historico%rowtype;
   novo_id bigint;
+  v_inicio date;
   nome text;
 begin
   select * into aberto
@@ -2717,8 +2718,11 @@ begin
   if not found then return; end if;            -- sem vínculo financeiro aberto
   if aberto.situacao = 'pausado' then return; end if;  -- já pausado
 
+  -- período novo começa hoje (ou no início do aberto, se ele ainda não
+  -- começou); o aberto termina na véspera — nunca se sobrepõem.
+  v_inicio := greatest(current_date, aberto.data_inicio);
   update public.aluno_financeiro_historico
-    set data_fim = current_date - 1
+    set data_fim = v_inicio - 1
     where id = aberto.id;
 
   insert into public.aluno_financeiro_historico
@@ -2727,7 +2731,7 @@ begin
      pausa_automatica, criado_por)
   values
     (aberto.aluno_id, aberto.professor_id, aberto.modalidade_id, aberto.valor_mensal_aluno,
-     aberto.valor_professor_customizado, 'pausado', current_date, aberto.quantidade_parcelas,
+     aberto.valor_professor_customizado, 'pausado', v_inicio, aberto.quantidade_parcelas,
      aberto.observacao, aberto.contrato_inicio, aberto.contrato_fim, true, null)
   returning id into novo_id;
 
@@ -2752,6 +2756,7 @@ as $$
 declare
   aberto public.aluno_financeiro_historico%rowtype;
   novo_id bigint;
+  v_inicio date;
   nome text;
 begin
   select * into aberto
@@ -2763,8 +2768,11 @@ begin
   if not found then return; end if;
   if aberto.situacao <> 'pausado' or aberto.pausa_automatica is not true then return; end if;
 
+  -- período novo começa hoje (ou no início do aberto, se ele ainda não
+  -- começou); o aberto termina na véspera — nunca se sobrepõem.
+  v_inicio := greatest(current_date, aberto.data_inicio);
   update public.aluno_financeiro_historico
-    set data_fim = current_date - 1
+    set data_fim = v_inicio - 1
     where id = aberto.id;
 
   insert into public.aluno_financeiro_historico
@@ -2773,7 +2781,7 @@ begin
      pausa_automatica, criado_por)
   values
     (aberto.aluno_id, aberto.professor_id, aberto.modalidade_id, aberto.valor_mensal_aluno,
-     aberto.valor_professor_customizado, 'ativo', current_date, aberto.quantidade_parcelas,
+     aberto.valor_professor_customizado, 'ativo', v_inicio, aberto.quantidade_parcelas,
      aberto.observacao, aberto.contrato_inicio, aberto.contrato_fim, false, null)
   returning id into novo_id;
 
@@ -5655,3 +5663,24 @@ create policy turma_gravacoes_admin_select on public.turma_gravacoes for select 
 --       timeout_milliseconds := 60000
 --     ) $$);
 --   Google: escopo https://www.googleapis.com/auth/gmail.send na delegação.
+
+
+-- ============================================================
+-- 60) Histórico financeiro: períodos NUNCA se sobrepõem (dez/2026)
+--     Período "vazio" (data_fim = véspera de data_inicio) é permitido:
+--     sobra de uma troca feita no mesmo dia em que o período começou.
+-- ============================================================
+create extension if not exists btree_gist;
+alter table public.aluno_financeiro_historico
+  drop constraint if exists aluno_fin_hist_fim_valido;
+alter table public.aluno_financeiro_historico
+  add constraint aluno_fin_hist_fim_valido
+  check (data_fim is null or data_fim >= data_inicio - 1);
+alter table public.aluno_financeiro_historico
+  drop constraint if exists aluno_fin_hist_sem_sobreposicao;
+alter table public.aluno_financeiro_historico
+  add constraint aluno_fin_hist_sem_sobreposicao
+  exclude using gist (
+    aluno_id with =,
+    daterange(data_inicio, coalesce(data_fim + 1, 'infinity'::date), '[)') with &&
+  );
