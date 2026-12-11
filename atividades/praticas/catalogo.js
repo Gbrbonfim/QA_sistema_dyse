@@ -446,6 +446,23 @@ window.DYSE_PRATICAS = {
           { num: 4, titulo: 'Talk about you', tipo: 'Escute e grave', treina: 'Fala · Revisão', minutos: '12 - 15', questoes: 20, microfone: true },
           { num: 5, titulo: 'All the tenses', tipo: 'Make a Choice', treina: 'Gramática', minutos: '10 - 12', questoes: 24 }
         ]
+      },
+      {
+        aula: 44,
+        titulo: 'Class 44 · Final Review',
+        // Revisão final do nível: os 35 "Talking Points" do slide (Tick the things you can do).
+        atividades: [
+          { num: 1, titulo: 'What is it about?', tipo: 'Escute e escolha', treina: 'Escuta · Revisão de vocabulário', minutos: '10 - 12', questoes: 24 },
+          { num: 2, titulo: 'Spell it, price it, time it', tipo: 'Escute e escolha', treina: 'Escuta · Soletrar, preços, horas e datas', minutos: '10 - 12', questoes: 24 },
+          { num: 3, titulo: 'All about me', tipo: 'Monte a frase', treina: 'Escrita · Revisão 1', minutos: '10 - 12', questoes: 20 },
+          { num: 4, titulo: 'Then, now and next', tipo: 'Monte a frase', treina: 'Escrita · Revisão 2', minutos: '10 - 12', questoes: 20 },
+          { num: 5, titulo: 'Nice to meet you, Daniel', tipo: 'Qual é a próxima fala?', treina: 'Leitura · Diálogo', minutos: '10 - 12', questoes: 20 },
+          { num: 6, titulo: 'At the café', tipo: 'Qual é a próxima fala?', treina: 'Leitura · Diálogo', minutos: '10 - 12', questoes: 20 },
+          { num: 7, titulo: 'I can talk about me', tipo: 'Escute e grave', treina: 'Fala · Revisão 1', minutos: '12 - 15', questoes: 20, microfone: true },
+          { num: 8, titulo: 'I can talk about my life', tipo: 'Escute e grave', treina: 'Fala · Revisão 2', minutos: '12 - 15', questoes: 20, microfone: true },
+          { num: 9, titulo: 'A1 grammar check 1', tipo: 'Make a Choice', treina: 'Gramática · Revisão 1', minutos: '10 - 12', questoes: 24 },
+          { num: 10, titulo: 'A1 grammar check 2', tipo: 'Make a Choice', treina: 'Gramática · Revisão 2', minutos: '10 - 12', questoes: 24 }
+        ]
       }
     ]
   },

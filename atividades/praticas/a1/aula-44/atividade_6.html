@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · A1 · Aula 44 · At the café</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* Class 44 · Leitura (revisão final do nível)
+   Alinhado ao slide "Class 44: Final Review" — Talking Points 19 a 35: pedir comida, bebida e um
+   café, o que está vestindo, o clima, o que fez ontem, as últimas férias, o último aniversário e o
+   que vai fazer amanhã à tarde. Conteúdo NOVO: o Rafa e a Júlia se encontram num café. 20
+   questões: 12 de "próxima fala" + 8 de compreensão. */
+const D = [
+  ['Waiter', 'Good afternoon! What would you like?'],
+  ['Rafa', "I'd like a cappuccino and a cheese sandwich, please."],
+  ['Júlia', 'Can I have a lemonade and a piece of chocolate cake?'],
+  ['Waiter', 'Sure. Anything else?'],
+  ['Rafa', "No, thanks. That's all."],
+  ['Júlia', "It's cold today! I'm wearing two sweaters."],
+  ['Rafa', "Yes, it's cold and windy. So, what did you do yesterday?"],
+  ['Júlia', 'I stayed at home and watched a series. And you?'],
+  ['Rafa', 'I went to my nephew\'s birthday party. He was ten!'],
+  ['Júlia', 'Nice! Did you give him a present?'],
+  ['Rafa', 'Yes, I gave him a football. Where did you go on your last vacation?'],
+  ['Júlia', 'I went to Bahia with my cousins. We swam every day.'],
+  ['Rafa', 'Lucky you! What are you doing tomorrow afternoon?'],
+  ['Júlia', "I'm going to the dentist at three. And you?"],
+  ['Rafa', "I'm playing tennis with my brother."]
+];
+const lado = q => q === 'Rafa' ? 'b' : 'a';
+const prox = (k, opcoes, certa, traducao) => ({
+  chat: D.slice(0, k).map(([quem, texto]) => ({ quem, texto, lado: lado(quem) })),
+  quemProximo: D[k][0], ladoProximo: lado(D[k][0]), opcoes, certa, completa: D[k][1], traducao
+});
+DysePratica.iniciar({
+  course: 'ativ-a1', aula: 44, num: 6, tipo: 'escolha',
+  instrucao: 'Read the conversation and choose the next line',
+  itens: [
+    prox(1, ["I'd like a cappuccino and a cheese sandwich, please.", "I like a cappuccino and a cheese sandwich, please.", "I'd like a cappuccino and an cheese sandwich, please."], 0, 'Eu queria um cappuccino e um sanduíche de queijo, por favor.'),
+    prox(2, ['Can I having a lemonade and a piece of chocolate cake?', 'Can I have a lemonade and a piece of chocolate cake?', 'Do I can have a lemonade and a piece of chocolate cake?'], 1, 'Posso pedir uma limonada e um pedaço de bolo de chocolate?'),
+    prox(4, ["No, thanks. That's everything nothing.", "No, thank. That all.", "No, thanks. That's all."], 2, 'Não, obrigado. É só isso.'),
+    prox(5, ["It's cold today! I'm wearing two sweaters.", "It's cold today! I wearing two sweaters.", "Is cold today! I'm wear two sweaters."], 0, 'Está frio hoje! Estou com dois suéteres.'),
+    prox(6, ["Yes, it's cold and windy. So, what do you did yesterday?", "Yes, it's cold and windy. So, what did you do yesterday?", "Yes, it cold and windy. So, what were you do yesterday?"], 1, 'Sim, está frio e ventando. E aí, o que você fez ontem?'),
+    prox(7, ['I stay at home and watch a series yesterday. And you?', 'I stayed at home and watch a series. And you?', 'I stayed at home and watched a series. And you?'], 2, 'Fiquei em casa e assisti a uma série. E você?'),
+    prox(8, ["I went to my nephew's birthday party. He was ten!", "I go to my nephew's birthday party. He were ten!", "I goed to my nephew birthday party. He was ten!"], 0, 'Fui à festa de aniversário do meu sobrinho. Ele fez dez anos!'),
+    prox(9, ['Nice! Did you gave him a present?', 'Nice! Did you give him a present?', 'Nice! Were you give him a present?'], 1, 'Legal! Você deu um presente para ele?'),
+    prox(10, ['Yes, I give he a football. Where did you went on your last vacation?', 'Yes, I gived him a football. Where you go on your last vacation?', 'Yes, I gave him a football. Where did you go on your last vacation?'], 2, 'Sim, dei uma bola. Para onde você foi nas suas últimas férias?'),
+    prox(11, ['I went to Bahia with my cousins. We swam every day.', 'I went to Bahia with my cousins. We swimmed every day.', 'I go to Bahia with my cousins last year. We swim every day.'], 0, 'Fui para a Bahia com os meus primos. Nadamos todos os dias.'),
+    prox(12, ['Lucky you! What do you doing tomorrow afternoon?', 'Lucky you! What are you doing tomorrow afternoon?', 'Lucky you! What did you do tomorrow afternoon?'], 1, 'Que sorte! O que você vai fazer amanhã à tarde?'),
+    prox(14, ["I play tennis with my brother yesterday.", "I'm play tennis with my brother.", "I'm playing tennis with my brother."], 2, 'Vou jogar tênis com o meu irmão.'),
+    { instrucao: 'What does Rafa order?', frase: 'A cappuccino and a ___ sandwich.', opcoes: ['cheese', 'chicken', 'tuna'], certa: 0, traducao: 'Um cappuccino e um sanduíche de queijo.' },
+    { instrucao: 'What does Júlia drink?', frase: 'A ___.', opcoes: ['coffee', 'lemonade', 'tea'], certa: 1, traducao: 'Uma limonada.' },
+    { instrucao: "What's the weather like?", frase: "It's cold and ___.", opcoes: ['sunny', 'rainy', 'windy'], certa: 2, traducao: 'Está frio e ventando.' },
+    { instrucao: 'What did Júlia do yesterday?', frase: 'She watched a ___.', opcoes: ['series', 'game', 'concert'], certa: 0, traducao: 'Ela assistiu a uma série.' },
+    { instrucao: "How old was Rafa's nephew?", frase: 'He was ___.', opcoes: ['eight', 'ten', 'twelve'], certa: 1, traducao: 'Ele fez dez anos.' },
+    { instrucao: 'What present did Rafa give?', frase: 'A ___.', opcoes: ['book', 'video game', 'football'], certa: 2, traducao: 'Uma bola de futebol.' },
+    { instrucao: 'Where did Júlia go on her last vacation?', frase: 'To ___.', opcoes: ['Bahia', 'Rio', 'Paraná'], certa: 0, traducao: 'Para a Bahia.' },
+    { instrucao: 'What is Júlia doing tomorrow afternoon?', frase: "She's going to the ___.", opcoes: ['gym', 'dentist', 'bank'], certa: 1, traducao: 'Ela vai ao dentista.' }
+  ]
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · A1 · Aula 44 · What is it about?</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* Class 44 · Escuta (revisão final do nível)
+   Alinhado ao slide "Class 44: Final Review" — Talking Points 1 a 35 (Tick the things you can do):
+   nacionalidade, família, café da manhã, horas, profissões, clima, roupas, partes da casa.
+   Conteúdo NOVO. 24 questões: o aluno ouve uma frase e diz de qual assunto ela fala. */
+const IC = {
+  'nationality': 'flag', 'family': 'family_restroom', 'breakfast': 'breakfast_dining', 'the time': 'schedule',
+  'jobs': 'work', 'the weather': 'partly_cloudy_day', 'clothes': 'checkroom', 'the house': 'home'
+};
+const A = ['nationality', 'family', 'breakfast', 'the time'];
+const B = ['jobs', 'the weather', 'clothes', 'the house'];
+const q = (set, audioTexto, certa) => ({ audioTexto, opcoes: set.map(c => ({ label: c, icon: IC[c] })), certa });
+DysePratica.iniciar({
+  course: 'ativ-a1', aula: 44, num: 1, tipo: 'imagem',
+  instrucao: 'Listen: what is the sentence about?',
+  itens: [
+    q(A, "Lucas is from Argentina. He's Argentinian.", 0),
+    q(A, 'My aunt has two sons. They are my cousins.', 1),
+    q(A, 'I usually have toast and orange juice in the morning.', 2),
+    q(A, "It's twenty past three.", 3),
+    q(A, "Are you Canadian? No, I'm not. I'm American.", 0),
+    q(A, "My grandmother is seventy and she's very funny.", 1),
+    q(A, "I don't eat eggs for breakfast. I have fruit and coffee.", 2),
+    q(A, "Excuse me, what time is it? It's half past nine.", 3),
+    q(A, 'Where is she from? She is from Japan.', 0),
+    q(A, "This is my brother's wife, Paula.", 1),
+    q(A, 'I have cereal with milk before school.', 2),
+    q(A, "It's a quarter to eight. We're late!", 3),
+    q(B, "My mother is a nurse. She works in a hospital.", 0),
+    q(B, "It's cold and rainy today. Take an umbrella!", 1),
+    q(B, "I'm wearing jeans and a blue T-shirt today.", 2),
+    q(B, 'There are two bedrooms and a big kitchen.', 3),
+    q(B, 'He is a chef in an Italian restaurant.', 0),
+    q(B, "It's sunny and hot. Let's go to the beach!", 1),
+    q(B, 'She always wears a black jacket and white sneakers.', 2),
+    q(B, 'The bathroom is next to the living room.', 3),
+    q(B, 'What do you do? I\'m a teacher.', 0),
+    q(B, "It's windy and cloudy this morning.", 1),
+    q(B, 'I need a new dress and a pair of shoes.', 2),
+    q(B, "There's a small garden behind our house.", 3)
+  ]
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · A1 · Aula 44 · All about me</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* Class 44 · Escrita (revisão final do nível)
+   Alinhado ao slide "Class 44: Final Review" — Talking Points 1 a 18: nome e origem,
+   nacionalidade, perguntar de onde a pessoa é, frases com o verbo be (+, -, ?), o que tem na
+   bolsa, comida/cor favorita, família, três adjetivos, café da manhã, dia típico, horas, algo que
+   você às vezes faz, profissões, hobby, instrução, pessoa famosa. Conteúdo NOVO. O contexto traz a
+   frase em português; a isca é a forma errada. 20 questões. */
+const M = pt => 'Write it in English: "' + pt + '"';
+DysePratica.iniciar({
+  course: 'ativ-a1', aula: 44, num: 3, tipo: 'montar',
+  instrucao: 'Click the words and make the sentence (one word is extra)',
+  itens: [
+    { contexto: M('Meu nome é Carla e eu sou de Recife.'), palavras: ['My', 'name', 'is', 'Carla', 'and', "I'm", 'from', 'Recife'], isca: ['are'], fim: '.', traducao: 'Meu nome é Carla e eu sou de Recife.' },
+    { contexto: M('O Pedro é português e a Yuki é japonesa.'), palavras: ['Pedro', 'is', 'Portuguese', 'and', 'Yuki', 'is', 'Japanese'], isca: ['Japan'], fim: '.', traducao: 'O Pedro é português e a Yuki é japonesa.' },
+    { contexto: M('De onde você é?'), palavras: ['Where', 'are', 'you', 'from'], isca: ['do'], fim: '?', traducao: 'De onde você é?' },
+    { contexto: M('Nós não somos irmãos.'), palavras: ['We', "aren't", 'brothers'], isca: ["isn't"], fim: '.', traducao: 'Nós não somos irmãos.' },
+    { contexto: M('A sua professora é brasileira?'), palavras: ['Is', 'your', 'teacher', 'Brazilian'], isca: ['Does'], fim: '?', traducao: 'A sua professora é brasileira?' },
+    { contexto: M('Na minha bolsa tem um celular e uma garrafa de água.'), palavras: ['In', 'my', 'bag,', 'there', 'is', 'a', 'phone', 'and', 'a', 'water', 'bottle'], isca: ['an'], fim: '.', traducao: 'Na minha bolsa tem um celular e uma garrafa de água.' },
+    { contexto: M('A minha cor favorita é verde.'), palavras: ['My', 'favorite', 'color', 'is', 'green'], isca: ['are'], fim: '.', traducao: 'A minha cor favorita é verde.' },
+    { contexto: M('O marido da minha irmã é médico.'), palavras: ['My', "sister's", 'husband', 'is', 'a', 'doctor'], isca: ['sisters'], fim: '.', traducao: 'O marido da minha irmã é médico.' },
+    { contexto: M('O meu cachorro é pequeno, branco e muito simpático.'), palavras: ['My', 'dog', 'is', 'small,', 'white', 'and', 'very', 'friendly'], isca: ['has'], fim: '.', traducao: 'O meu cachorro é pequeno, branco e muito simpático.' },
+    { contexto: M('Eu tomo café com leite no café da manhã.'), palavras: ['I', 'have', 'coffee', 'with', 'milk', 'for', 'breakfast'], isca: ['has'], fim: '.', traducao: 'Eu tomo café com leite no café da manhã.' },
+    { contexto: M('Ela começa a trabalhar às oito e meia.'), palavras: ['She', 'starts', 'work', 'at', 'half', 'past', 'eight'], isca: ['start'], fim: '.', traducao: 'Ela começa a trabalhar às oito e meia.' },
+    { contexto: M('Eu nunca almoço em casa.'), palavras: ['I', 'never', 'have', 'lunch', 'at', 'home'], isca: ['am'], fim: '.', traducao: 'Eu nunca almoço em casa.' },
+    { contexto: M('São dez e quinze.'), palavras: ["It's", 'a', 'quarter', 'past', 'ten'], isca: ['to'], fim: '.', traducao: 'São dez e quinze.' },
+    { contexto: M('Eu às vezes jogo videogame à noite.'), palavras: ['I', 'sometimes', 'play', 'video', 'games', 'at', 'night'], isca: ['plays'], fim: '.', traducao: 'Eu às vezes jogo videogame à noite.' },
+    { contexto: M('O meu pai é engenheiro.'), palavras: ['My', 'father', 'is', 'an', 'engineer'], isca: ['a'], fim: '.', traducao: 'O meu pai é engenheiro.' },
+    { contexto: M('O que você faz? Eu sou vendedor.'), palavras: ['What', 'do', 'you', 'do?', "I'm", 'a', 'salesman'], isca: ['does'], fim: '.', traducao: 'O que você faz? Eu sou vendedor.' },
+    { contexto: M('Eu adoro cozinhar nos fins de semana.'), palavras: ['I', 'love', 'cooking', 'at', 'the', 'weekend'], isca: ['loves'], fim: '.', traducao: 'Eu adoro cozinhar nos fins de semana.' },
+    { contexto: M('Abra o seu livro e leia o texto.'), palavras: ['Open', 'your', 'book', 'and', 'read', 'the', 'text'], isca: ['opens'], fim: '.', traducao: 'Abra o seu livro e leia o texto.' },
+    { contexto: M('Não fale português na aula!'), palavras: ["Don't", 'speak', 'Portuguese', 'in', 'class'], isca: ['Not'], fim: '!', traducao: 'Não fale português na aula!' },
+    { contexto: M('Eu gosto da Anitta porque ela é muito talentosa.'), palavras: ['I', 'like', 'Anitta', 'because', "she's", 'very', 'talented'], isca: ['her'], fim: '.', traducao: 'Eu gosto da Anitta porque ela é muito talentosa.' }
+  ]
+});
+</script>
+</body>
+</html>
