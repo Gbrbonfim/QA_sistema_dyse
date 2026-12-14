@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 BLACK · Aula 4 · The taste test</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 BLACK · Class 04 · Leitura (The Grinch Stole My Fries!)
+   Alinhado ao vídeo do slide (taste test: Big Mac ou 10 nuggets, sachê de tempero no saco, bagunça, sabor forte, meias colecionáveis, conselho de usar metade). Diálogo novo: Chloe e Ryan.
+   Conteúdo NOVO, frases de nível B2. 20 questões. */
+const D = [
+  ["Chloe", "So, here it is: the Grinch Meal. Are you ready for the taste test?"],
+  ["Ryan", "Definitely. I went for the Big Mac. What about you?"],
+  ["Chloe", "I chose the ten nuggets. Now, let's open the seasoning packet."],
+  ["Ryan", "Wait! Should we put the fries in the paper bag first?"],
+  ["Chloe", "Yes. Then we add the seasoning and shake the bag."],
+  ["Ryan", "OK, I'm using the whole packet. Here goes!"],
+  ["Chloe", "Careful! You're going to make a mess."],
+  ["Ryan", "Too late. There's green powder all over my shirt."],
+  ["Chloe", "Ha ha! So, how do they taste?"],
+  ["Ryan", "Wow, that's pungent! The pickle flavour is way too strong."],
+  ["Chloe", "I only used half of the packet, and mine are actually pretty good."],
+  ["Ryan", "What about the nuggets? Do they taste different?"],
+  ["Chloe", "Not really. They're the same as the regular ones."],
+  ["Ryan", "And look, we got collectible Grinch socks!"],
+  ["Chloe", "My advice: use only half of the packet. Trust me."]
+];
+const lado = q => q === "Chloe" ? 'a' : 'b';
+const prox = (k, opcoes, certa, traducao) => ({
+  chat: D.slice(0, k).map(([quem, texto]) => ({ quem, texto, lado: lado(quem) })),
+  quemProximo: D[k][0], ladoProximo: lado(D[k][0]), opcoes, certa, completa: D[k][1], traducao
+});
+DysePratica.iniciar({
+  course: 'ativ-b2-black', aula: 4, num: 5, tipo: 'escolha',
+  instrucao: "Read the conversation and choose the next line",
+  itens: [
+    prox(1, ["Definitely. I went for the Big Mac. What about you?", "Definitely. I went to the Big Mac. What about you?", "Definitely. I've gone for the Big Mac yesterday. What about you?"], 0, "Com certeza. Eu escolhi o Big Mac. E você?"),
+    prox(2, ["I chose the ten nuggets. Now, let's opening the seasoning packet.", "I've chose the ten nuggets. Now, let's open the seasoning packet.", "I chose the ten nuggets. Now, let's open the seasoning packet."], 2, "Eu escolhi os dez nuggets. Agora, vamos abrir o sachê de tempero."),
+    prox(3, ["Wait! Should we putting the fries in the paper bag first?", "Wait! Should we put the fries in the paper bag first?", "Wait! Should we to put the fries in the paper bag first?"], 1, "Espera! Devemos colocar as batatas no saco de papel primeiro?"),
+    prox(4, ["Yes. Then we add the seasoning and shake the bag.", "Yes. Then we add the seasoning and shaking the bag.", "Yes. Then we adding the seasoning and shake the bag."], 0, "Sim. Depois a gente coloca o tempero e agita o saco."),
+    prox(5, ["OK, I'm using the all packet. Here goes!", "OK, I using the whole packet. Here goes!", "OK, I'm using the whole packet. Here goes!"], 2, "Ok, vou usar o sachê inteiro. Lá vai!"),
+    prox(6, ["Careful! You're going to do a mess.", "Careful! You're going to make a mess.", "Careful! You're going to making a mess."], 1, "Cuidado! Você vai fazer bagunça."),
+    prox(7, ["Too late. There's green powder all over my shirt.", "Too late. There's green powder all over of my shirt.", "Too late. There are green powder all over my shirt."], 0, "Tarde demais. Tem pó verde na minha camisa toda."),
+    prox(9, ["Wow, that's pungent! The pickle flavour is way too much strong.", "Wow, that's pungent! The pickle flavour is way strong too.", "Wow, that's pungent! The pickle flavour is way too strong."], 2, "Nossa, que forte! O sabor de picles está forte demais."),
+    prox(10, ["I only used half of the packet, and mine are actually pretty good.", "I only used half of the packet, and my are actually pretty good.", "I only use half of the packet yesterday, and mine are actually pretty good."], 0, "Eu usei só metade do sachê, e as minhas estão bem boas, na verdade."),
+    prox(12, ["Not really. They're the same than the regular ones.", "Not really. They're the same as the regular ones.", "Not really. They're the same like the regular ones."], 1, "Na verdade, não. São iguais aos normais."),
+    prox(13, ["And look, we got collectible Grinch socks!", "And look, we got collecting Grinch socks!", "And look, we got Grinch collectible socks of!"], 0, "E olha, ganhamos meias colecionáveis do Grinch!"),
+    prox(14, ["My advice: use only half of the packet. Trust on me.", "My advise: use only half of the packet. Trust me.", "My advice: use only half of the packet. Trust me."], 2, "Meu conselho: use só metade do sachê. Confie em mim."),
+    { instrucao: "What did Ryan choose as his main dish?", frase: "He chose ___.", opcoes: ["the Big Mac", "ten nuggets", "a chicken sandwich"], certa: 0, traducao: "Ele escolheu o Big Mac." },
+    { instrucao: "How do you prepare the special fries?", frase: "You put them in the bag, add the seasoning and ___ it.", opcoes: ["fry", "shake", "freeze"], certa: 1, traducao: "Você coloca no saco, adiciona o tempero e agita." },
+    { instrucao: "How much seasoning did Ryan use?", frase: "He used ___.", opcoes: ["none of it", "half of the packet", "the whole packet"], certa: 2, traducao: "Ele usou o sachê inteiro." },
+    { instrucao: "What happened to Ryan's shirt?", frase: "It got ___.", opcoes: ["seasoning on it", "wet", "lost"], certa: 0, traducao: "Ficou com tempero." },
+    { instrucao: "What did Ryan think of the flavour?", frase: "It was ___.", opcoes: ["too mild", "too strong", "too sweet"], certa: 1, traducao: "Estava forte demais." },
+    { instrucao: "Why does Chloe like her fries?", frase: "Because she used ___.", opcoes: ["more seasoning", "no seasoning", "only half of the packet"], certa: 2, traducao: "Porque ela usou só metade do sachê." },
+    { instrucao: "What does Chloe say about the nuggets?", frase: "They're ___.", opcoes: ["the same as regular nuggets", "bigger than usual", "a special flavour"], certa: 0, traducao: "São iguais aos nuggets normais." },
+    { instrucao: "What was the gift?", frase: "A pair of ___.", opcoes: ["Grinch toys", "collectible Grinch socks", "Christmas T-shirts"], certa: 1, traducao: "Um par de meias colecionáveis do Grinch." }
+  ]
+});
+</script>
+</body>
+</html>

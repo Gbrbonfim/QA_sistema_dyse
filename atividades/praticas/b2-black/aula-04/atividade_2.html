@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 BLACK · Aula 4 · USA, Brazil or both?</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 BLACK · Class 04 · Escuta (The Grinch Stole My Fries!)
+   Alinhado ao texto "Same Grinch, Different Flavours!" (USA / Brazil / Both) e às expressões de opinião do Functional Language (positive / negative opinions).
+   Conteúdo NOVO, frases de nível B2. 24 questões. */
+let n = 0;
+const q = (audioTexto, certa, iscas, icon) => {
+  const pos = n++ % 3;
+  const ns = iscas.slice(0, 2);
+  ns.splice(pos, 0, certa);
+  return { audioTexto, opcoes: ns.map(c => ({ label: c, icon })), certa: pos };
+};
+DysePratica.iniciar({
+  course: 'ativ-b2-black', aula: 4, num: 2, tipo: 'imagem',
+  instrucao: "Listen and choose the best answer",
+  itens: [
+    { instrucao: "Listen. Was it in the USA, in Brazil or in both countries?", ...q("Customers could collect a pair of Grinch socks.", "Both", ["USA", "Brazil"], "public") },
+    { instrucao: "Listen. Was it in the USA, in Brazil or in both countries?", ...q("The fries came with a special pickle seasoning.", "USA", ["Brazil", "Both"], "public") },
+    { instrucao: "Listen. Was it in the USA, in Brazil or in both countries?", ...q("The menu featured a green mayonnaise.", "Brazil", ["USA", "Both"], "public") },
+    { instrucao: "Listen. Was it in the USA, in Brazil or in both countries?", ...q("There was a version of the Big Mac with bacon and tomato.", "Brazil", ["USA", "Both"], "public") },
+    { instrucao: "Listen. Was it in the USA, in Brazil or in both countries?", ...q("Customers could have ten chicken McNuggets as their main dish.", "USA", ["Brazil", "Both"], "public") },
+    { instrucao: "Listen. Was it in the USA, in Brazil or in both countries?", ...q("Children could collect plush toys of the Grinch and his dog, Max.", "Brazil", ["USA", "Both"], "public") },
+    { instrucao: "Listen. Was it in the USA, in Brazil or in both countries?", ...q("Customers shook their fries in a paper bag.", "USA", ["Brazil", "Both"], "public") },
+    { instrucao: "Listen. Was it in the USA, in Brazil or in both countries?", ...q("The campaign offered two pistachio desserts.", "Brazil", ["USA", "Both"], "public") },
+    { instrucao: "Listen. Was it in the USA, in Brazil or in both countries?", ...q("The campaign used the Grinch to sell limited-edition products.", "Both", ["USA", "Brazil"], "public") },
+    { instrucao: "Listen. Was it in the USA, in Brazil or in both countries?", ...q("There was a special green apple soft drink.", "Brazil", ["USA", "Both"], "public") },
+    { instrucao: "Listen. Was it in the USA, in Brazil or in both countries?", ...q("The Grinch Meal was launched in December 2025.", "USA", ["Brazil", "Both"], "public") },
+    { instrucao: "Listen. Was it in the USA, in Brazil or in both countries?", ...q("The Grinch menu arrived one year later, in December 2026.", "Brazil", ["USA", "Both"], "public") },
+    { instrucao: "Listen. Was it in the USA, in Brazil or in both countries?", ...q("People with a sweet tooth could order a pistachio milkshake.", "Brazil", ["USA", "Both"], "public") },
+    { instrucao: "Listen. Was it in the USA, in Brazil or in both countries?", ...q("The meal came with a packet of seasoning.", "USA", ["Brazil", "Both"], "public") },
+    { instrucao: "Listen. Is it a positive opinion, a negative opinion or not an opinion?", ...q("It's actually pretty good.", "Positive opinion", ["Negative opinion", "Not an opinion"], "thumbs_up_down") },
+    { instrucao: "Listen. Is it a positive opinion, a negative opinion or not an opinion?", ...q("The flavour is way too strong for me.", "Negative opinion", ["Positive opinion", "Not an opinion"], "thumbs_up_down") },
+    { instrucao: "Listen. Is it a positive opinion, a negative opinion or not an opinion?", ...q("Honestly, it's not really my thing.", "Negative opinion", ["Positive opinion", "Not an opinion"], "thumbs_up_down") },
+    { instrucao: "Listen. Is it a positive opinion, a negative opinion or not an opinion?", ...q("I'd definitely try it again.", "Positive opinion", ["Negative opinion", "Not an opinion"], "thumbs_up_down") },
+    { instrucao: "Listen. Is it a positive opinion, a negative opinion or not an opinion?", ...q("It's a nice twist on regular fries.", "Positive opinion", ["Negative opinion", "Not an opinion"], "thumbs_up_down") },
+    { instrucao: "Listen. Is it a positive opinion, a negative opinion or not an opinion?", ...q("It's a little bit messy to eat.", "Negative opinion", ["Positive opinion", "Not an opinion"], "thumbs_up_down") },
+    { instrucao: "Listen. Is it a positive opinion, a negative opinion or not an opinion?", ...q("I don't think I'd like green mayonnaise.", "Negative opinion", ["Positive opinion", "Not an opinion"], "thumbs_up_down") },
+    { instrucao: "Listen. Is it a positive opinion, a negative opinion or not an opinion?", ...q("This sundae is really delicious.", "Positive opinion", ["Negative opinion", "Not an opinion"], "thumbs_up_down") },
+    { instrucao: "Listen. Is it a positive opinion, a negative opinion or not an opinion?", ...q("The meal comes with a drink.", "Not an opinion", ["Positive opinion", "Negative opinion"], "thumbs_up_down") },
+    { instrucao: "Listen. Is it a positive opinion, a negative opinion or not an opinion?", ...q("The socks are sold with the meal.", "Not an opinion", ["Positive opinion", "Negative opinion"], "thumbs_up_down") }
+  ]
+});
+</script>
+</body>
+</html>

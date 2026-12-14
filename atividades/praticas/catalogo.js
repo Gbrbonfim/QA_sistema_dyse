@@ -446,6 +446,23 @@ window.DYSE_PRATICAS = {
           { num: 4, titulo: 'Talk about you', tipo: 'Escute e grave', treina: 'Fala · Revisão', minutos: '12 - 15', questoes: 20, microfone: true },
           { num: 5, titulo: 'All the tenses', tipo: 'Make a Choice', treina: 'Gramática', minutos: '10 - 12', questoes: 24 }
         ]
+      },
+      {
+        aula: 44,
+        titulo: 'Class 44 · Final Review',
+        // Revisão final do nível: os 35 "Talking Points" do slide (Tick the things you can do).
+        atividades: [
+          { num: 1, titulo: 'What is it about?', tipo: 'Escute e escolha', treina: 'Escuta · Revisão de vocabulário', minutos: '10 - 12', questoes: 24 },
+          { num: 2, titulo: 'Spell it, price it, time it', tipo: 'Escute e escolha', treina: 'Escuta · Soletrar, preços, horas e datas', minutos: '10 - 12', questoes: 24 },
+          { num: 3, titulo: 'All about me', tipo: 'Monte a frase', treina: 'Escrita · Revisão 1', minutos: '10 - 12', questoes: 20 },
+          { num: 4, titulo: 'Then, now and next', tipo: 'Monte a frase', treina: 'Escrita · Revisão 2', minutos: '10 - 12', questoes: 20 },
+          { num: 5, titulo: 'Nice to meet you, Daniel', tipo: 'Qual é a próxima fala?', treina: 'Leitura · Diálogo', minutos: '10 - 12', questoes: 20 },
+          { num: 6, titulo: 'At the café', tipo: 'Qual é a próxima fala?', treina: 'Leitura · Diálogo', minutos: '10 - 12', questoes: 20 },
+          { num: 7, titulo: 'I can talk about me', tipo: 'Escute e grave', treina: 'Fala · Revisão 1', minutos: '12 - 15', questoes: 20, microfone: true },
+          { num: 8, titulo: 'I can talk about my life', tipo: 'Escute e grave', treina: 'Fala · Revisão 2', minutos: '12 - 15', questoes: 20, microfone: true },
+          { num: 9, titulo: 'A1 grammar check 1', tipo: 'Make a Choice', treina: 'Gramática · Revisão 1', minutos: '10 - 12', questoes: 24 },
+          { num: 10, titulo: 'A1 grammar check 2', tipo: 'Make a Choice', treina: 'Gramática · Revisão 2', minutos: '10 - 12', questoes: 24 }
+        ]
       }
     ]
   },
@@ -1012,7 +1029,23 @@ window.DYSE_PRATICAS = {
       },
       {
         aula: 3,
-        titulo: 'Class 03 · Functional Plus: Meeting Someone New',
+        titulo: 'Class 03 · All I Want for Christmas Is You (Mariah Carey)',
+        atividades: [
+          { num: 1, titulo: 'Christmas things', tipo: 'Escute e escolha', treina: 'Escuta · Vocabulário de Natal', minutos: '10 - 12', questoes: 24 },
+          { num: 2, titulo: 'What does she want?', tipo: 'Escute e escolha', treina: 'Escuta · Presentes e want / wants', minutos: '10 - 12', questoes: 24 },
+          { num: 3, titulo: 'I want a video game', tipo: 'Monte a frase', treina: 'Escrita · Want / wants', minutos: '10 - 12', questoes: 20 },
+          { num: 4, titulo: "He doesn't want socks", tipo: 'Monte a frase', treina: 'Escrita · Negativa e perguntas com want', minutos: '10 - 12', questoes: 20 },
+          { num: 5, titulo: 'Christmas shopping', tipo: 'Qual é a próxima fala?', treina: 'Leitura · Diálogo', minutos: '10 - 12', questoes: 20 },
+          { num: 6, titulo: 'A letter to Santa', tipo: 'Qual é a próxima fala?', treina: 'Leitura · Diálogo', minutos: '10 - 12', questoes: 20 },
+          { num: 7, titulo: 'Say the Christmas words', tipo: 'Escute e grave', treina: 'Fala · Vocabulário de Natal', minutos: '12 - 15', questoes: 20, microfone: true },
+          { num: 8, titulo: "I want... I don't want...", tipo: 'Escute e grave', treina: 'Fala · Want / wants', minutos: '12 - 15', questoes: 20, microfone: true },
+          { num: 9, titulo: 'Want or wants?', tipo: 'Make a Choice', treina: 'Gramática · Want / wants', minutos: '10 - 12', questoes: 24 },
+          { num: 10, titulo: 'Does she want...? Yes, she does.', tipo: 'Make a Choice', treina: 'Gramática · Perguntas e negativa com want', minutos: '10 - 12', questoes: 24 }
+        ]
+      },
+      {
+        aula: 4,
+        titulo: 'Class 04 · Functional Plus: Meeting Someone New',
         atividades: [
           { num: 1, titulo: 'What do you say?', tipo: 'Escute e escolha', treina: 'Escuta · Respostas', minutos: '10 - 12', questoes: 24 },
           { num: 2, titulo: 'Which country?', tipo: 'Escute e escolha', treina: 'Escuta · Países e cidades', minutos: '10 - 12', questoes: 24 },
@@ -1027,8 +1060,8 @@ window.DYSE_PRATICAS = {
         ]
       },
       {
-        aula: 4,
-        titulo: 'Class 04 · Functional Plus: Everyday Small Talk with Strangers',
+        aula: 5,
+        titulo: 'Class 05 · Functional Plus: Everyday Small Talk with Strangers',
         atividades: [
           { num: 1, titulo: 'Small talk replies', tipo: 'Escute e escolha', treina: 'Escuta · Respostas', minutos: '10 - 12', questoes: 24 },
           { num: 2, titulo: "What's the topic?", tipo: 'Escute e escolha', treina: 'Escuta · Tópicos', minutos: '10 - 12', questoes: 24 },
@@ -1043,8 +1076,8 @@ window.DYSE_PRATICAS = {
         ]
       },
       {
-        aula: 5,
-        titulo: 'Class 05 · Functional Plus: At the Hair Salon / Barber Shop',
+        aula: 6,
+        titulo: 'Class 06 · Functional Plus: At the Hair Salon / Barber Shop',
         atividades: [
           { num: 1, titulo: 'What would you like?', tipo: 'Escute e escolha', treina: 'Escuta · Serviços', minutos: '10 - 12', questoes: 24 },
           { num: 2, titulo: 'Hair words', tipo: 'Escute e escolha', treina: 'Escuta · Vocabulário', minutos: '10 - 12', questoes: 24 },
@@ -1059,8 +1092,8 @@ window.DYSE_PRATICAS = {
         ]
       },
       {
-        aula: 6,
-        titulo: 'Class 06 · Functional Plus: Ordering Food - Drive-Thru',
+        aula: 7,
+        titulo: 'Class 07 · Functional Plus: Ordering Food - Drive-Thru',
         atividades: [
           { num: 1, titulo: 'Main, side, drink or dessert?', tipo: 'Escute e escolha', treina: 'Escuta · Partes do menu', minutos: '10 - 12', questoes: 24 },
           { num: 2, titulo: 'Small, medium or large?', tipo: 'Escute e escolha', treina: 'Escuta · Tamanhos', minutos: '10 - 12', questoes: 24 },
@@ -1075,8 +1108,8 @@ window.DYSE_PRATICAS = {
         ]
       },
       {
-        aula: 7,
-        titulo: 'Class 07 and 08 · Functional Plus: Buying Clothes at a Store',
+        aula: 8,
+        titulo: 'Class 08 and 09 · Functional Plus: Buying Clothes at a Store',
         atividades: [
           { num: 1, titulo: 'What are they wearing?', tipo: 'Escute e escolha', treina: 'Escuta · Roupas e cores', minutos: '10 - 12', questoes: 24 },
           { num: 2, titulo: 'What does the customer want?', tipo: 'Escute e escolha', treina: 'Escuta · Funções', minutos: '10 - 12', questoes: 24 },
@@ -1091,8 +1124,8 @@ window.DYSE_PRATICAS = {
         ]
       },
       {
-        aula: 9,
-        titulo: 'Class 09 · Functional Plus: Health & Emergency Basics',
+        aula: 10,
+        titulo: 'Class 10 · Functional Plus: Health & Emergency Basics',
         atividades: [
           { num: 1, titulo: "What's wrong?", tipo: 'Escute e escolha', treina: 'Escuta · Problemas de saúde', minutos: '10 - 12', questoes: 24 },
           { num: 2, titulo: 'Choose the best response', tipo: 'Escute e escolha', treina: 'Escuta · Respostas', minutos: '10 - 12', questoes: 24 },
@@ -1800,6 +1833,22 @@ window.DYSE_PRATICAS = {
           { num: 8, parte: 'Class 03', titulo: 'Excuse me, do you live here?', tipo: 'Qual é a próxima fala?', treina: 'Leitura · Diálogo', minutos: '10 - 12', questoes: 20 },
           { num: 9, parte: 'Class 03', titulo: 'Welcome to my city', tipo: 'Escute e grave', treina: 'Fala · Present Simple', minutos: '12 - 15', questoes: 20, microfone: true },
           { num: 10, parte: 'Class 03', titulo: "Do, does, doesn't", tipo: 'Make a Choice', treina: 'Gramática · Present Simple', minutos: '10 - 12', questoes: 24 }
+        ]
+      },
+      {
+        aula: 4,
+        titulo: 'Class 04 · The Grinch Stole My Fries!',
+        atividades: [
+          { num: 1, titulo: 'Pickles, packets and pungent smells', tipo: 'Escute e escolha', treina: 'Escuta · Vocabulário de comida', minutos: '10 - 12', questoes: 24 },
+          { num: 2, titulo: 'USA, Brazil or both?', tipo: 'Escute e escolha', treina: 'Escuta · Texto e opiniões', minutos: '10 - 12', questoes: 24 },
+          { num: 3, titulo: 'Shake it in the bag', tipo: 'Monte a frase', treina: 'Escrita · Vocabulário de comida', minutos: '10 - 12', questoes: 20 },
+          { num: 4, titulo: "It's not really my thing", tipo: 'Monte a frase', treina: 'Escrita · Opiniões e would', minutos: '10 - 12', questoes: 20 },
+          { num: 5, titulo: 'The taste test', tipo: 'Qual é a próxima fala?', treina: 'Leitura · Diálogo', minutos: '10 - 12', questoes: 20 },
+          { num: 6, titulo: 'My perfect Grinch Meal', tipo: 'Qual é a próxima fala?', treina: 'Leitura · Diálogo', minutos: '10 - 12', questoes: 20 },
+          { num: 7, titulo: 'Describing flavours', tipo: 'Escute e grave', treina: 'Fala · Comida e sabores', minutos: '12 - 15', questoes: 20, microfone: true },
+          { num: 8, titulo: 'Would you try it?', tipo: 'Escute e grave', treina: 'Fala · Opiniões e preferências', minutos: '12 - 15', questoes: 20, microfone: true },
+          { num: 9, titulo: 'A twist, a packet or a mess?', tipo: 'Make a Choice', treina: 'Gramática · Vocabulário e expressões', minutos: '10 - 12', questoes: 24 },
+          { num: 10, titulo: 'Positive or negative?', tipo: 'Make a Choice', treina: 'Gramática · Linguagem funcional', minutos: '10 - 12', questoes: 24 }
         ]
       }
     ]

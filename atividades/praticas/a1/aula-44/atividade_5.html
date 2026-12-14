@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · A1 · Aula 44 · Nice to meet you, Daniel</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* Class 44 · Leitura (revisão final do nível)
+   Alinhado ao slide "Class 44: Final Review" — Talking Points 1 a 18: nome e origem, perguntar de
+   onde a pessoa é, soletrar o sobrenome, família, dia típico, profissão, hobby, pessoa famosa
+   favorita. Conteúdo NOVO: a Bia conhece o Daniel num curso de fotografia. 20 questões: 12 de
+   "próxima fala" + 8 de compreensão. */
+const D = [
+  ['Bia', "Hi! I'm Bia. What's your name?"],
+  ['Daniel', "I'm Daniel. Nice to meet you."],
+  ['Bia', 'Nice to meet you too. Where are you from?'],
+  ['Daniel', "I'm from Montevideo. I'm Uruguayan."],
+  ['Bia', 'Cool! How do you spell your surname?'],
+  ['Daniel', "It's Pérez. P - E - R - E - Z."],
+  ['Bia', 'What do you do, Daniel?'],
+  ['Daniel', "I'm a nurse. I work in a children's hospital."],
+  ['Bia', 'Do you work at night?'],
+  ['Daniel', 'Yes, I sometimes work at night, but I never work on Sundays.'],
+  ['Bia', 'Do you have any brothers or sisters?'],
+  ['Daniel', "Yes, I have one sister. Her name's Lucía. She's a singer."],
+  ['Bia', 'Wow! What do you do in your free time?'],
+  ['Daniel', 'I take photos of animals. That\'s my hobby!'],
+  ['Bia', 'Who is your favorite photographer?'],
+  ['Daniel', 'Sebastião Salgado. I like him because his photos are beautiful.']
+];
+const lado = q => q === 'Bia' ? 'a' : 'b';
+const prox = (k, opcoes, certa, traducao) => ({
+  chat: D.slice(0, k).map(([quem, texto]) => ({ quem, texto, lado: lado(quem) })),
+  quemProximo: D[k][0], ladoProximo: lado(D[k][0]), opcoes, certa, completa: D[k][1], traducao
+});
+DysePratica.iniciar({
+  course: 'ativ-a1', aula: 44, num: 5, tipo: 'escolha',
+  instrucao: 'Read the conversation and choose the next line',
+  itens: [
+    prox(1, ["I'm Daniel. Nice to meet you.", 'My name are Daniel. Nice to meet you.', "I'm Daniel. Nice to meeting you."], 0, 'Eu sou o Daniel. Prazer.'),
+    prox(2, ['Nice to meet you too. Where do you from?', 'Nice to meet you too. Where are you from?', 'Nice to meet you too. Where you are from?'], 1, 'Prazer. De onde você é?'),
+    prox(3, ["I'm from Montevideo. I'm Uruguay.", "I from Montevideo. I'm Uruguayan.", "I'm from Montevideo. I'm Uruguayan."], 2, 'Sou de Montevidéu. Sou uruguaio.'),
+    prox(4, ['Cool! How do you spell your surname?', 'Cool! How are you spell your surname?', 'Cool! How you spell your surname?'], 0, 'Legal! Como se soletra o seu sobrenome?'),
+    prox(6, ['What are you do, Daniel?', 'What do you do, Daniel?', 'What does you do, Daniel?'], 1, 'O que você faz, Daniel?'),
+    prox(7, ["I'm nurse. I works in a children's hospital.", "I'm a nurse. I working in a children's hospital.", "I'm a nurse. I work in a children's hospital."], 2, "Sou enfermeiro. Trabalho num hospital infantil."),
+    prox(8, ['Do you work at night?', 'Are you work at night?', 'Does you work at night?'], 0, 'Você trabalha à noite?'),
+    prox(9, ['Yes, I work sometimes at night, but I work never on Sundays.', 'Yes, I sometimes work at night, but I never work on Sundays.', 'Yes, I sometimes works at night, but I never works on Sundays.'], 1, 'Sim, às vezes trabalho à noite, mas nunca trabalho aos domingos.'),
+    prox(10, ['Are you have any brothers or sisters?', 'Do you has any brothers or sisters?', 'Do you have any brothers or sisters?'], 2, 'Você tem irmãos?'),
+    prox(11, ["Yes, I have one sister. Her name's Lucía. She's a singer.", "Yes, I has one sister. His name's Lucía. She's a singer.", "Yes, I have one sister. Her name's Lucía. She a singer."], 0, 'Sim, tenho uma irmã. O nome dela é Lucía. Ela é cantora.'),
+    prox(12, ['Wow! What are you do in your free time?', 'Wow! What do you do in your free time?', 'Wow! What you do in your free time?'], 1, 'Nossa! O que você faz no seu tempo livre?'),
+    prox(15, ['Sebastião Salgado. I like he because his photos is beautiful.', 'Sebastião Salgado. I likes him because he photos are beautiful.', 'Sebastião Salgado. I like him because his photos are beautiful.'], 2, 'Sebastião Salgado. Gosto dele porque as fotos dele são lindas.'),
+    { instrucao: 'Where is Daniel from?', frase: "He's from ___.", opcoes: ['Uruguay', 'Argentina', 'Chile'], certa: 0, traducao: 'Ele é do Uruguai.' },
+    { instrucao: "What is Daniel's surname?", frase: '___.', opcoes: ['Peres', 'Pérez', 'Pereira'], certa: 1, traducao: 'Pérez.' },
+    { instrucao: "What is Daniel's job?", frase: "He's a ___.", opcoes: ['doctor', 'photographer', 'nurse'], certa: 2, traducao: 'Ele é enfermeiro.' },
+    { instrucao: 'Where does Daniel work?', frase: "In a children's ___.", opcoes: ['hospital', 'school', 'hotel'], certa: 0, traducao: 'Num hospital infantil.' },
+    { instrucao: 'When does Daniel never work?', frase: 'On ___.', opcoes: ['Saturdays', 'Sundays', 'Mondays'], certa: 1, traducao: 'Aos domingos.' },
+    { instrucao: "Who is Lucía?", frase: "She's Daniel's ___.", opcoes: ['mother', 'wife', 'sister'], certa: 2, traducao: 'Ela é a irmã do Daniel.' },
+    { instrucao: "What is Lucía's job?", frase: "She's a ___.", opcoes: ['singer', 'nurse', 'teacher'], certa: 0, traducao: 'Ela é cantora.' },
+    { instrucao: "What is Daniel's hobby?", frase: 'He takes photos of ___.', opcoes: ['cities', 'animals', 'people'], certa: 1, traducao: 'Ele tira fotos de animais.' }
+  ]
+});
+</script>
+</body>
+</html>

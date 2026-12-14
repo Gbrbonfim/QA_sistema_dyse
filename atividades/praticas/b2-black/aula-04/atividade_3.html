@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 BLACK · Aula 4 · Shake it in the bag</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 BLACK · Class 04 · Escrita (The Grinch Stole My Fries!)
+   Alinhado ao Vocabulary e ao texto (seasoning, dill pickles, pungent, shake, packet, make a mess, twist, launch, collectible, plush toy). A isca é a palavra errada.
+   Conteúdo NOVO, frases de nível B2. 20 questões. */
+const M = pt => 'Write it in English: "' + pt + '"';
+DysePratica.iniciar({
+  course: 'ativ-b2-black', aula: 4, num: 3, tipo: 'montar',
+  instrucao: "Click the words and make the sentence (one word is extra)",
+  itens: [
+    { contexto: M("Eu sempre coloco tempero extra nas minhas batatas fritas."), palavras: ["I", "always", "add", "extra", "seasoning", "to", "my", "fries"], isca: ["at"], fim: ".", traducao: "Eu sempre coloco tempero extra nas minhas batatas fritas." },
+    { contexto: M("Ela não gosta de picles no hambúrguer dela."), palavras: ["She", "doesn't", "like", "dill", "pickles", "in", "her", "burger"], isca: ["don't"], fim: ".", traducao: "Ela não gosta de picles no hambúrguer dela." },
+    { contexto: M("Esse queijo tem um cheiro muito forte."), palavras: ["This", "cheese", "has", "a", "very", "pungent", "smell"], isca: ["much"], fim: ".", traducao: "Esse queijo tem um cheiro muito forte." },
+    { contexto: M("Coloque o tempero no saco e agite bem."), palavras: ["Put", "the", "seasoning", "in", "the", "bag", "and", "shake", "it", "well"], isca: ["puts"], fim: ".", traducao: "Coloque o tempero no saco e agite bem." },
+    { contexto: M("Você vai precisar de um sachê de sal."), palavras: ["You'll", "need", "a", "packet", "of", "salt"], isca: ["for"], fim: ".", traducao: "Você vai precisar de um sachê de sal." },
+    { contexto: M("Cuidado para não fazer bagunça na cozinha!"), palavras: ["Be", "careful", "not", "to", "make", "a", "mess", "in", "the", "kitchen"], isca: ["do"], fim: "!", traducao: "Cuidado para não fazer bagunça na cozinha!" },
+    { contexto: M("Abri o sachê inteiro e usei tudo."), palavras: ["I", "opened", "the", "whole", "packet", "and", "used", "all", "of", "it"], isca: ["every"], fim: ".", traducao: "Abri o sachê inteiro e usei tudo." },
+    { contexto: M("O McDonald's lançou o Grinch Meal em dezembro de 2025."), palavras: ["McDonald's", "launched", "the", "Grinch", "Meal", "in", "December", "2025"], isca: ["on"], fim: ".", traducao: "O McDonald's lançou o Grinch Meal em dezembro de 2025." },
+    { contexto: M("A campanha brasileira trouxe uma maionese verde."), palavras: ["The", "Brazilian", "campaign", "introduced", "a", "green", "mayonnaise"], isca: ["introducing"], fim: ".", traducao: "A campanha brasileira trouxe uma maionese verde." },
+    { contexto: M("As meias do Grinch são itens colecionáveis."), palavras: ["The", "Grinch", "socks", "are", "collectible", "items"], isca: ["collecting"], fim: ".", traducao: "As meias do Grinch são itens colecionáveis." },
+    { contexto: M("As crianças podiam colecionar bichinhos de pelúcia."), palavras: ["Children", "could", "collect", "plush", "toys"], isca: ["collectible"], fim: ".", traducao: "As crianças podiam colecionar bichinhos de pelúcia." },
+    { contexto: M("Batata com sabor de picles é uma novidade interessante."), palavras: ["Pickle-flavoured", "fries", "are", "an", "interesting", "twist"], isca: ["twisted"], fim: ".", traducao: "Batata com sabor de picles é uma novidade interessante." },
+    { contexto: M("Eu sujei a minha camisa inteira de tempero."), palavras: ["I", "got", "seasoning", "all", "over", "my", "shirt"], isca: ["every"], fim: ".", traducao: "Eu sujei a minha camisa inteira de tempero." },
+    { contexto: M("O sabor estava forte demais para mim."), palavras: ["The", "flavour", "was", "too", "strong", "for", "me"], isca: ["much"], fim: ".", traducao: "O sabor estava forte demais para mim." },
+    { contexto: M("Os apresentadores aconselham usar só metade do sachê."), palavras: ["The", "presenters", "suggest", "using", "only", "half", "of", "the", "packet"], isca: ["to"], fim: ".", traducao: "Os apresentadores aconselham usar só metade do sachê." },
+    { contexto: M("Os nuggets eram iguais aos normais."), palavras: ["The", "nuggets", "were", "the", "same", "as", "the", "regular", "ones"], isca: ["like"], fim: ".", traducao: "Os nuggets eram iguais aos normais." },
+    { contexto: M("Esse cardápio de edição limitada só fica até o Natal."), palavras: ["This", "limited-edition", "menu", "is", "only", "available", "until", "Christmas"], isca: ["since"], fim: ".", traducao: "Esse cardápio de edição limitada só fica até o Natal." },
+    { contexto: M("Os brasileiros podiam escolher duas sobremesas de pistache."), palavras: ["Brazilians", "could", "choose", "between", "two", "pistachio", "desserts"], isca: ["for"], fim: ".", traducao: "Os brasileiros podiam escolher duas sobremesas de pistache." },
+    { contexto: M("Você já experimentou algum produto de edição limitada?"), palavras: ["Have", "you", "ever", "tried", "a", "limited-edition", "product"], isca: ["Did"], fim: "?", traducao: "Você já experimentou algum produto de edição limitada?" },
+    { contexto: M("Ele derrubou as batatas no chão?"), palavras: ["Did", "he", "drop", "his", "fries", "on", "the", "floor"], isca: ["Has"], fim: "?", traducao: "Ele derrubou as batatas no chão?" }
+  ]
+});
+</script>
+</body>
+</html>

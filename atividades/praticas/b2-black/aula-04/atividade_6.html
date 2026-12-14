@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 BLACK · Aula 4 · My perfect Grinch Meal</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 BLACK · Class 04 · Leitura (The Grinch Stole My Fries!)
+   Alinhado ao texto "Same Grinch, Different Flavours!" (EUA x Brasil) e às perguntas de discussão (perfect Grinch Meal, which flavour would you prefer). Diálogo novo: Bia e Jake.
+   Conteúdo NOVO, frases de nível B2. 20 questões. */
+const D = [
+  ["Bia", "Hey Jake! Did you hear that the Grinch menu arrived in Brazil?"],
+  ["Jake", "No way! Is it the same as ours, with the pickle fries?"],
+  ["Bia", "Not at all. Instead of pickle seasoning, we got green mayonnaise."],
+  ["Jake", "Green mayo? That sounds weird, but I'd definitely try it."],
+  ["Bia", "There's also a Big Mac BLT, with bacon and tomato."],
+  ["Jake", "That's a nice twist! What about desserts?"],
+  ["Bia", "Two pistachio desserts: a sundae and a milkshake."],
+  ["Jake", "Perfect for you. You've always had a sweet tooth!"],
+  ["Bia", "True! And there's a green apple Sprite too."],
+  ["Jake", "Hmm, I don't think I'd like that. Do you get the socks?"],
+  ["Bia", "Yes, and kids can collect plush toys of the Grinch and Max."],
+  ["Jake", "So, if you could create your perfect Grinch Meal, what would you choose?"],
+  ["Bia", "The Big Mac BLT, your pickle fries and the pistachio milkshake."],
+  ["Jake", "Pickle fries and a pistachio milkshake? That's not really my thing!"]
+];
+const lado = q => q === "Bia" ? 'a' : 'b';
+const prox = (k, opcoes, certa, traducao) => ({
+  chat: D.slice(0, k).map(([quem, texto]) => ({ quem, texto, lado: lado(quem) })),
+  quemProximo: D[k][0], ladoProximo: lado(D[k][0]), opcoes, certa, completa: D[k][1], traducao
+});
+DysePratica.iniciar({
+  course: 'ativ-b2-black', aula: 4, num: 6, tipo: 'escolha',
+  instrucao: "Read the conversation and choose the next line",
+  itens: [
+    prox(1, ["No way! Is it the same like ours, with the pickle fries?", "No way! Is it the same as our, with the pickle fries?", "No way! Is it the same as ours, with the pickle fries?"], 2, "Não acredito! É igual ao nosso, com as batatas de picles?"),
+    prox(2, ["Not at all. Instead of pickle seasoning, we got green mayonnaise.", "Not at all. Instead pickle seasoning, we got green mayonnaise.", "Not at all. Instead of pickle seasoning, we get green mayonnaise yesterday."], 0, "De jeito nenhum. Em vez do tempero de picles, a gente ganhou maionese verde."),
+    prox(3, ["Green mayo? That sounds weird, but I'd definitely tried it.", "Green mayo? That sounds weird, but I'd definitely try it.", "Green mayo? That sounds weird, but I'd definitely trying it."], 1, "Maionese verde? Parece estranho, mas eu com certeza experimentaria."),
+    prox(4, ["There's also a Big Mac BLT, with bacon and tomato.", "There are also a Big Mac BLT, with bacon and tomato.", "There's also a Big Mac BLT, with bacon and tomato and of."], 0, "Também tem um Big Mac BLT, com bacon e tomate."),
+    prox(5, ["That's a nice twisted! What about desserts?", "That's a nice twist! How about desserts are?", "That's a nice twist! What about desserts?"], 2, "Que novidade legal! E as sobremesas?"),
+    prox(6, ["Two pistachio desserts: a sundae and a milkshake.", "Two pistachios dessert: a sundae and a milkshake.", "Two pistachio desserts: a sundae and milkshakes of."], 0, "Duas sobremesas de pistache: um sundae e um milkshake."),
+    prox(7, ["Perfect for you. You've always have a sweet tooth!", "Perfect for you. You've always had a sweet tooth!", "Perfect for you. You've always had a sweet teeth!"], 1, "Perfeito para você. Você sempre foi formiguinha!"),
+    prox(9, ["Hmm, I don't think I'd liked that. Do you get the socks?", "Hmm, I don't think I like that would. Do you get the socks?", "Hmm, I don't think I'd like that. Do you get the socks?"], 2, "Hmm, acho que eu não gostaria. Vocês ganham as meias?"),
+    prox(10, ["Yes, and kids can collect plush toys of the Grinch and Max.", "Yes, and kids can collecting plush toys of the Grinch and Max.", "Yes, and kids can to collect plush toys of the Grinch and Max."], 0, "Sim, e as crianças podem colecionar pelúcias do Grinch e do Max."),
+    prox(11, ["So, if you can create your perfect Grinch Meal, what would you chose?", "So, if you could create your perfect Grinch Meal, what would you choose?", "So, if you could create your perfect Grinch Meal, what would you chosen?"], 1, "Então, se você pudesse criar o seu Grinch Meal perfeito, o que escolheria?"),
+    prox(12, ["The Big Mac BLT, you pickle fries and the pistachio milkshake.", "The Big Mac BLT, your pickle fries and the pistachios milkshake of.", "The Big Mac BLT, your pickle fries and the pistachio milkshake."], 2, "O Big Mac BLT, as suas batatas de picles e o milkshake de pistache."),
+    prox(13, ["Pickle fries and a pistachio milkshake? That's not really mine thing!", "Pickle fries and a pistachio milkshake? That's not really my things!", "Pickle fries and a pistachio milkshake? That's not really my thing!"], 2, "Batata de picles e milkshake de pistache? Não é muito a minha praia!"),
+    { instrucao: "What did Brazil get instead of pickle seasoning?", frase: "___", opcoes: ["Green mayonnaise", "Green fries", "Pistachio sauce"], certa: 0, traducao: "Maionese verde." },
+    { instrucao: "What is special about the Big Mac BLT?", frase: "It has ___.", opcoes: ["pickles and cheese", "bacon and tomato", "green mayonnaise"], certa: 1, traducao: "Ele tem bacon e tomate." },
+    { instrucao: "Which desserts are on the Brazilian menu?", frase: "A pistachio ___.", opcoes: ["cake and cookie", "pie and coffee", "sundae and milkshake"], certa: 2, traducao: "Um sundae e um milkshake de pistache." },
+    { instrucao: "Why are the desserts perfect for Bia?", frase: "Because she has ___.", opcoes: ["a sweet tooth", "a pungent taste", "a plush toy"], certa: 0, traducao: "Porque ela é formiguinha (adora doces)." },
+    { instrucao: "What is Jake's opinion about the green apple Sprite?", frase: "He doesn't think ___.", opcoes: ["it's green", "he'd like it", "it exists"], certa: 1, traducao: "Ele acha que não gostaria." },
+    { instrucao: "What can kids collect in Brazil?", frase: "___ of the Grinch and Max.", opcoes: ["Socks", "Cards", "Plush toys"], certa: 2, traducao: "Pelúcias do Grinch e do Max." },
+    { instrucao: "Which drink is on Bia's perfect meal?", frase: "The pistachio ___.", opcoes: ["milkshake", "Sprite", "sundae"], certa: 0, traducao: "O milkshake de pistache." },
+    { instrucao: "Would Jake like Bia's perfect meal?", frase: "No, it's ___.", opcoes: ["actually pretty good", "not really his thing", "a nice twist"], certa: 1, traducao: "Não, não é muito a praia dele." }
+  ]
+});
+</script>
+</body>
+</html>

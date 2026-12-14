@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DYSE · A1 BLACK · Aula 3 · Which country?</title>
+<title>DYSE · A1 BLACK · Aula 3 · What does she want?</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,46 +17,45 @@
 <script src="/atividades/praticas/catalogo.js"></script>
 <script src="/atividades/praticas/praticas.js"></script>
 <script>
-/* A1 BLACK · Class 03 · Escuta (Functional Plus - Meeting Someone New)
-   Alinhado ao "Where are you from? / Where in...? / I live in..." do slide, com países e
-   cidades. Conteúdo NOVO: a pessoa diz a cidade onde mora e o aluno escolhe o país (geografia
-   verdadeira). 24 questões. */
-const PAIS = { 'gb-eng': 'England', mx: 'Mexico', ca: 'Canada', ar: 'Argentina', tr: 'Turkey', au: 'Australia', kr: 'South Korea', br: 'Brazil', us: 'The USA', jp: 'Japan', it: 'Italy', es: 'Spain', fr: 'France', 'in': 'India', de: 'Germany' };
+/* A1 BLACK · Class 03 · Escuta (All I Want for Christmas Is You)
+   Alinhado ao Grammar Point: Want (presentes do slide: t-shirt, socks, mug, chocolate, toys, video game, books, felt tips, phone case, make-up, sneakers).
+   Conteúdo NOVO (sem trechos da letra da música). 24 questões. */
+const EMO = {"a t-shirt": "1f455", "socks": "1f9e6", "a mug": "2615", "chocolate": "1f36b", "toys": "1f9f8", "a video game": "1f3ae", "books": "1f4da", "felt tips": "1f58d", "a phone case": "1f4f1", "make-up": "1f484", "sneakers": "1f45f"};
 let n = 0;
 const q = (audioTexto, certa, iscas) => {
   const pos = n++ % 4;
   const cs = iscas.slice(0, 3);
   cs.splice(pos, 0, certa);
-  return { audioTexto, opcoes: cs.map(c => ({ label: PAIS[c], img: 'https://flagcdn.com/w320/' + c + '.png' })), certa: pos };
+  return { audioTexto, opcoes: cs.map(c => ({ label: c, img: 'https://fonts.gstatic.com/s/e/notoemoji/latest/' + EMO[c] + '/512.png' })), certa: pos };
 };
 DysePratica.iniciar({
   course: 'ativ-a1-black', aula: 3, num: 2, tipo: 'imagem',
-  instrucao: 'Listen: what country is the person from?',
+  instrucao: "Listen: what does the person WANT?",
   itens: [
-    q('I live in Toronto.', 'ca', ['us', 'gb-eng', 'au']),
-    q('I live in Manchester.', 'gb-eng', ['ca', 'au', 'us']),
-    q('I live in Guadalajara.', 'mx', ['es', 'ar', 'br']),
-    q('I live in Melbourne.', 'au', ['gb-eng', 'ca', 'us']),
-    q('I live in Istanbul.', 'tr', ['it', 'es', 'in']),
-    q('I live in Seoul.', 'kr', ['jp', 'in', 'tr']),
-    q('I live in Buenos Aires.', 'ar', ['mx', 'es', 'br']),
-    q('I live in São Paulo.', 'br', ['ar', 'mx', 'es']),
-    q('I live in Vancouver.', 'ca', ['au', 'us', 'gb-eng']),
-    q('I live in London.', 'gb-eng', ['us', 'ca', 'au']),
-    q('I live in Monterrey.', 'mx', ['ar', 'br', 'es']),
-    q('I live in Sydney.', 'au', ['ca', 'gb-eng', 'us']),
-    q('I live in Tokyo.', 'jp', ['kr', 'in', 'tr']),
-    q('I live in Houston.', 'us', ['ca', 'mx', 'au']),
-    q('I live in Rome.', 'it', ['es', 'fr', 'tr']),
-    q('I live in Madrid.', 'es', ['it', 'mx', 'ar']),
-    q('I live in Paris.', 'fr', ['it', 'de', 'es']),
-    q('I live in Mumbai.', 'in', ['tr', 'kr', 'jp']),
-    q('I live in Berlin.', 'de', ['fr', 'it', 'gb-eng']),
-    q('I live in Busan.', 'kr', ['jp', 'tr', 'in']),
-    q('I live in Rio de Janeiro.', 'br', ['es', 'mx', 'ar']),
-    q('I live in New York.', 'us', ['gb-eng', 'ca', 'au']),
-    q('I live in Osaka.', 'jp', ['kr', 'tr', 'in']),
-    q('I live in Barcelona.', 'es', ['it', 'fr', 'br'])
+    q("She wants a video game.", "a video game", ["books", "socks", "a mug"]),
+    q("I want chocolate.", "chocolate", ["make-up", "toys", "sneakers"]),
+    q("He wants sneakers.", "sneakers", ["socks", "a t-shirt", "books"]),
+    q("They want books.", "books", ["a video game", "chocolate", "felt tips"]),
+    q("We want toys.", "toys", ["a mug", "a phone case", "make-up"]),
+    q("My sister wants make-up.", "make-up", ["felt tips", "sneakers", "chocolate"]),
+    q("Tom wants a phone case.", "a phone case", ["a t-shirt", "toys", "books"]),
+    q("Grandma wants a mug.", "a mug", ["chocolate", "socks", "a video game"]),
+    q("The children want felt tips.", "felt tips", ["books", "make-up", "a mug"]),
+    q("My dad wants a t-shirt.", "a t-shirt", ["sneakers", "a phone case", "toys"]),
+    q("I want socks. They're warm!", "socks", ["a t-shirt", "chocolate", "felt tips"]),
+    q("She doesn't want socks. She wants a t-shirt.", "a t-shirt", ["socks", "books", "a mug"]),
+    q("He doesn't want books. He wants a video game.", "a video game", ["books", "toys", "make-up"]),
+    q("I don't want a mug. I want chocolate.", "chocolate", ["a mug", "sneakers", "a phone case"]),
+    q("They don't want toys. They want books.", "books", ["toys", "socks", "a t-shirt"]),
+    q("My mom doesn't want make-up. She wants a mug.", "a mug", ["make-up", "felt tips", "a video game"]),
+    q("We don't want sneakers. We want toys.", "toys", ["sneakers", "chocolate", "books"]),
+    q("Anna wants felt tips, but she doesn't want books.", "felt tips", ["books", "a t-shirt", "chocolate"]),
+    q("Paul wants a phone case, but he doesn't want a mug.", "a phone case", ["a mug", "socks", "make-up"]),
+    q("I want sneakers, but I don't want a t-shirt.", "sneakers", ["a t-shirt", "toys", "felt tips"]),
+    q("Does she want chocolate? Yes, she does.", "chocolate", ["a video game", "socks", "a phone case"]),
+    q("Does he want make-up? No, he doesn't. He wants socks.", "socks", ["make-up", "books", "a mug"]),
+    q("Do you want a video game? No, I don't. I want a phone case.", "a phone case", ["a video game", "sneakers", "toys"]),
+    q("Lucy wants make-up and chocolate.", "make-up", ["a video game", "socks", "books"])
   ]
 });
 </script>

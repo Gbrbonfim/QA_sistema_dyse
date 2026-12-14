@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · A1 · Aula 44 · Spell it, price it, time it</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* Class 44 · Escuta (revisão final do nível)
+   Alinhado ao slide "Class 44: Final Review" — Talking Points 5, 7, 13 e 30: soletrar o
+   sobrenome, dizer quanto custam as coisas (a coffee, a sandwich), dizer as horas e a data de
+   hoje. Conteúdo NOVO. 24 questões: o aluno ouve e escolhe o que ouviu. */
+const q = (icon, audioTexto, opcoes, certa) => ({ audioTexto, opcoes: opcoes.map(label => ({ label, icon })), certa });
+DysePratica.iniciar({
+  course: 'ativ-a1', aula: 44, num: 2, tipo: 'imagem',
+  instrucao: 'Listen and choose what you hear',
+  itens: [
+    q('spellcheck', 'My surname is Costa. C - O - S - T - A.', ['COSTA', 'KOSTA', 'COSTE', 'GOSTA'], 0),
+    q('spellcheck', 'My surname is Ribeiro. R - I - B - E - I - R - O.', ['RIBIERO', 'RIBEIRO', 'REBEIRO', 'RIBEIRU'], 1),
+    q('spellcheck', 'How do you spell your surname? J - A - M - E - S.', ['GAMES', 'JAMIS', 'JAMES', 'JANES'], 2),
+    q('spellcheck', 'My surname is Weber. W - E - B - E - R.', ['WEBER', 'VEBER', 'WEBBER', 'WIBER'], 0),
+    q('spellcheck', 'It\'s Hughes. H - U - G - H - E - S.', ['HUGES', 'HUGHES', 'HUGHS', 'HOGHES'], 1),
+    q('spellcheck', 'My last name is Queiroz. Q - U - E - I - R - O - Z.', ['KEIROZ', 'QUEIROS', 'QUEIROZ', 'QUIEROZ'], 2),
+    q('payments', 'A coffee is two dollars and fifty cents.', ['$2.50', '$2.15', '$12.50', '$20.50'], 0),
+    q('payments', 'The sandwich is six dollars and seventy-five cents.', ['$6.57', '$6.75', '$7.65', '$60.75'], 1),
+    q('payments', 'How much is the water? It\'s one dollar and thirty cents.', ['$1.13', '$3.10', '$1.30', '$13.00'], 2),
+    q('payments', 'This bag is forty-nine dollars.', ['$49', '$94', '$14', '$19'], 0),
+    q('payments', 'Two orange juices are eight dollars and twenty cents.', ['$8.02', '$8.20', '$2.80', '$80.20'], 1),
+    q('payments', 'The T-shirt is fifteen dollars.', ['$50', '$5', '$15', '$55'], 2),
+    q('schedule', "It's ten past seven.", ['7:10', '10:07', '7:50', '6:50'], 0),
+    q('schedule', "It's half past four.", ['3:30', '4:30', '4:15', '5:30'], 1),
+    q('schedule', "It's a quarter to nine.", ['9:15', '9:45', '8:45', '8:15'], 2),
+    q('schedule', "It's twenty-five past eleven.", ['11:25', '11:35', '12:25', '10:35'], 0),
+    q('schedule', "It's five to six.", ['6:05', '5:55', '6:55', '5:05'], 1),
+    q('schedule', "It's a quarter past twelve.", ['11:45', '12:45', '12:15', '12:30'], 2),
+    q('event', "Today is the first of March.", ['1st March', '3rd January', '1st May', '13th March'], 0),
+    q('event', "Today is the twenty-second of December.", ['12th December', '22nd December', '2nd December', '22nd November'], 1),
+    q('event', "My birthday is on the third of July.", ['3rd June', '13th July', '3rd July', '30th July'], 2),
+    q('event', "The party is on the fifteenth of August.", ['15th August', '50th August', '5th August', '15th April'], 0),
+    q('event', "We're traveling on the thirty-first of October.", ['13th October', '31st October', '31st August', '30th October'], 1),
+    q('event', "The class is on the twelfth of February.", ['20th February', '12th November', '12th February', '2nd February'], 2)
+  ]
+});
+</script>
+</body>
+</html>

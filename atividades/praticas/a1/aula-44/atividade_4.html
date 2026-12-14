@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · A1 · Aula 44 · Then, now and next</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* Class 44 · Escrita (revisão final do nível)
+   Alinhado ao slide "Class 44: Final Review" — Talking Points 19 a 35: pedir comida e bebida no
+   restaurante, pedir um café, can / can't, o que está vestindo, o clima, o que faz nos fins de
+   semana, o que está fazendo hoje, partes da casa, onde estava ontem de manhã, a data, as últimas
+   férias, o último aniversário, past simple (+, -, ?), o que fez ontem e o que vai fazer amanhã
+   à tarde. Conteúdo NOVO. A isca é a forma errada. 20 questões. */
+const M = pt => 'Write it in English: "' + pt + '"';
+DysePratica.iniciar({
+  course: 'ativ-a1', aula: 44, num: 4, tipo: 'montar',
+  instrucao: 'Click the words and make the sentence (one word is extra)',
+  itens: [
+    { contexto: M('Eu queria uma salada de frango, por favor.'), palavras: ["I'd", 'like', 'a', 'chicken', 'salad,', 'please'], isca: ['want'], fim: '.', traducao: 'Eu queria uma salada de frango, por favor.' },
+    { contexto: M('Posso pedir um suco de laranja, por favor?'), palavras: ['Can', 'I', 'have', 'an', 'orange', 'juice,', 'please'], isca: ['a'], fim: '?', traducao: 'Posso pedir um suco de laranja, por favor?' },
+    { contexto: M('Um café pequeno para viagem, por favor.'), palavras: ['A', 'small', 'coffee', 'to', 'go,', 'please'], isca: ['an'], fim: '.', traducao: 'Um café pequeno para viagem, por favor.' },
+    { contexto: M('Eu sei dirigir, mas não sei nadar.'), palavras: ['I', 'can', 'drive,', 'but', 'I', "can't", 'swim'], isca: ['cans'], fim: '.', traducao: 'Eu sei dirigir, mas não sei nadar.' },
+    { contexto: M('Na aula de inglês, a gente pode fazer perguntas.'), palavras: ['In', 'English', 'class,', 'we', 'can', 'ask', 'questions'], isca: ['to'], fim: '.', traducao: 'Na aula de inglês, a gente pode fazer perguntas.' },
+    { contexto: M('Hoje eu estou vestindo uma camisa branca e calça preta.'), palavras: ["I'm", 'wearing', 'a', 'white', 'shirt', 'and', 'black', 'pants', 'today'], isca: ['wear'], fim: '.', traducao: 'Hoje eu estou vestindo uma camisa branca e calça preta.' },
+    { contexto: M('Hoje está nublado e frio.'), palavras: ["It's", 'cloudy', 'and', 'cold', 'today'], isca: ['cloud'], fim: '.', traducao: 'Hoje está nublado e frio.' },
+    { contexto: M('Nos fins de semana, eu geralmente visito os meus pais.'), palavras: ['At', 'the', 'weekend,', 'I', 'usually', 'visit', 'my', 'parents'], isca: ['visiting'], fim: '.', traducao: 'Nos fins de semana, eu geralmente visito os meus pais.' },
+    { contexto: M('Agora eu estou estudando para a prova.'), palavras: ["I'm", 'studying', 'for', 'the', 'test', 'now'], isca: ['study'], fim: '.', traducao: 'Agora eu estou estudando para a prova.' },
+    { contexto: M('Na minha casa tem uma cozinha, uma sala e dois banheiros.'), palavras: ['In', 'my', 'house,', 'there', 'is', 'a', 'kitchen,', 'a', 'living', 'room', 'and', 'two', 'bathrooms'], isca: ['bathroom'], fim: '.', traducao: 'Na minha casa tem uma cozinha, uma sala e dois banheiros.' },
+    { contexto: M('Ontem de manhã, eu estava no escritório.'), palavras: ['Yesterday', 'morning,', 'I', 'was', 'at', 'the', 'office'], isca: ['were'], fim: '.', traducao: 'Ontem de manhã, eu estava no escritório.' },
+    { contexto: M('Hoje é dia onze de dezembro.'), palavras: ['Today', 'is', 'the', 'eleventh', 'of', 'December'], isca: ['eleven'], fim: '.', traducao: 'Hoje é dia onze de dezembro.' },
+    { contexto: M('Nas minhas últimas férias, eu fui para Florianópolis.'), palavras: ['On', 'my', 'last', 'vacation,', 'I', 'went', 'to', 'Florianópolis'], isca: ['go'], fim: '.', traducao: 'Nas minhas últimas férias, eu fui para Florianópolis.' },
+    { contexto: M('No meu último aniversário, eu ganhei um relógio.'), palavras: ['On', 'my', 'last', 'birthday,', 'I', 'got', 'a', 'watch'], isca: ['get'], fim: '.', traducao: 'No meu último aniversário, eu ganhei um relógio.' },
+    { contexto: M('Nós não comemos bolo na festa.'), palavras: ['We', "didn't", 'eat', 'cake', 'at', 'the', 'party'], isca: ['ate'], fim: '.', traducao: 'Nós não comemos bolo na festa.' },
+    { contexto: M('Você viajou no ano passado?'), palavras: ['Did', 'you', 'travel', 'last', 'year'], isca: ['traveled'], fim: '?', traducao: 'Você viajou no ano passado?' },
+    { contexto: M('Ontem eu trabalhei até as seis e depois fui à academia.'), palavras: ['Yesterday,', 'I', 'worked', 'until', 'six', 'and', 'then', 'I', 'went', 'to', 'the', 'gym'], isca: ['work'], fim: '.', traducao: 'Ontem eu trabalhei até as seis e depois fui à academia.' },
+    { contexto: M('Amanhã à tarde, eu vou encontrar a minha amiga.'), palavras: ['Tomorrow', 'afternoon,', "I'm", 'meeting', 'my', 'friend'], isca: ['met'], fim: '.', traducao: 'Amanhã à tarde, eu vou encontrar a minha amiga.' },
+    { contexto: M('O que você vai fazer amanhã à tarde?'), palavras: ['What', 'are', 'you', 'doing', 'tomorrow', 'afternoon'], isca: ['did'], fim: '?', traducao: 'O que você vai fazer amanhã à tarde?' },
+    { contexto: M('Onde você estava ontem de manhã?'), palavras: ['Where', 'were', 'you', 'yesterday', 'morning'], isca: ['did'], fim: '?', traducao: 'Onde você estava ontem de manhã?' }
+  ]
+});
+</script>
+</body>
+</html>
