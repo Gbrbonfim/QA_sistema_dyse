@@ -550,13 +550,101 @@ async function consolidarGravacoes(sb, turma, prof, destino, est, nomes, origens
 
 /* ======================================================================
    RESUMO DIÁRIO POR E-MAIL (?parte=resumo, agendado no pg_cron às 22h)
-   Junta o que a sincronização registrou nas últimas 24h (material_drive_log)
-   e manda pra gestão pelo Gmail, como a própria conta (GOOGLE_ADMIN_EMAIL).
+   Junta a auditoria do Drive de toda a escola (Reports API) e o que a
+   sincronização registrou nas últimas 24h (material_drive_log) e manda pelo
+   Gmail, como a própria conta (GOOGLE_ADMIN_EMAIL), para o Gustavo (Hotmail)
+   e para o destinatário de sempre.
    Mensagens repetidas (o mesmo aviso a cada 15 min) viram uma linha só.
    Precisa do escopo https://www.googleapis.com/auth/gmail.send na delegação.
    Destinatário: RESUMO_EMAIL_PARA (opcional; padrão = GOOGLE_ADMIN_EMAIL).
    ====================================================================== */
 const SCOPE_GMAIL = 'https://www.googleapis.com/auth/gmail.send';
+// Destinatário fixo do resumo (pedido do Gustavo, dez/2026) + o de sempre.
+const RESUMO_PARA_FIXO = 'gustavobonfim_1807@hotmail.com';
+
+/* ---------- Auditoria do Drive da escola inteira (Admin SDK · Reports API) ----------
+   Lê o registro de auditoria do Drive de TODAS as contas @doyouspeakenglish.com.br
+   (quem criou, editou, renomeou, moveu, apagou, compartilhou...) das últimas 24h.
+   Precisa: escopo https://www.googleapis.com/auth/admin.reports.audit.readonly na
+   delegação, "Admin SDK API" ativa no projeto do Google Cloud e agir como um
+   SUPER ADMIN (GOOGLE_REPORTS_ADMIN; padrão = conta da Letícia).
+   Ações que o próprio sistema faz agindo como a professora aparecem no nome dela. */
+const SCOPE_REPORTS = 'https://www.googleapis.com/auth/admin.reports.audit.readonly';
+const REPORTS_ADMIN = process.env.GOOGLE_REPORTS_ADMIN || 'leticia@doyouspeakenglish.com.br';
+const ACOES_DRIVE = {
+  create: 'criou', upload: 'enviou (upload)', edit: 'editou', rename: 'renomeou', move: 'moveu',
+  trash: 'mandou para a lixeira', untrash: 'restaurou da lixeira', delete: 'apagou definitivamente',
+  copy: 'fez uma cópia de', download: 'baixou',
+  change_user_access: 'alterou o compartilhamento de', change_document_access_scope: 'alterou o compartilhamento de',
+  change_document_visibility: 'alterou a visibilidade de', change_acl_editors: 'alterou o compartilhamento de'
+};
+const TIPOS_DOC = {
+  folder: 'a pasta', document: 'o documento', spreadsheet: 'a planilha', presentation: 'a apresentação',
+  form: 'o formulário', pdf: 'o PDF', drawing: 'o desenho'
+};
+
+async function auditoriaDrive(desde){
+  const token = await tokenGoogle(REPORTS_ADMIN, SCOPE_REPORTS);
+  const eventos = [];
+  let pageToken = '';
+  let paginas = 0;
+  do{
+    const url = new URL('https://admin.googleapis.com/admin/reports/v1/activity/users/all/applications/drive');
+    url.searchParams.set('startTime', desde);
+    url.searchParams.set('maxResults', '1000');
+    if(pageToken) url.searchParams.set('pageToken', pageToken);
+    const r = await fetch(url, { headers: { Authorization: 'Bearer ' + token } });
+    const j = await r.json().catch(() => ({}));
+    if(!r.ok) throw new Error('Auditoria do Drive: ' + ((j.error && j.error.message) || r.status));
+    for(const it of (j.items || [])){
+      const quem = (it.actor && (it.actor.email || it.actor.profileId)) || 'desconhecido';
+      for(const ev of (it.events || [])){
+        if(!ACOES_DRIVE[ev.name]) continue; // ignora visualizações e afins
+        const prm = {};
+        for(const p of (ev.parameters || [])){
+          prm[p.name] = p.value != null ? p.value : p.multiValue ? p.multiValue.join(', ') : p.boolValue != null ? String(p.boolValue) : '';
+        }
+        eventos.push({ quem, quando: it.id && it.id.time, acao: ev.name, prm });
+      }
+    }
+    pageToken = j.nextPageToken || '';
+  } while(pageToken && ++paginas < 10);
+  return eventos;
+}
+
+function secaoAuditoria(eventos){
+  const hora = t => new Date(t).toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' });
+  const porPessoa = new Map();
+  for(const e of eventos){
+    const p = e.prm;
+    const tipo = TIPOS_DOC[p.doc_type] || 'o arquivo';
+    let txt = ACOES_DRIVE[e.acao] + ' ' + tipo + ' "' + (p.doc_title || p.doc_id || '?') + '"';
+    if(e.acao === 'rename' && p.old_value) txt = 'renomeou ' + tipo + ' "' + p.old_value + '" para "' + (p.new_value || p.doc_title) + '"';
+    if(e.acao === 'move') txt += (p.source_folder_title ? ' de "' + p.source_folder_title + '"' : '') + (p.destination_folder_title ? ' para "' + p.destination_folder_title + '"' : '');
+    if((e.acao === 'create' || e.acao === 'upload' || e.acao === 'copy') && p.destination_folder_title) txt += ' em "' + p.destination_folder_title + '"';
+    if(e.acao === 'change_user_access' && p.target_user) txt += ' (' + p.target_user + (p.new_value ? ': ' + p.new_value : '') + ')';
+    if(p.owner && p.owner !== e.quem) txt += ' · dono: ' + p.owner;
+    const lista = porPessoa.get(e.quem) || new Map();
+    porPessoa.set(e.quem, lista);
+    const ant = lista.get(txt);
+    // Edições repetidas no mesmo arquivo viram uma linha só (com a quantidade e a última hora).
+    if(ant){ ant.n++; if(e.quando > ant.ultimo) ant.ultimo = e.quando; if(e.quando < ant.primeiro) ant.primeiro = e.quando; }
+    else lista.set(txt, { n: 1, primeiro: e.quando, ultimo: e.quando });
+  }
+  if(!porPessoa.size) return '<p style="font:14px Arial;color:#333;"><b>Nenhuma alteração no Drive da escola nas últimas 24h.</b></p>';
+  const LIM = 80;
+  return [...porPessoa.entries()].sort((a, b) => a[0].localeCompare(b[0])).map(([quem, lista]) => {
+    const linhas = [...lista.entries()].sort((a, b) => String(a[1].primeiro).localeCompare(String(b[1].primeiro)));
+    const vis = linhas.slice(0, LIM);
+    return '<h3 style="font:600 15px Arial;color:#5b1a24;margin:18px 0 6px;">' + esc(quem) + ' (' + linhas.length + ')</h3>' +
+      '<ul style="font:14px Arial;color:#333;margin:0;padding-left:20px;">' +
+      vis.map(([t, v]) => '<li style="margin:3px 0;"><span style="color:#888;">' + hora(v.primeiro) +
+        (v.n > 1 && hora(v.ultimo) !== hora(v.primeiro) ? '–' + hora(v.ultimo) : '') + '</span> ' + esc(t) +
+        (v.n > 1 ? ' <span style="color:#888;">(' + v.n + 'x)</span>' : '') + '</li>').join('') +
+      (linhas.length > LIM ? '<li style="color:#888;">… e mais ' + (linhas.length - LIM) + ' itens</li>' : '') +
+      '</ul>';
+  }).join('');
+}
 const GRUPOS_RESUMO = [
   ['base', 'Material base (pasta central)'], ['copia', 'Cópias das turmas'], ['pasta', 'Pastas das turmas'],
   ['gravacao', 'Gravações'], ['acesso', 'Acessos liberados'], ['aviso', 'Avisos'], ['erro', 'Erros']
@@ -579,12 +667,25 @@ async function enviarResumoDiario(sb){
     '<ul style="font:14px Arial;color:#333;margin:0;padding-left:20px;">' +
     [...porTipo[t]].map(([m, n]) => '<li style="margin:3px 0;">' + esc(m) + (n > 1 ? ' <span style="color:#888;">(' + n + 'x)</span>' : '') + '</li>').join('') +
     '</ul>').join('');
+  let auditoria, nAud = 0;
+  try{
+    const evs = await auditoriaDrive(desde);
+    nAud = evs.length;
+    auditoria = secaoAuditoria(evs);
+  }catch(e){
+    auditoria = '<p style="font:14px Arial;color:#b3261e;">Não foi possível ler a auditoria do Drive: ' + esc(e.message || e) + '</p>';
+  }
+  const titulo = t => '<h2 style="font:700 17px Arial;color:#5b1a24;margin:26px 0 4px;border-bottom:1px solid #eee;padding-bottom:4px;">' + t + '</h2>';
   const corpo = '<div style="max-width:680px;">' +
-    '<p style="font:14px Arial;color:#333;">Olá! Este é o resumo automático do que o sistema DYSE fez no Google Drive nas últimas 24 horas (material das turmas e gravações das aulas).</p>' +
+    '<p style="font:14px Arial;color:#333;">Olá! Este é o resumo automático das últimas 24 horas no Google Drive da DYSE.</p>' +
+    titulo('Drive da escola: o que cada pessoa fez') +
+    '<p style="font:12px Arial;color:#888;margin:0 0 6px;">Todas as contas @doyouspeakenglish.com.br (registro de auditoria do Google). Visualizações não entram. O que o sistema faz sozinho no Drive de uma professora aparece no nome dela.</p>' +
+    auditoria +
+    titulo('Sistema DYSE: material das turmas e gravações') +
     (secoes || '<p style="font:14px Arial;color:#333;"><b>Nenhuma mudança hoje.</b> Tudo em dia.</p>') +
     '<p style="font:12px Arial;color:#888;margin-top:22px;">Enviado automaticamente pelo sistema DYSE · doyouspeakenglish.com.br/gestao</p></div>';
-  const para = process.env.RESUMO_EMAIL_PARA || ADMIN_EMAIL;
-  const assunto = 'DYSE · Resumo do dia ' + hoje + (total ? '' : ' — sem mudanças');
+  const para = [...new Set([RESUMO_PARA_FIXO, process.env.RESUMO_EMAIL_PARA || ADMIN_EMAIL])].join(', ');
+  const assunto = 'DYSE · Resumo do dia ' + hoje + (total || nAud ? '' : ' — sem mudanças');
   const mime = [
     'From: Sistema DYSE <' + ADMIN_EMAIL + '>', 'To: ' + para,
     'Subject: =?UTF-8?B?' + Buffer.from(assunto).toString('base64') + '?=',
@@ -598,7 +699,7 @@ async function enviarResumoDiario(sb){
   });
   const j = await r.json().catch(() => ({}));
   if(!r.ok) throw new Error('Gmail: ' + ((j.error && j.error.message) || r.status));
-  return { para, total };
+  return { para, total, auditoria: nAud };
 }
 
 module.exports = async function handler(req, res){
