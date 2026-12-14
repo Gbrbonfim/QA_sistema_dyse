@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DYSE · A1 BLACK · Aula 3 · At a birthday party</title>
+<title>DYSE · A1 BLACK · Aula 3 · Christmas shopping</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,58 +17,54 @@
 <script src="/atividades/praticas/catalogo.js"></script>
 <script src="/atividades/praticas/praticas.js"></script>
 <script>
-/* A1 BLACK · Class 03 · Leitura (Functional Plus - Meeting Someone New)
-   Alinhado ao Practice do slide ("You are at a birthday party": nome, país e cidade) e às
-   frases Nice to meet you (too) / Where in...? / I live in... / ...is beautiful! / See you
-   later. Conteúdo NOVO: a Bruna conhece o Oliver numa festa. 20 questões: 12 de "próxima
-   fala" + 8 de compreensão. */
+/* A1 BLACK · Class 03 · Leitura (All I Want for Christmas Is You)
+   Alinhado ao Grammar Point: Want e ao Talking Point (Does she want...? Yes, she does / No, she doesn't). Diálogo novo: Mia e Leo.
+   Conteúdo NOVO (sem trechos da letra da música). 20 questões. */
 const D = [
-  ['Oliver', "Hi! What's your name?"],
-  ['Bruna', "My name is Bruna. What's your name?"],
-  ['Oliver', "I'm Oliver. Nice to meet you!"],
-  ['Bruna', 'Nice to meet you too, Oliver.'],
-  ['Oliver', 'Where are you from?'],
-  ['Bruna', "I'm from Brazil. And you?"],
-  ['Oliver', "I'm from Australia."],
-  ['Bruna', 'Oh, great! Where in Australia?'],
-  ['Oliver', 'I live in Sydney. Where in Brazil?'],
-  ['Bruna', 'I live in Florianópolis.'],
-  ['Oliver', 'Oh, Brazil is beautiful!'],
-  ['Bruna', 'Thank you! Australia is nice, too.'],
-  ['Oliver', 'Yes, it is. So, how are you?'],
-  ['Bruna', "I'm good, thanks! And you?"],
-  ['Oliver', "Good! Oh, it's my friend Ali. See you later, Bruna!"],
-  ['Bruna', 'Bye, Oliver!']
+  ["Mia", "Hi, Leo! Are you Christmas shopping?"],
+  ["Leo", "Yes, I am. I want presents for my family."],
+  ["Mia", "Cool! What does your sister want?"],
+  ["Leo", "She wants a phone case."],
+  ["Mia", "And your brother? Does he want a video game?"],
+  ["Leo", "No, he doesn't. He wants books."],
+  ["Mia", "Books? Nice! What does your mom want?"],
+  ["Leo", "She wants perfume, but she doesn't want make-up."],
+  ["Mia", "And your dad?"],
+  ["Leo", "He wants a mug and chocolate."],
+  ["Mia", "What do you want for Christmas, Leo?"],
+  ["Leo", "I want sneakers. I don't want socks!"],
+  ["Mia", "Ha ha! Me too. Merry Christmas, Leo!"],
+  ["Leo", "Merry Christmas, Mia!"]
 ];
-const lado = q => q === 'Oliver' ? 'a' : 'b';
+const lado = q => q === "Mia" ? 'a' : 'b';
 const prox = (k, opcoes, certa, traducao) => ({
   chat: D.slice(0, k).map(([quem, texto]) => ({ quem, texto, lado: lado(quem) })),
   quemProximo: D[k][0], ladoProximo: lado(D[k][0]), opcoes, certa, completa: D[k][1], traducao
 });
 DysePratica.iniciar({
   course: 'ativ-a1-black', aula: 3, num: 5, tipo: 'escolha',
-  instrucao: 'Read the conversation and choose the next line',
+  instrucao: "Read the conversation and choose the next line",
   itens: [
-    prox(1, ["My name is Bruna. What's your name?", "My name is Bruna. Where's your name?", "My name are Bruna. What's your name?"], 0, 'O meu nome é Bruna. Qual é o seu nome?'),
-    prox(2, ["I'm Oliver. Nice to meet you, too!", "I'm Oliver. Nice to meet you!", "I'm Oliver. See you later!"], 1, 'Sou o Oliver. Prazer em te conhecer!'),
-    prox(3, ['Nice to meeting you, Oliver.', 'Nice to meet you, Oliver. Bye!', 'Nice to meet you too, Oliver.'], 2, 'Prazer em te conhecer também, Oliver.'),
-    prox(4, ['Where are you from?', 'Where is you from?', 'Where you are from?'], 0, 'De onde você é?'),
-    prox(5, ["I'm Brazil. And you?", "I'm from Brazil. And you?", "I from Brazil. And your?"], 1, 'Sou do Brasil. E você?'),
-    prox(7, ['Oh, great! Where from Australia?', 'Oh, great! What in Australia?', 'Oh, great! Where in Australia?'], 2, 'Ah, que ótimo! De onde na Austrália?'),
-    prox(8, ['I live in Sydney. Where in Brazil?', 'I live from Sydney. Where in Brazil?', 'I am live in Sydney. Where in Brazil?'], 0, 'Moro em Sydney. De onde no Brasil?'),
-    prox(9, ['I live on Florianópolis.', 'I live in Florianópolis.', 'I lives in Florianópolis.'], 1, 'Moro em Florianópolis.'),
-    prox(11, ['Thank you! Australia are nice, too.', "You're welcome! Australia is nice, too.", 'Thank you! Australia is nice, too.'], 2, 'Obrigada! A Austrália é legal também.'),
-    prox(12, ['Yes, it is. So, how are you?', 'Yes, it are. So, how are you?', 'Yes, I am. So, how are you?'], 0, 'Sim, é. Então, como vai você?'),
-    prox(13, ["I'm from Brazil, thanks! And you?", "I'm good, thanks! And you?", "I'm good, thanks! And your?"], 1, 'Estou bem, obrigada! E você?'),
-    prox(15, ['Hi, Oliver!', 'Nice to meet you, Oliver!', 'Bye, Oliver!'], 2, 'Tchau, Oliver!'),
-    { instrucao: 'Where is Bruna from?', frase: "She's from ___.", opcoes: ['Brazil', 'Australia', 'Turkey'], certa: 0, traducao: 'Ela é do Brasil.' },
-    { instrucao: 'Where is Oliver from?', frase: "He's from ___.", opcoes: ['England', 'Australia', 'Canada'], certa: 1, traducao: 'Ele é da Austrália.' },
-    { instrucao: 'Where does Oliver live?', frase: 'In ___.', opcoes: ['Melbourne', 'London', 'Sydney'], certa: 2, traducao: 'Em Sydney.' },
-    { instrucao: 'Where does Bruna live?', frase: 'In ___.', opcoes: ['Florianópolis', 'São Paulo', 'Sydney'], certa: 0, traducao: 'Em Florianópolis.' },
-    { instrucao: 'What does Oliver say about Brazil?', frase: 'Brazil is ___!', opcoes: ['nice, too', 'beautiful', 'great'], certa: 1, traducao: 'O Brasil é lindo!' },
-    { instrucao: 'How is Bruna?', frase: "She's ___.", opcoes: ['from Sydney', 'Oliver', 'good'], certa: 2, traducao: 'Ela está bem.' },
-    { instrucao: 'Who is Ali?', frase: "Oliver's ___.", opcoes: ['friend', 'teacher', 'brother'], certa: 0, traducao: 'O amigo do Oliver.' },
-    { instrucao: 'Where is the conversation?', frase: 'At a ___.', opcoes: ['hotel', 'birthday party', 'school'], certa: 1, traducao: 'Numa festa de aniversário.' }
+    prox(1, ["Yes, I am. I want presents for my family.", "Yes, I do. I want presents for my family.", "Yes, I am. I wants presents for my family."], 0, "Sim, estou. Quero presentes para a minha família."),
+    prox(2, ["Cool! What do your sister want?", "Cool! What does your sister wants?", "Cool! What does your sister want?"], 2, "Legal! O que a sua irmã quer?"),
+    prox(3, ["She want a phone case.", "She wanting a phone case.", "She wants a phone case."], 2, "Ela quer uma capinha de celular."),
+    prox(4, ["And your brother? Do he want a video game?", "And your brother? Does he wants a video game?", "And your brother? Does he want a video game?"], 2, "E o seu irmão? Ele quer um videogame?"),
+    prox(5, ["No, he don't. He wants books.", "No, he doesn't. He want books.", "No, he doesn't. He wants books."], 2, "Não, ele não quer. Ele quer livros."),
+    prox(6, ["Books? Nice! What does your mom want?", "Books? Nice! What do your mom want?", "Books? Nice! What does your mom wants?"], 0, "Livros? Que legal! O que a sua mãe quer?"),
+    prox(7, ["She wants perfume, but she don't want make-up.", "She wants perfume, but she doesn't want make-up.", "She want perfume, but she doesn't want make-up."], 1, "Ela quer perfume, mas não quer maquiagem."),
+    prox(9, ["He wants a mug and chocolate.", "He want a mug and chocolate.", "He don't wants a mug and chocolate."], 0, "Ele quer uma caneca e chocolate."),
+    prox(10, ["What does you want for Christmas, Leo?", "What do you want for Christmas, Leo?", "What do you wants for Christmas, Leo?"], 1, "O que você quer de Natal, Leo?"),
+    prox(11, ["I wants sneakers. I don't want socks!", "I want sneakers. I doesn't want socks!", "I want sneakers. I don't want socks!"], 2, "Quero tênis. Não quero meias!"),
+    prox(12, ["Ha ha! Me too. Happy birthday, Leo!", "Ha ha! Me too. Merry Christmas, Leo!", "Ha ha! Me too. Good morning, Leo!"], 1, "Haha! Eu também. Feliz Natal, Leo!"),
+    prox(13, ["Nice to meet you, Mia!", "Merry Christmas, Mia!", "Happy New Year, Mia! See you yesterday!"], 1, "Feliz Natal, Mia!"),
+    { instrucao: "What is Leo doing?", frase: "He's ___.", opcoes: ["Christmas shopping", "at school", "at home"], certa: 0, traducao: "Ele está fazendo compras de Natal." },
+    { instrucao: "What does Leo's sister want?", frase: "She wants ___.", opcoes: ["books", "a phone case", "socks"], certa: 1, traducao: "Ela quer uma capinha de celular." },
+    { instrucao: "Does Leo's brother want a video game?", frase: "___", opcoes: ["Yes, he does.", "No, he don't.", "No, he doesn't."], certa: 2, traducao: "Não, ele não quer." },
+    { instrucao: "What does Leo's brother want?", frase: "He wants ___.", opcoes: ["books", "sneakers", "make-up"], certa: 0, traducao: "Ele quer livros." },
+    { instrucao: "What doesn't Leo's mom want?", frase: "She doesn't want ___.", opcoes: ["perfume", "make-up", "chocolate"], certa: 1, traducao: "Ela não quer maquiagem." },
+    { instrucao: "What does Leo's dad want?", frase: "He wants ___.", opcoes: ["perfume and books", "sneakers and socks", "a mug and chocolate"], certa: 2, traducao: "Ele quer uma caneca e chocolate." },
+    { instrucao: "What does Leo want?", frase: "He wants ___.", opcoes: ["sneakers", "socks", "a phone case"], certa: 0, traducao: "Ele quer tênis." },
+    { instrucao: "Does Leo want socks?", frase: "___", opcoes: ["Yes, he does.", "No, he doesn't.", "No, he isn't."], certa: 1, traducao: "Não, ele não quer." }
   ]
 });
 </script>

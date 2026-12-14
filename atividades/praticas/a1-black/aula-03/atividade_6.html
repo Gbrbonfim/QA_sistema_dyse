@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DYSE · A1 BLACK · Aula 3 · First day of class</title>
+<title>DYSE · A1 BLACK · Aula 3 · A letter to Santa</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,58 +17,55 @@
 <script src="/atividades/praticas/catalogo.js"></script>
 <script src="/atividades/praticas/praticas.js"></script>
 <script>
-/* A1 BLACK · Class 03 · Leitura (Functional Plus - Meeting Someone New)
-   Alinhado aos diálogos do slide (Hello! / How are you? / Good! / What's your name? / Nice to
-   meet you. / So, are you from...? / Oh, really? Where in...?). Conteúdo NOVO: a Emma e o Kenji
-   se conhecem no primeiro dia de um curso. 20 questões: 12 de "próxima fala" + 8 de
-   compreensão. */
+/* A1 BLACK · Class 03 · Leitura (All I Want for Christmas Is You)
+   Alinhado ao Vocabulary (stockings, Santa Claus, fireplace, Christmas tree, toys, presents) e ao Grammar Point: Want. Diálogo novo: Tom e o pai.
+   Conteúdo NOVO (sem trechos da letra da música). 20 questões. */
 const D = [
-  ['Emma', 'Hello! How are you?'],
-  ['Kenji', "Good! What's your name?"],
-  ['Emma', "I'm Emma."],
-  ['Kenji', "Emma, I'm Kenji. Nice to meet you!"],
-  ['Emma', 'Nice to meet you, too!'],
-  ['Kenji', 'So, are you from England?'],
-  ['Emma', "No, I'm not. I'm from Canada."],
-  ['Kenji', 'Oh, really? Where in Canada?'],
-  ['Emma', 'From Vancouver. And you? Where are you from?'],
-  ['Kenji', "I'm from Japan."],
-  ['Emma', 'Oh, nice! Where in Japan?'],
-  ['Kenji', 'I live in Osaka.'],
-  ['Emma', 'Japan is beautiful!'],
-  ['Kenji', 'Thank you! Canada is beautiful, too.'],
-  ['Emma', 'Yes, it is! Oh, the class is starting. See you later, Kenji!'],
-  ['Kenji', 'Bye, Emma!']
+  ["Dad", "Tom, are you writing a letter to Santa Claus?"],
+  ["Tom", "Yes, I am! I want a lot of toys."],
+  ["Dad", "A lot of toys? What toys do you want?"],
+  ["Tom", "I want a robot and a ball."],
+  ["Dad", "Does your sister want toys too?"],
+  ["Tom", "No, she doesn't. She wants felt tips and books."],
+  ["Dad", "Do you want a video game?"],
+  ["Tom", "Yes, I do! And I want new sneakers."],
+  ["Dad", "Do you want socks?"],
+  ["Tom", "No, I don't! Socks are boring."],
+  ["Dad", "Where do we put the letter?"],
+  ["Tom", "In my stocking, near the fireplace!"],
+  ["Dad", "Good idea. And where are the presents on Christmas Day?"],
+  ["Tom", "Next to the Christmas tree!"],
+  ["Dad", "That's right. Good night, Tom!"]
 ];
-const lado = q => q === 'Emma' ? 'a' : 'b';
+const lado = q => q === "Dad" ? 'a' : 'b';
 const prox = (k, opcoes, certa, traducao) => ({
   chat: D.slice(0, k).map(([quem, texto]) => ({ quem, texto, lado: lado(quem) })),
   quemProximo: D[k][0], ladoProximo: lado(D[k][0]), opcoes, certa, completa: D[k][1], traducao
 });
 DysePratica.iniciar({
   course: 'ativ-a1-black', aula: 3, num: 6, tipo: 'escolha',
-  instrucao: 'Read the conversation and choose the next line',
+  instrucao: "Read the conversation and choose the next line",
   itens: [
-    prox(1, ["Good! What's your name?", "I'm from Japan! What's your name?", "Good! Where's your name?"], 0, 'Bem! Qual é o seu nome?'),
-    prox(2, ["I'm from Emma.", "I'm Emma.", "I Emma."], 1, 'Sou a Emma.'),
-    prox(3, ["Emma, I'm Kenji. Nice to meet you, too!", "Emma, I'm Kenji. See you later!", "Emma, I'm Kenji. Nice to meet you!"], 2, 'Emma, sou o Kenji. Prazer em te conhecer!'),
-    prox(4, ['Nice to meet you, too!', 'Nice to meet you, two!', 'Nice meet you, too!'], 0, 'Prazer em te conhecer também!'),
-    prox(5, ['So, is you from England?', 'So, are you from England?', 'So, are you England?'], 1, 'Então, você é da Inglaterra?'),
-    prox(6, ["No, I don't. I'm from Canada.", "No, I'm not. I'm Canada.", "No, I'm not. I'm from Canada."], 2, 'Não. Sou do Canadá.'),
-    prox(7, ['Oh, really? Where in Canada?', 'Oh, really? Where from Canada?', 'Oh, really? What in Canada?'], 0, 'Ah, é mesmo? De onde no Canadá?'),
-    prox(8, ['From Vancouver. And you? Where is you from?', 'From Vancouver. And you? Where are you from?', 'In Vancouver. And you? How are you from?'], 1, 'De Vancouver. E você? De onde você é?'),
-    prox(10, ['Oh, nice! Where on Japan?', 'Oh, nice! Where are Japan?', 'Oh, nice! Where in Japan?'], 2, 'Ah, legal! De onde no Japão?'),
-    prox(11, ['I live in Osaka.', 'I living in Osaka.', 'I live from Osaka.'], 0, 'Moro em Osaka.'),
-    prox(13, ["You're welcome! Canada is beautiful, too.", 'Thank you! Canada is beautiful, too.', 'Thank you! Canada are beautiful, too.'], 1, 'Obrigado! O Canadá é lindo também.'),
-    prox(15, ['Nice to meet you, Emma!', 'Hi, Emma!', 'Bye, Emma!'], 2, 'Tchau, Emma!'),
-    { instrucao: 'How is Kenji?', frase: "He's ___.", opcoes: ['good', 'from Canada', 'Emma'], certa: 0, traducao: 'Ele está bem.' },
-    { instrucao: 'Is Emma from England?', frase: '___', opcoes: ['Yes, she is.', "No, she isn't.", "No, she doesn't."], certa: 1, traducao: 'Não.' },
-    { instrucao: 'Where is Emma from?', frase: "She's from ___.", opcoes: ['England', 'Japan', 'Canada'], certa: 2, traducao: 'Ela é do Canadá.' },
-    { instrucao: 'Where in Canada?', frase: 'From ___.', opcoes: ['Vancouver', 'Toronto', 'Osaka'], certa: 0, traducao: 'De Vancouver.' },
-    { instrucao: 'Where is Kenji from?', frase: "He's from ___.", opcoes: ['South Korea', 'Japan', 'China'], certa: 1, traducao: 'Ele é do Japão.' },
-    { instrucao: 'Where does Kenji live?', frase: 'In ___.', opcoes: ['Tokyo', 'Vancouver', 'Osaka'], certa: 2, traducao: 'Em Osaka.' },
-    { instrucao: 'What does Emma say about Japan?', frase: 'Japan is ___!', opcoes: ['beautiful', 'nice, too', 'great'], certa: 0, traducao: 'O Japão é lindo!' },
-    { instrucao: 'What do they say at the end?', frase: '___', opcoes: ['Nice to meet you!', 'See you later! / Bye!', 'How are you?'], certa: 1, traducao: 'Até mais! / Tchau!' }
+    prox(1, ["Yes, I am! I wants a lot of toys.", "Yes, I do! I want a lot of toys.", "Yes, I am! I want a lot of toys."], 2, "Sim, estou! Quero muitos brinquedos."),
+    prox(2, ["A lot of toys? What toys do you want?", "A lot of toys? What toys does you want?", "A lot of toys? What toys you wants?"], 0, "Muitos brinquedos? Que brinquedos você quer?"),
+    prox(3, ["I wants a robot and a ball.", "I want a robot and a ball.", "I want a robot and a balls."], 1, "Quero um robô e uma bola."),
+    prox(4, ["Do your sister want toys too?", "Does your sister wants toys too?", "Does your sister want toys too?"], 2, "A sua irmã também quer brinquedos?"),
+    prox(5, ["No, she doesn't. She wants felt tips and books.", "No, she don't. She wants felt tips and books.", "No, she doesn't. She want felt tips and books."], 0, "Não, ela não quer. Ela quer canetinhas e livros."),
+    prox(6, ["Does you want a video game?", "Do you want a video game?", "Do you wants a video game?"], 1, "Você quer um videogame?"),
+    prox(7, ["Yes, I do! And I want new sneakers.", "Yes, I does! And I want new sneakers.", "Yes, I am! And I want new sneakers."], 0, "Sim, quero! E quero tênis novos."),
+    prox(9, ["No, I doesn't! Socks are boring.", "No, I not! Socks are boring.", "No, I don't! Socks are boring."], 2, "Não, não quero! Meias são chatas."),
+    prox(10, ["Where does we put the letter?", "Where do we put the letter?", "Where we put the letter?"], 1, "Onde colocamos a carta?"),
+    prox(11, ["In my stocking, near the fireplace!", "In my toy, near the Santa Claus!", "In my stocking, near the presents chocolate!"], 0, "Na minha meia de Natal, perto da lareira!"),
+    prox(13, ["Next to the fireplace Christmas!", "Next to the Santa tree!", "Next to the Christmas tree!"], 2, "Ao lado da árvore de Natal!"),
+    prox(14, ["That's right. Good morning, Tom!", "That's right. Good night, Tom!", "That's right. Merry birthday, Tom!"], 1, "Isso mesmo. Boa noite, Tom!"),
+    { instrucao: "What is Tom writing?", frase: "A letter to ___.", opcoes: ["Santa Claus", "his sister", "his dad"], certa: 0, traducao: "Uma carta para o Papai Noel." },
+    { instrucao: "What toys does Tom want?", frase: "He wants ___.", opcoes: ["a doll and a car", "a robot and a ball", "a robot and a mug"], certa: 1, traducao: "Ele quer um robô e uma bola." },
+    { instrucao: "Does Tom's sister want toys?", frase: "___", opcoes: ["Yes, she does.", "No, she don't.", "No, she doesn't."], certa: 2, traducao: "Não, ela não quer." },
+    { instrucao: "What does Tom's sister want?", frase: "She wants ___.", opcoes: ["felt tips and books", "sneakers and socks", "a video game"], certa: 0, traducao: "Ela quer canetinhas e livros." },
+    { instrucao: "Does Tom want a video game?", frase: "___", opcoes: ["No, he doesn't.", "Yes, he does.", "Yes, he is."], certa: 1, traducao: "Sim, ele quer." },
+    { instrucao: "What doesn't Tom want?", frase: "He doesn't want ___.", opcoes: ["sneakers", "a video game", "socks"], certa: 2, traducao: "Ele não quer meias." },
+    { instrucao: "Where does Tom put the letter?", frase: "In his ___.", opcoes: ["stocking", "sneakers", "book"], certa: 0, traducao: "Na meia de Natal dele." },
+    { instrucao: "Where are the presents on Christmas Day?", frase: "Next to the ___.", opcoes: ["fireplace", "Christmas tree", "door"], certa: 1, traducao: "Ao lado da árvore de Natal." }
   ]
 });
 </script>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DYSE · A1 BLACK · Aula 3 · What do you say?</title>
+<title>DYSE · A1 BLACK · Aula 3 · Christmas things</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,45 +17,45 @@
 <script src="/atividades/praticas/catalogo.js"></script>
 <script src="/atividades/praticas/praticas.js"></script>
 <script>
-/* A1 BLACK · Class 03 · Escuta (Functional Plus - Meeting Someone New)
-   Alinhado aos diálogos do slide: Hi! / Hello! / How are you? / What's your name? / Nice to
-   meet you. / Nice to meet you, too. / Where are you from? / Where in...? / See you later. /
-   Bye!. Conteúdo NOVO: o aluno ouve uma fala e escolhe a melhor resposta. 24 questões. */
+/* A1 BLACK · Class 03 · Escuta (All I Want for Christmas Is You)
+   Alinhado ao Vocabulary do slide (stockings, Santa Claus, the fireplace, the Christmas tree, toys, presents).
+   Conteúdo NOVO (sem trechos da letra da música). 24 questões. */
+const EMO = {"stockings": "1f9e6", "Santa Claus": "1f385", "the fireplace": "1f525", "the Christmas tree": "1f384", "toys": "1f9f8", "presents": "1f381"};
 let n = 0;
 const q = (audioTexto, certa, iscas) => {
   const pos = n++ % 4;
-  const ns = iscas.slice(0, 3);
-  ns.splice(pos, 0, certa);
-  return { audioTexto, opcoes: ns.map(c => ({ label: c, icon: 'chat' })), certa: pos };
+  const cs = iscas.slice(0, 3);
+  cs.splice(pos, 0, certa);
+  return { audioTexto, opcoes: cs.map(c => ({ label: c, img: 'https://fonts.gstatic.com/s/e/notoemoji/latest/' + EMO[c] + '/512.png' })), certa: pos };
 };
 DysePratica.iniciar({
   course: 'ativ-a1-black', aula: 3, num: 1, tipo: 'imagem',
-  instrucao: 'Listen and choose the best answer',
+  instrucao: "Listen: which Christmas thing do you hear? (In negative sentences, choose the thing the person WANTS.)",
   itens: [
-    q("What's your name?", "I'm Daniel.", ["I'm from Canada.", 'Nice to meet you, too.', 'See you later!']),
-    q('Nice to meet you.', 'Nice to meet you, too.', ["I'm from Brazil.", 'Good!', 'My name is Ana.']),
-    q('Where are you from?', "I'm from Australia.", ["I'm fine.", "My name's Joe.", 'Bye!']),
-    q('How are you?', "Good! And you?", ["I'm from Turkey.", 'Nice to meet you.', 'In London.']),
-    q("I'm from Mexico.", 'Oh, great! Where in Mexico?', ["What's your name?", 'Nice to meet you, too.', 'Bye!']),
-    q('Where in England?', 'From Manchester.', ["I'm Tom.", 'Good, thanks!', 'Nice to meet you.']),
-    q('See you later!', 'Bye!', ['Nice to meet you.', "I'm from Korea.", 'Where in Brazil?']),
-    q("Hi! I'm Sara.", "Hi, Sara! I'm Leo.", ['Where in Canada?', 'Bye, Sara!', "I'm from Melbourne."]),
-    q('Where do you live?', 'I live in Toronto.', ["I'm Paul.", 'Nice to meet you.', 'Good!']),
-    q('Are you from Canada?', 'Yes, I am.', ['Yes, I do.', 'Nice to meet you.', "I'm Laura."]),
-    q('Hello! How are you?', "I'm good, thanks!", ['From Istanbul.', "My name's Ali.", 'See you later!']),
-    q('Where in Argentina?', 'I live in Buenos Aires.', ["I'm Carla.", 'Nice to meet you, too.', 'Yes, I am.']),
-    q("My name is Jonathan. What's your name?", "I'm Hannah.", ['From London.', 'Nice to meet you, too.', 'Good!']),
-    q('Bye, Mina!', 'Bye! See you later!', ['Nice to meet you.', "I'm from Seoul.", 'Where in Korea?']),
-    q('Where are you from, Ali?', "I'm from Turkey.", ["I'm Ali.", 'Good, and you?', 'Bye!']),
-    q('Brazil is beautiful!', 'Thank you!', ['Nice to meet you.', 'Bye!', "I'm Pedro."]),
-    q('Hi, nice to meet you.', 'Nice to meet you.', ['From Vancouver.', 'See you later.', 'Where in Canada?']),
-    q('Where in Australia?', 'From Melbourne.', ["I'm Justine.", 'Good!', 'Yes, I am.']),
-    q("I'm from South Korea.", 'Oh, nice! Where in South Korea?', ['Nice to meet you, too.', 'Good, thanks!', "What's your name?"]),
-    q('Are you from England?', "No, I'm not. I'm from Canada.", ["No, I don't.", 'Nice to meet you.', 'See you later!']),
-    q("What's your name?", 'My name is Isha.', ['I live in Mumbai.', "I'm from India.", 'Bye!']),
-    q('So, where are you from?', "I'm from Brazil. And you?", ['Nice to meet you, too.', 'Good!', 'Bye, Tom!']),
-    q('Where in Brazil?', 'I live in São Paulo.', ["I'm Pedro.", 'Thank you!', 'Nice to meet you.']),
-    q("Thank you! Turkey is nice, too.", 'Yes, it is.', ['Yes, I am.', "I'm from Turkey.", 'Nice to meet you.'])
+    q("Look! The Christmas tree is beautiful.", "the Christmas tree", ["toys", "Santa Claus", "the fireplace"]),
+    q("Santa Claus is here!", "Santa Claus", ["the Christmas tree", "stockings", "presents"]),
+    q("I want presents.", "presents", ["stockings", "the fireplace", "the Christmas tree"]),
+    q("The children want toys.", "toys", ["Santa Claus", "presents", "the fireplace"]),
+    q("The stockings are red.", "stockings", ["toys", "the Christmas tree", "Santa Claus"]),
+    q("The fireplace is warm.", "the fireplace", ["presents", "stockings", "toys"]),
+    q("There are many presents.", "presents", ["the Christmas tree", "Santa Claus", "toys"]),
+    q("She wants a toy.", "toys", ["the fireplace", "stockings", "presents"]),
+    q("My Christmas tree is big and green.", "the Christmas tree", ["stockings", "presents", "the fireplace"]),
+    q("Santa Claus has a red hat.", "Santa Claus", ["toys", "the fireplace", "stockings"]),
+    q("The stockings are near the fireplace.", "stockings", ["presents", "the Christmas tree", "toys"]),
+    q("It's cold. We sit by the fireplace.", "the fireplace", ["Santa Claus", "toys", "the Christmas tree"]),
+    q("He doesn't want presents. He wants toys.", "toys", ["stockings", "Santa Claus", "the fireplace"]),
+    q("I don't want toys. I want presents.", "presents", ["stockings", "the fireplace", "the Christmas tree"]),
+    q("We have three stockings.", "stockings", ["Santa Claus", "presents", "the Christmas tree"]),
+    q("Who is that? It's Santa Claus!", "Santa Claus", ["the fireplace", "toys", "presents"]),
+    q("The presents are under the tree.", "presents", ["stockings", "the fireplace", "Santa Claus"]),
+    q("The dog is near the fireplace.", "the fireplace", ["the Christmas tree", "presents", "toys"]),
+    q("Our Christmas tree has lights.", "the Christmas tree", ["Santa Claus", "stockings", "the fireplace"]),
+    q("These toys are for the children.", "toys", ["stockings", "the Christmas tree", "Santa Claus"]),
+    q("Santa Claus is very happy today.", "Santa Claus", ["toys", "the Christmas tree", "stockings"]),
+    q("My stockings are on the wall.", "stockings", ["the fireplace", "Santa Claus", "presents"]),
+    q("Do you want toys for Christmas?", "toys", ["the Christmas tree", "stockings", "the fireplace"]),
+    q("They want a Christmas tree.", "the Christmas tree", ["presents", "the fireplace", "Santa Claus"])
   ]
 });
 </script>

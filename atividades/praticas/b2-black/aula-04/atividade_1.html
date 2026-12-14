@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DYSE · B2 BLACK · Aula 4 · Pickles, packets and pungent smells</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/atividades/praticas/praticas.css">
+</head>
+<body>
+<div id="dyseAuthGate"><div class="dyse-spinner"></div><p>dyse</p></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/assets/dyse-auth.js"></script>
+<script src="/atividades/praticas/catalogo.js"></script>
+<script src="/atividades/praticas/praticas.js"></script>
+<script>
+/* B2 BLACK · Class 04 · Escuta (The Grinch Stole My Fries!)
+   Alinhado ao Vocabulary (seasoning, dill pickles, make a mess, packet, shake, pungent) e às expressões do texto (a twist, launch, collectible, have a sweet tooth, plush toy).
+   Conteúdo NOVO, frases de nível B2. 24 questões. */
+let n = 0;
+const q = (audioTexto, certa, iscas, icon) => {
+  const pos = n++ % 3;
+  const ns = iscas.slice(0, 2);
+  ns.splice(pos, 0, certa);
+  return { audioTexto, opcoes: ns.map(c => ({ label: c, icon })), certa: pos };
+};
+DysePratica.iniciar({
+  course: 'ativ-b2-black', aula: 4, num: 1, tipo: 'imagem',
+  instrucao: "Listen and choose the best answer",
+  itens: [
+    { instrucao: "Listen. Which word or expression is it?", ...q("A mix of salt, herbs or spices that you add to food to give it more flavour.", "seasoning", ["packet", "plush toy"], "restaurant") },
+    { instrucao: "Listen. Which word or expression is it?", ...q("Small cucumbers kept in vinegar with a herb. They taste sour.", "dill pickles", ["seasoning", "a twist"], "restaurant") },
+    { instrucao: "Listen. Which word or expression is it?", ...q("To make a place dirty or untidy, often by accident.", "make a mess", ["shake", "launch"], "restaurant") },
+    { instrucao: "Listen. Which word or expression is it?", ...q("A small paper or plastic container with something inside, like sugar or ketchup.", "packet", ["seasoning", "collectible"], "restaurant") },
+    { instrucao: "Listen. Which word or expression is it?", ...q("To move something up and down quickly, for example a bottle or a bag.", "shake", ["launch", "make a mess"], "restaurant") },
+    { instrucao: "Listen. Which word or expression is it?", ...q("A very strong smell or taste, sometimes a little unpleasant.", "pungent", ["collectible", "sour tooth"], "restaurant") },
+    { instrucao: "Listen. Which word or expression is it?", ...q("A new or unexpected change to something familiar.", "a twist", ["a packet", "a launch party"], "menu_book") },
+    { instrucao: "Listen. Which word or expression is it?", ...q("To introduce a new product to the public for the first time.", "launch", ["shake", "collect"], "menu_book") },
+    { instrucao: "Listen. Which word or expression is it?", ...q("Something designed for people to keep and collect, like special socks or cards.", "collectible", ["pungent", "seasoning"], "menu_book") },
+    { instrucao: "Listen. Which word or expression is it?", ...q("To really enjoy eating sweet food, like cake and ice cream.", "have a sweet tooth", ["make a mess", "have a twist"], "menu_book") },
+    { instrucao: "Listen. Which word or expression is it?", ...q("A soft toy filled with soft material, like a small teddy bear.", "plush toy", ["dill pickle", "packet"], "menu_book") },
+    { instrucao: "Listen. Which word or expression is it?", ...q("A product that is only sold for a short time.", "limited-edition", ["collectible", "pungent"], "menu_book") },
+    { instrucao: "Listen. Which word or expression is it?", ...q("Put the fries in the bag, close it and ___ it for ten seconds.", "shake", ["launch", "collect"], "restaurant") },
+    { instrucao: "Listen. Which word or expression is it?", ...q("Open the ___ carefully and pour the powder on the fries.", "packet", ["pickle", "twist"], "restaurant") },
+    { instrucao: "Listen. Which word or expression is it?", ...q("Some people love ___ on their burger, but others think they're too sour.", "dill pickles", ["plush toys", "packets"], "restaurant") },
+    { instrucao: "Listen. Which word or expression is it?", ...q("Durian is a fruit with such a ___ smell that some hotels ban it.", "pungent", ["collectible", "sweet"], "restaurant") },
+    { instrucao: "Listen. Which word or expression is it?", ...q("My kids always ___ when they try to eat spaghetti.", "make a mess", ["have a sweet tooth", "launch"], "restaurant") },
+    { instrucao: "Listen. Which word or expression is it?", ...q("This chicken is a bit bland. Can you pass me the ___?", "seasoning", ["packet of toys", "plush toy"], "restaurant") },
+    { instrucao: "Listen. Which word or expression is it?", ...q("Green mayonnaise is a fun ___ on a classic sauce.", "twist", ["packet", "mess"], "menu_book") },
+    { instrucao: "Listen. Which word or expression is it?", ...q("The company will ___ a new pistachio milkshake next week.", "launch", ["shake", "season"], "menu_book") },
+    { instrucao: "Listen. Which word or expression is it?", ...q("My little brother wants every Grinch ___ from the Happy Meal.", "plush toy", ["seasoning", "dill pickle"], "menu_book") },
+    { instrucao: "Listen. Which word or expression is it?", ...q("I ___, so I'd definitely order the pistachio sundae.", "have a sweet tooth", ["make a mess", "am pungent"], "menu_book") },
+    { instrucao: "Listen. Which word or expression is it?", ...q("Those Grinch socks are ___ items, so fans try to get every colour.", "collectible", ["pungent", "seasoned"], "menu_book") },
+    { instrucao: "Listen. Which word or expression is it?", ...q("It's a ___ menu, so it will disappear after Christmas.", "limited-edition", ["pungent", "plush"], "menu_book") }
+  ]
+});
+</script>
+</body>
+</html>
