@@ -100,7 +100,18 @@ html.dyse-auth-ready #dyseAuthGate{display:none;}
 .app-shell{display:flex; align-items:stretch; height:100vh; overflow:hidden; position:relative; z-index:1;}
 .sidebar{
   flex:none; width:250px; height:100%; background:var(--amaranth); color:var(--antique-soft);
-  display:flex; flex-direction:column; padding:24px 18px; overflow-y:auto;
+  display:flex; flex-direction:column; padding:24px 18px; overflow-y:auto; scrollbar-width:none;
+}
+.sidebar::-webkit-scrollbar{display:none;}
+/* Tela baixa (ou zoom alto): menu mais compacto pra caber inteiro. */
+@media (min-width:901px) and (max-height:820px){
+  .app-shell .sidebar{padding:14px 18px 10px;}
+  .sidebar .sidebar-brand{margin-bottom:10px;}
+  .sidebar .sidebar-logo{height:26px; margin-bottom:6px;}
+  .sidebar .sidebar-nav{gap:2px;}
+  .sidebar .sidebar-item{padding:clamp(3px, calc((100vh - 520px) / 34), 11px) 14px;}
+  .sidebar .sidebar-footer{margin-top:8px; gap:6px;}
+  .sidebar .sidebar-help{padding-top:5px; padding-bottom:5px; line-height:1.3;}
 }
 .sidebar-brand{margin-bottom:26px;}
 .sidebar-logo{height:32px; width:auto; display:block; margin-bottom:10px;}
@@ -807,6 +818,49 @@ tr.pag-detalhe-row .dash-table th{background:transparent; color:var(--seal-soft)
 .auth-tab{flex:1; text-align:center; padding:9px; border-radius:999px; font-weight:700; font-size:.85rem; cursor:pointer; color:var(--seal-soft); border:none; background:transparent; white-space:nowrap;}
 .auth-tab.active{background:var(--amaranth); color:#fff;}
 .fin-subtabs{max-width:640px; margin-bottom:22px;}
+/* Abas do Financeiro + filtro do mês (Pagamentos) na mesma linha; quando não
+   cabe, o filtro desce pra linha de baixo. */
+.fin-topbar{display:flex; flex-wrap:wrap; align-items:center; gap:12px 16px; margin-bottom:22px;}
+.fin-topbar .fin-subtabs{flex:0 1 640px; margin-bottom:0;}
+.fin-topbar .dash-filter{margin:0; flex:0 1 auto; min-width:0; align-items:center;}
+
+/* Pagamentos: a tabela se ajusta à largura disponível, sem barra de rolagem.
+   A medida é a do painel (container), não a da tela, porque o menu lateral e
+   o zoom do navegador mudam o espaço que sobra. */
+#finPanelPagamentos{container-type:inline-size;}
+#pagamentosTable > thead > tr > th, #pagamentosTable > tbody > tr.pag-row > td{padding:10px 8px;}
+#pagamentosTable > thead > tr > th{font-size:.7rem; letter-spacing:.02em;}
+#pagamentosTable > tbody > tr.pag-row > td{font-size:.8rem;}
+#pagamentosTable .pag-valor{white-space:nowrap;}
+#pagamentosTable .pill-count{line-height:1.35;}
+#pagamentosTable .pag-row .btn{padding:7px 12px; font-size:.74rem; line-height:1.3; justify-content:center; text-align:center;}
+@container (max-width:1080px){
+  #pagamentosTable{background:transparent; box-shadow:none; border-radius:0; overflow:visible;}
+  #pagamentosTable, #pagamentosTable > tbody{display:block;}
+  #pagamentosTable > thead{display:none;}
+  #pagamentosTable > tbody > tr.pag-row{
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(112px, 1fr)); gap:12px 14px;
+    background:#fff; border:1px solid #f0e3d2; border-radius:var(--radius-md); box-shadow:var(--shadow-card);
+    padding:14px 16px; margin-bottom:14px;
+  }
+  #pagamentosTable > tbody > tr.pag-row > td{display:block; padding:0; border:none; background:none; max-width:none !important; min-width:0;}
+  #pagamentosTable > tbody > tr.pag-row > td::before{
+    content:attr(data-label); display:block; font-weight:700; font-size:.66rem; text-transform:uppercase;
+    letter-spacing:.04em; color:var(--seal-soft); opacity:.65; margin-bottom:3px;
+  }
+  #pagamentosTable > tbody > tr.pag-row > td.pag-nome{grid-column:1 / -1; font-size:.95rem; font-weight:700;}
+  #pagamentosTable > tbody > tr.pag-row > td.pag-nome::before,
+  #pagamentosTable > tbody > tr.pag-row > td.pag-acoes::before{display:none;}
+  #pagamentosTable > tbody > tr.pag-row > td.pag-desc,
+  #pagamentosTable > tbody > tr.pag-row > td.pag-acoes{grid-column:1 / -1;}
+  #pagamentosTable > tbody > tr.pag-detalhe-row[style*="table-row"]{display:block !important; margin:-6px 0 14px;}
+  #pagamentosTable > tbody > tr.pag-detalhe-row > td{display:block; border:none; border-radius:var(--radius-md);}
+  #pagamentosTable > tbody > tr:not(.pag-row):not(.pag-detalhe-row),
+  #pagamentosTable > tbody > tr:not(.pag-row):not(.pag-detalhe-row) > td{display:block;}
+}
+@container (max-width:480px){
+  #pagamentosTable .pag-detalhe-row .dash-table th, #pagamentosTable .pag-detalhe-row .dash-table td{padding:8px 4px; font-size:.74rem;}
+}
 
 /* ---------- TOGGLE / CHIP LIST (matérias e turmas por professor) ---------- */
 .dyse-toggle{position:relative; display:inline-block; width:40px; height:22px; flex:none;}
@@ -1242,6 +1296,7 @@ body.dyse-modal-open{overflow:hidden;}
   <div id="panelSpeaking" style="display:none;"><div id="speakingWrap"></div></div>
 
   <div id="panelFinanceiro" style="display:none;">
+    <div class="fin-topbar">
     <div class="auth-tabs fin-subtabs">
       <button type="button" class="auth-tab active" id="finTabModalidades" onclick="showFinPanel('modalidades')">Modalidades</button>
       <button type="button" class="auth-tab" id="finTabPagamentos" onclick="showFinPanel('pagamentos')">Pagamentos</button>
@@ -1249,6 +1304,11 @@ body.dyse-modal-open{overflow:hidden;}
       <button type="button" class="auth-tab" id="finTabSubstituicoes" onclick="showFinPanel('substituicoes')">Substituições</button>
       <button type="button" class="auth-tab" id="finTabFechamento" onclick="showFinPanel('fechamento')">Fechamento</button>
       <button type="button" class="auth-tab" id="finTabCobrancas" onclick="showFinPanel('cobrancas')">Cobranças (Asaas)</button>
+    </div>
+      <div class="dash-filter" id="finFiltroPagamentos" style="display:none;">
+        <input type="month" id="pagamentosMes" onchange="loadPagamentosMes()">
+        <button type="button" class="btn btn-ghost btn-sm" onclick="loadPagamentosMes()"><span class="msr" aria-hidden="true">refresh</span> Atualizar mês</button>
+      </div>
     </div>
 
     <!-- Modalidades e valores -->
@@ -1288,11 +1348,7 @@ body.dyse-modal-open{overflow:hidden;}
 
     <!-- Pagamentos aos professores -->
     <div id="finPanelPagamentos" style="display:none;">
-      <div class="dash-filter">
-        <input type="month" id="pagamentosMes" onchange="loadPagamentosMes()">
-        <button type="button" class="btn btn-ghost btn-sm" onclick="loadPagamentosMes()"><span class="msr" aria-hidden="true">refresh</span> Atualizar mês</button>
-      </div>
-      <div style="overflow-x:auto;">
+      <div>
         <table class="dash-table" id="pagamentosTable">
           <thead>
             <tr><th>Professor</th><th>Alunos</th><th>Modalidades</th><th>Total previsto</th><th>Extras</th><th>Descontos</th><th>Descrição</th><th>A pagar</th><th>Total pago</th><th>Status</th><th>Data pagamento</th><th>Ações</th></tr>
@@ -4412,6 +4468,7 @@ body.dyse-modal-open{overflow:hidden;}
       document.getElementById('finTab' + capitalize(p)).classList.toggle('active', p===which);
       document.getElementById('finPanel' + capitalize(p)).style.display = p===which ? 'block' : 'none';
     });
+    document.getElementById('finFiltroPagamentos').style.display = which === 'pagamentos' ? '' : 'none';
     if(which === 'cobrancas') loadAsaasCobrancas();
     if(which === 'substituicoes') loadSubstituicoes();
     if(which === 'pagamentos' && !document.getElementById('pagamentosMes').value){
@@ -5699,18 +5756,18 @@ body.dyse-modal-open{overflow:hidden;}
         '</tr>'
       ).join('');
       return '<tr class="pag-row" onclick="togglePagamentoDetalhe(\'' + r.profId + '\')">' +
-        '<td><span class="pag-chevron" id="pagChevron-' + r.profId + '">›</span>' + escapeHtmlLocal(r.professor ? (r.professor.full_name || '') : '(professor removido)') + '</td>' +
-        '<td><span class="pill-count">' + r.linhas.length + '</span></td>' +
-        '<td style="font-size:.78rem;">' + escapeHtmlLocal(r.modalidadesTexto) + '</td>' +
-        '<td>' + formatMoney(r.totalPrevisto) + '</td>' +
-        '<td>' + (r.totalExtras > 0 ? '<span style="color:#1e6b34;">+ ' + formatMoney(r.totalExtras) + '</span>' : '-') + '</td>' +
-        '<td>' + (r.totalDescontos > 0 ? '<span style="color:var(--bad);">− ' + formatMoney(r.totalDescontos) + '</span>' : '-') + '</td>' +
-        '<td style="font-size:.76rem; max-width:220px; white-space:normal;">' + (r.descricaoTexto ? escapeHtmlLocal(r.descricaoTexto) : '-') + '</td>' +
-        '<td><b>' + formatMoney(r.aPagar) + '</b></td>' +
-        '<td>' + (r.totalPago > 0 ? formatMoney(r.totalPago) : '-') + '</td>' +
-        '<td>' + statusBadge(r.status) + '</td>' +
-        '<td>' + (r.pagamento && r.pagamento.data_pagamento ? formatDateBR(r.pagamento.data_pagamento) : '-') + '</td>' +
-        '<td><button type="button" class="btn btn-ghost btn-sm" onclick="event.stopPropagation(); openPagamentoModal(\'' + r.profId + '\')">Registrar pagamento</button></td>' +
+        '<td class="pag-nome"><span class="pag-chevron" id="pagChevron-' + r.profId + '">›</span>' + escapeHtmlLocal(r.professor ? (r.professor.full_name || '') : '(professor removido)') + '</td>' +
+        '<td data-label="Alunos"><span class="pill-count">' + r.linhas.length + '</span></td>' +
+        '<td data-label="Modalidades" style="font-size:.78rem;">' + escapeHtmlLocal(r.modalidadesTexto) + '</td>' +
+        '<td class="pag-valor" data-label="Total previsto">' + formatMoney(r.totalPrevisto) + '</td>' +
+        '<td class="pag-valor" data-label="Extras">' + (r.totalExtras > 0 ? '<span style="color:#1e6b34;">+ ' + formatMoney(r.totalExtras) + '</span>' : '-') + '</td>' +
+        '<td class="pag-valor" data-label="Descontos">' + (r.totalDescontos > 0 ? '<span style="color:var(--bad);">− ' + formatMoney(r.totalDescontos) + '</span>' : '-') + '</td>' +
+        '<td class="pag-desc" data-label="Descrição" style="font-size:.76rem; max-width:220px; white-space:normal;">' + (r.descricaoTexto ? escapeHtmlLocal(r.descricaoTexto) : '-') + '</td>' +
+        '<td class="pag-valor" data-label="A pagar"><b>' + formatMoney(r.aPagar) + '</b></td>' +
+        '<td class="pag-valor" data-label="Total pago">' + (r.totalPago > 0 ? formatMoney(r.totalPago) : '-') + '</td>' +
+        '<td data-label="Status">' + statusBadge(r.status) + '</td>' +
+        '<td class="pag-valor" data-label="Data pagamento">' + (r.pagamento && r.pagamento.data_pagamento ? formatDateBR(r.pagamento.data_pagamento) : '-') + '</td>' +
+        '<td class="pag-acoes"><button type="button" class="btn btn-ghost btn-sm" onclick="event.stopPropagation(); openPagamentoModal(\'' + r.profId + '\')">Registrar pagamento</button></td>' +
       '</tr>' +
       '<tr class="pag-detalhe-row" id="' + detalheId + '" style="display:none;">' +
         '<td colspan="12">' +
