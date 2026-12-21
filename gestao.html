@@ -923,6 +923,60 @@ body.dyse-modal-open{overflow:hidden;}
 /* o modal de atividades precisa de mais largura pra caber o preview */
 #materiaModal .report-modal-panel{width:min(900px, 94vw);}
 #curriculoModal .report-modal-panel{width:min(820px, 94vw);}
+/* ---------- Modal de pagamento do professor: resumo do mês em cima,
+   pagamentos à esquerda, extras e descontos à direita (uma coluna no celular) */
+#pagamentoModal .report-modal-panel{width:min(920px, 94vw);}
+.pgm-sub{margin:2px 0 0; font-size:.8rem; color:var(--seal-soft);}
+#pagamentoModalBody{background:#fffaf4;}
+.pgm-card{background:#fff; border:1px solid #f0e3d2; border-radius:var(--radius-md); padding:16px 18px;}
+.pgm-resumo{margin-bottom:16px;}
+.pgm-resumo-top{display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:10px 20px;}
+.pgm-k{display:block; font-size:.76rem; color:var(--seal-soft);}
+.pgm-falta{display:block; font-size:1.7rem; font-weight:700; line-height:1.25; color:var(--amaranth); font-variant-numeric:tabular-nums;}
+.pgm-falta.ok{color:var(--ok);}
+.pgm-conta{display:flex; flex-wrap:wrap; gap:8px 22px; font-variant-numeric:tabular-nums;}
+.pgm-conta b{display:block; font-size:.95rem; font-weight:600; white-space:nowrap;}
+.pgm-conta .mais b{color:#1e6b34;} .pgm-conta .menos b{color:var(--bad);}
+.pgm-barra{height:8px; border-radius:999px; background:#f6e8d8; overflow:hidden; margin:14px 0 6px;}
+.pgm-barra span{display:block; height:100%; border-radius:999px; background:var(--ok);}
+.pgm-barra-leg{display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; font-size:.8rem; color:var(--seal-soft); font-variant-numeric:tabular-nums;}
+.pgm-grid{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:16px; align-items:start;}
+.pgm-col{display:grid; gap:16px; min-width:0;}
+.pgm-head{display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:34px;}
+.pgm-head h4{margin:0; font-size:.95rem; font-weight:600; color:var(--seal);}
+.pgm-head h4 span{font-weight:500; color:var(--seal-soft); font-size:.82rem; margin-left:6px; font-variant-numeric:tabular-nums;}
+.pgm-add[aria-expanded="true"] .msr{transform:rotate(45deg);}
+.pgm-add .msr{transition:transform .2s;}
+.pgm-form{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:12px 0 4px; padding:14px; background:var(--antique-soft); border-radius:var(--radius-sm);}
+.pgm-form[hidden]{display:none;}
+.pgm-form .gestao-field{min-width:0;}
+.pgm-form .gestao-field input, .pgm-form .gestao-field select{width:100%; background-color:#fff;}
+.pgm-form .full{grid-column:1 / -1;}
+.pgm-form .btn{justify-content:center;}
+.pgm-form .gestao-hint{margin:0; opacity:1;}
+.pgm-item{display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:2px 10px; padding:11px 0; border-top:1px solid #f4e9db;}
+.pgm-list > .pgm-item:first-child{border-top:none;}
+.pgm-item-t{font-size:.87rem; font-weight:600; color:var(--seal); overflow-wrap:anywhere;}
+.pgm-item-s{font-size:.77rem; color:var(--seal-soft); overflow-wrap:anywhere;}
+.pgm-item-v{font-size:.92rem; font-weight:700; white-space:nowrap; font-variant-numeric:tabular-nums;}
+.pgm-item-v.mais{color:#1e6b34;} .pgm-item-v.menos{color:var(--bad);} .pgm-item-v.anulado{text-decoration:line-through; opacity:.6;}
+.pgm-item .btn-xs{margin-top:6px;}
+.pgm-del{width:36px; height:36px; border:none; border-radius:50%; background:transparent; color:var(--seal-soft); cursor:pointer; display:inline-flex; align-items:center; justify-content:center; font-size:16px;}
+.pgm-del .msr{vertical-align:0;}
+.pgm-del:hover{background:#fbeceb; color:var(--bad);}
+.pgm-del:focus-visible, .pgm-add:focus-visible{outline:2px solid var(--amaranth); outline-offset:2px;}
+.pgm-vazio{margin:0; padding:10px 0 4px; font-size:.83rem; color:var(--seal-soft);}
+@media (max-width:760px){
+  .pgm-grid{grid-template-columns:minmax(0,1fr);}
+  .pgm-card{padding:14px;}
+  .pgm-del{width:44px; height:44px;}
+  .pgm-item{column-gap:6px;}
+}
+@media (max-width:420px){
+  .pgm-form{grid-template-columns:minmax(0,1fr);}
+  .pgm-head{flex-wrap:wrap;}
+  .pgm-head h4 span{display:block; margin-left:0;}
+}
 .curriculo-row{display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid #f0e3d2;}
 .curriculo-row:last-child{border-bottom:none;}
 .curriculo-num{flex:none; width:26px; font-weight:700; color:var(--seal-soft); font-size:.8rem;}
@@ -1741,7 +1795,7 @@ body.dyse-modal-open{overflow:hidden;}
   <div class="report-modal-backdrop" onclick="closePagamentoModal()"></div>
   <div class="report-modal-panel" role="dialog" aria-modal="true" aria-labelledby="pagamentoModalTitle">
     <div class="report-modal-header">
-      <h3 id="pagamentoModalTitle"></h3>
+      <div><h3 id="pagamentoModalTitle"></h3><p class="pgm-sub" id="pagamentoModalSub"></p></div>
       <button type="button" class="report-modal-close" onclick="closePagamentoModal()" aria-label="Fechar">&times;</button>
     </div>
     <div class="report-modal-body" id="pagamentoModalBody"></div>
@@ -5739,6 +5793,9 @@ body.dyse-modal-open{overflow:hidden;}
       };
     });
 
+    PAGAMENTOS_ROWS = rows;
+    if(CURRENT_PAGAMENTO_PROF_ID) renderPagamentoResumo();
+
     document.getElementById('pagamentosBody').innerHTML = rows.length ? rows.map(r => {
       const detalheId = 'pagDetalhe-' + r.profId;
       const detalheLinhas = r.linhas.slice().sort((a,b) => (a.aluno_nome||'').localeCompare(b.aluno_nome||'')).map(l => {
@@ -5790,60 +5847,156 @@ body.dyse-modal-open{overflow:hidden;}
   }
 
   let CURRENT_PAGAMENTO_PROF_ID = null;
+  let PAGAMENTOS_ROWS = []; // linhas já calculadas da tabela (o resumo do modal usa as mesmas contas)
 
   const PAGAMENTO_STATUS_LABELS = { pendente:'Pendente', pago:'Pago', pago_parcial:'Pago parcialmente', cancelado:'Cancelado' };
 
   async function openPagamentoModal(profId){
     CURRENT_PAGAMENTO_PROF_ID = profId;
     const professor = TEACHERS.find(t => t.id === profId);
-    const pagamento = PAGAMENTOS_CACHE.find(p => p.professor_id === profId);
-    document.getElementById('pagamentoModalTitle').textContent = 'Pagamento — ' + (professor ? professor.full_name : '');
+    document.getElementById('pagamentoModalTitle').textContent = professor ? (professor.full_name || '') : '(professor removido)';
+    document.getElementById('pagamentoModalSub').textContent = 'Pagamento de ' + formatMesLabel(PAGAMENTOS_MES_ATUAL);
+    const carregando = '<p class="pgm-vazio">Carregando...</p>';
+    const cabecalho = (titulo, totalId, formId, botao) =>
+      '<div class="pgm-head"><h4>' + titulo + '<span id="' + totalId + '"></span></h4>' +
+      '<button type="button" class="btn btn-ghost btn-xs pgm-add" aria-expanded="false" aria-controls="' + formId + '" onclick="togglePgmForm(\'' + formId + '\')"><span class="msr" aria-hidden="true">add</span> <span data-abrir="' + botao + '">' + botao + '</span></button></div>';
     document.getElementById('pagamentoModalBody').innerHTML =
-      '<form class="gestao-form gestao-form-col" onsubmit="return handleRegistrarPagamento(event)">' +
-        '<div class="gestao-field"><label>Status</label><select id="pgStatus">' +
-          Object.keys(PAGAMENTO_STATUS_LABELS).map(s => '<option value="' + s + '"' + (pagamento && pagamento.status === s ? ' selected' : '') + '>' + PAGAMENTO_STATUS_LABELS[s] + '</option>').join('') +
-        '</select></div>' +
-        '<div class="gestao-field"><label>Valor efetivamente pago (R$)</label><input type="number" step="0.01" min="0" id="pgValorPago" value="' + (pagamento && pagamento.valor_pago != null ? pagamento.valor_pago : '') + '"></div>' +
-        '<div class="gestao-field"><label>Data do pagamento</label><input type="date" id="pgDataPagamento" value="' + (pagamento ? (pagamento.data_pagamento || '') : '') + '"></div>' +
-        '<div class="gestao-field"><label>Observações</label><input type="text" id="pgObservacoes" value="' + escapeHtmlLocal(pagamento ? (pagamento.observacoes || '') : '') + '"></div>' +
-        '<button type="submit" class="btn btn-primary">Salvar pagamento</button>' +
-      '</form>' +
-      '<div class="report-section-head">Pagamentos extras</div>' +
-      '<p class="gestao-hint">Valor fixo que não vem de aluno (Speaking Club, bônus de coordenação, pagamento retroativo ou outros — use a descrição pra explicar). "Todo mês" entra sozinho a partir deste mês até você encerrar; "Só este mês" vale uma vez. Não precisa mais criar aluno fake.</p>' +
-      '<form class="gestao-form" onsubmit="return handleAddExtraProfessor(event)">' +
-        '<div class="gestao-field" style="flex:1 1 150px;"><label>Tipo</label><select id="extraTipo">' +
-          Object.keys(DYSE_EXTRA_TIPO_LABELS).map(t => '<option value="' + t + '">' + DYSE_EXTRA_TIPO_LABELS[t] + '</option>').join('') +
-        '</select></div>' +
-        '<div class="gestao-field" style="flex:0 1 120px;"><label>Valor (R$)</label><input type="number" step="0.01" min="0" id="extraValor" required></div>' +
-        '<div class="gestao-field" style="flex:0 1 150px;"><label>Repetição</label><select id="extraRecorrencia">' +
-          '<option value="mensal">Todo mês</option>' +
-          '<option value="avulso">Só este mês</option>' +
-        '</select></div>' +
-        '<div class="gestao-field" style="flex:1 1 180px;"><label>Descrição (opcional)</label><input type="text" id="extraDescricao"></div>' +
-        '<button type="submit" class="btn btn-ghost btn-sm">+ Adicionar</button>' +
-      '</form>' +
-      '<div id="extrasProfList"><p class="report-line" style="opacity:.6;">Carregando...</p></div>' +
-      '<div class="report-section-head">Descontos do mês</div>' +
-      '<p class="gestao-hint">Ex.: plano de saúde. A substituição de aulas já entra no Total previsto pela aba Substituições, não precisa lançar aqui de novo.</p>' +
-      '<form class="gestao-form" onsubmit="return handleAddDescontoProfessor(event)">' +
-        '<div class="gestao-field" style="flex:1 1 150px;"><label>Tipo</label><select id="descTipo">' +
-          '<option value="plano_saude">Plano de saúde</option>' +
-          '<option value="substituicao_aulas">Substituição de aulas</option>' +
-          '<option value="outro">Outro</option>' +
-        '</select></div>' +
-        '<div class="gestao-field" style="flex:0 1 120px;"><label>Valor (R$)</label><input type="number" step="0.01" min="0" id="descValor" required></div>' +
-        '<div class="gestao-field" style="flex:1 1 180px;"><label>Descrição (opcional)</label><input type="text" id="descDescricao"></div>' +
-        '<button type="submit" class="btn btn-ghost btn-sm">+ Adicionar</button>' +
-      '</form>' +
-      '<div id="descontosProfList"><p class="report-line" style="opacity:.6;">Carregando...</p></div>' +
-      '<div class="report-section-head">Histórico de pagamentos registrados neste mês</div>' +
-      '<div id="pagamentoHistoricoList"><p class="report-line" style="opacity:.6;">Carregando...</p></div>';
+      '<div class="pgm-card pgm-resumo" id="pgmResumo" aria-live="polite"></div>' +
+      '<div class="pgm-grid">' +
+        '<section class="pgm-card">' +
+          cabecalho('Pagamentos', 'pgmTotalPagos', 'pgmFormPagamento', 'Registrar') +
+          '<form class="pgm-form" id="pgmFormPagamento" hidden onsubmit="return handleRegistrarPagamento(event)">' +
+            '<div class="gestao-field"><label for="pgValorPago">Valor pago (R$)</label><input type="number" step="0.01" min="0" id="pgValorPago" oninput="sugerirStatusPagamento()"></div>' +
+            '<div class="gestao-field"><label for="pgDataPagamento">Data do pagamento</label><input type="date" id="pgDataPagamento"></div>' +
+            '<div class="gestao-field full"><label for="pgStatus">Situação do mês</label><select id="pgStatus" onchange="this.dataset.manual=\'1\'">' +
+              Object.keys(PAGAMENTO_STATUS_LABELS).map(s => '<option value="' + s + '">' + PAGAMENTO_STATUS_LABELS[s] + '</option>').join('') +
+            '</select></div>' +
+            '<div class="gestao-field full"><label for="pgObservacoes">Observação (opcional)</label><input type="text" id="pgObservacoes" placeholder="Ex.: 2º pagamento do mês"></div>' +
+            '<button type="submit" class="btn btn-primary btn-sm full">Salvar pagamento</button>' +
+          '</form>' +
+          '<div class="pgm-list" id="pagamentoHistoricoList">' + carregando + '</div>' +
+        '</section>' +
+        '<div class="pgm-col">' +
+          '<section class="pgm-card">' +
+            cabecalho('Extras', 'pgmTotalExtras', 'pgmFormExtra', 'Adicionar') +
+            '<form class="pgm-form" id="pgmFormExtra" hidden onsubmit="return handleAddExtraProfessor(event)">' +
+              '<p class="gestao-hint full">Valor fixo que não vem de aluno. "Todo mês" se repete até você encerrar.</p>' +
+              '<div class="gestao-field full"><label for="extraTipo">Tipo</label><select id="extraTipo">' +
+                Object.keys(DYSE_EXTRA_TIPO_LABELS).map(t => '<option value="' + t + '">' + DYSE_EXTRA_TIPO_LABELS[t] + '</option>').join('') +
+              '</select></div>' +
+              '<div class="gestao-field"><label for="extraValor">Valor (R$)</label><input type="number" step="0.01" min="0" id="extraValor" required></div>' +
+              '<div class="gestao-field"><label for="extraRecorrencia">Repetição</label><select id="extraRecorrencia">' +
+                '<option value="mensal">Todo mês</option>' +
+                '<option value="avulso">Só este mês</option>' +
+              '</select></div>' +
+              '<div class="gestao-field full"><label for="extraDescricao">Descrição (opcional)</label><input type="text" id="extraDescricao"></div>' +
+              '<button type="submit" class="btn btn-primary btn-sm full">Adicionar extra</button>' +
+            '</form>' +
+            '<div class="pgm-list" id="extrasProfList">' + carregando + '</div>' +
+          '</section>' +
+          '<section class="pgm-card">' +
+            cabecalho('Descontos', 'pgmTotalDescontos', 'pgmFormDesconto', 'Adicionar') +
+            '<form class="pgm-form" id="pgmFormDesconto" hidden onsubmit="return handleAddDescontoProfessor(event)">' +
+              '<p class="gestao-hint full">Substituições lançadas na aba Substituições já entram no previsto. Não lance de novo aqui.</p>' +
+              '<div class="gestao-field"><label for="descTipo">Tipo</label><select id="descTipo">' +
+                '<option value="plano_saude">Plano de saúde</option>' +
+                '<option value="substituicao_aulas">Substituição de aulas</option>' +
+                '<option value="outro">Outro</option>' +
+              '</select></div>' +
+              '<div class="gestao-field"><label for="descValor">Valor (R$)</label><input type="number" step="0.01" min="0" id="descValor" required></div>' +
+              '<div class="gestao-field full"><label for="descDescricao">Descrição (opcional)</label><input type="text" id="descDescricao"></div>' +
+              '<button type="submit" class="btn btn-primary btn-sm full">Adicionar desconto</button>' +
+            '</form>' +
+            '<div class="pgm-list" id="descontosProfList">' + carregando + '</div>' +
+          '</section>' +
+        '</div>' +
+      '</div>';
+    renderPagamentoResumo();
+    document.getElementById('pagamentoModalBody').scrollTop = 0;
+    if(pagamentoFalta() > 0) togglePgmForm('pgmFormPagamento', true); // ainda falta pagar: já abre pronto pra registrar
     document.getElementById('pagamentoModal').classList.add('open');
     document.getElementById('pagamentoModal').setAttribute('aria-hidden','false');
     document.body.classList.add('dyse-modal-open');
     await renderExtrasProfList();
     await renderDescontosProfList();
     await renderPagamentoHistoricoList();
+  }
+
+  function pagamentoRowAtual(){
+    return PAGAMENTOS_ROWS.find(r => r.profId === CURRENT_PAGAMENTO_PROF_ID) || null;
+  }
+  // A pagar − já pago (negativo = pagou a mais).
+  function pagamentoFalta(){
+    const r = pagamentoRowAtual();
+    return r ? Math.round((r.aPagar - r.totalPago) * 100) / 100 : 0;
+  }
+
+  function renderPagamentoResumo(){
+    const el = document.getElementById('pgmResumo');
+    if(!el) return;
+    const r = pagamentoRowAtual();
+    if(!r){ el.innerHTML = '<p class="pgm-vazio">Nenhum valor previsto para este mês.</p>'; return; }
+    const falta = pagamentoFalta();
+    const pct = falta <= 0 ? 100 : r.aPagar > 0 ? Math.max(0, Math.min(100, r.totalPago / r.aPagar * 100)) : 0;
+    const rotulo = falta > 0 ? 'Falta pagar' : (falta < 0 ? 'Pago a mais' : 'Falta pagar');
+    el.innerHTML =
+      '<div class="pgm-resumo-top">' +
+        '<div><span class="pgm-k">' + rotulo + '</span><span class="pgm-falta' + (falta === 0 ? ' ok' : '') + '">' + formatMoney(Math.abs(falta)) + '</span>' + statusBadge(r.status) + '</div>' +
+        '<div class="pgm-conta">' +
+          '<div><span class="pgm-k">Previsto</span><b>' + formatMoney(r.totalPrevisto) + '</b></div>' +
+          '<div class="mais"><span class="pgm-k">Extras</span><b>+ ' + formatMoney(r.totalExtras) + '</b></div>' +
+          '<div class="menos"><span class="pgm-k">Descontos</span><b>− ' + formatMoney(r.totalDescontos) + '</b></div>' +
+          '<div><span class="pgm-k">Total a pagar</span><b>' + formatMoney(r.aPagar) + '</b></div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="pgm-barra" aria-hidden="true"><span style="width:' + pct + '%"></span></div>' +
+      '<div class="pgm-barra-leg"><span>Pago ' + formatMoney(r.totalPago) + ' de ' + formatMoney(r.aPagar) + '</span><span>' + Math.floor(pct) + '%</span></div>';
+    // Formulário aberto e ainda com o valor sugerido: acompanha a nova conta.
+    const valor = document.getElementById('pgValorPago');
+    if(valor && valor.value === (valor.dataset.sugerido || '')) sugerirPagamento();
+  }
+
+  // Sugere o que falta pagar, hoje como data, e a situação que combina com o valor.
+  function sugerirPagamento(){
+    const valor = document.getElementById('pgValorPago');
+    const data = document.getElementById('pgDataPagamento');
+    const falta = pagamentoFalta();
+    valor.value = valor.dataset.sugerido = falta > 0 ? falta.toFixed(2) : '';
+    if(!data.value){
+      const h = new Date();
+      data.value = h.getFullYear() + '-' + String(h.getMonth() + 1).padStart(2, '0') + '-' + String(h.getDate()).padStart(2, '0');
+    }
+    sugerirStatusPagamento();
+  }
+  function sugerirStatusPagamento(){
+    const sel = document.getElementById('pgStatus');
+    if(sel.dataset.manual) return; // escolhido à mão: não troca
+    const v = parseFloat(document.getElementById('pgValorPago').value) || 0;
+    sel.value = v + 0.004 >= pagamentoFalta() ? 'pago' : (v > 0 ? 'pago_parcial' : 'pendente');
+  }
+
+  function togglePgmForm(formId, abrir){
+    const form = document.getElementById(formId);
+    if(!form) return;
+    const mostrar = abrir === undefined ? form.hidden : abrir;
+    form.hidden = !mostrar;
+    const btn = document.querySelector('#pagamentoModal [aria-controls="' + formId + '"]');
+    if(btn){
+      btn.setAttribute('aria-expanded', mostrar ? 'true' : 'false');
+      const txt = btn.querySelector('[data-abrir]');
+      txt.textContent = mostrar ? 'Fechar' : txt.dataset.abrir;
+    }
+    if(mostrar && abrir === undefined){
+      const campo = form.querySelector('input, select');
+      if(campo) campo.focus();
+    }
+  }
+  function setPgmTotal(id, texto){
+    const el = document.getElementById(id);
+    if(el) el.textContent = texto;
+  }
+  function pgmBotaoRemover(onclick, rotulo){
+    return '<button type="button" class="pgm-del" onclick="' + onclick + '" title="' + rotulo + '" aria-label="' + rotulo + '"><span class="msr" aria-hidden="true">delete</span></button>';
   }
 
   // Selecionar o retroativo já sugere "Só este mês"; os outros, "Todo mês".
@@ -5872,15 +6025,18 @@ body.dyse-modal-open{overflow:hidden;}
           const vigencia = fim === ini ? 'só ' + formatMesLabel(ini) : 'desde ' + formatMesLabel(ini) + (fim ? ' até ' + formatMesLabel(fim) : ', todo mês');
           // Nunca mexe em mês anterior: "remover" tira deste mês em diante
           // (apaga só se o extra começou neste mês).
-          return '<div class="chip-toggle-row" style="justify-content:space-between; flex-wrap:wrap; gap:6px;">' +
-            '<span class="name">' + escapeHtmlLocal(DYSE_EXTRA_TIPO_LABELS[x.tipo] || x.tipo) + (x.descricao ? ' · ' + escapeHtmlLocal(x.descricao) : '') + ' · <b>' + formatMoney(Number(x.valor || 0)) + '</b> <span style="opacity:.6; font-size:.78rem;">(' + vigencia + ')</span></span>' +
-            '<span style="display:flex; gap:6px;">' +
+          return '<div class="pgm-item">' +
+            '<div><div class="pgm-item-t">' + escapeHtmlLocal(DYSE_EXTRA_TIPO_LABELS[x.tipo] || x.tipo) + '</div>' +
+              (x.descricao ? '<div class="pgm-item-s">' + escapeHtmlLocal(x.descricao) + '</div>' : '') +
+              '<div class="pgm-item-s">' + vigencia.charAt(0).toUpperCase() + vigencia.slice(1) + '</div>' +
               (!fim ? '<button type="button" class="btn btn-ghost btn-xs" onclick="handleEncerrarExtraProfessor(' + x.id + ')">Encerrar após ' + formatMesLabel(mes) + '</button>' : '') +
-              '<button type="button" class="btn btn-danger btn-xs" onclick="handleRemoverExtraProfessor(' + x.id + ', \'' + ini + '\')">' + (ini === mes ? 'Remover' : 'Tirar a partir de ' + formatMesLabel(mes)) + '</button>' +
-            '</span>' +
+            '</div>' +
+            '<span class="pgm-item-v mais">+ ' + formatMoney(Number(x.valor || 0)) + '</span>' +
+            pgmBotaoRemover('handleRemoverExtraProfessor(' + x.id + ', \'' + ini + '\')', ini === mes ? 'Remover extra' : 'Tirar a partir de ' + formatMesLabel(mes)) +
           '</div>';
-        }).join('') + '<p class="report-line" style="margin-top:6px;"><b>Total de extras: ' + formatMoney(total) + '</b></p>'
-      : '<p class="report-line" style="opacity:.6;">Nenhum pagamento extra neste mês.</p>';
+        }).join('')
+      : '<p class="pgm-vazio">Nenhum extra neste mês.</p>';
+    setPgmTotal('pgmTotalExtras', extras.length ? formatMoney(total) : '');
   }
 
   async function handleAddExtraProfessor(e){
@@ -5898,6 +6054,7 @@ body.dyse-modal-open{overflow:hidden;}
     if(error){ alert('Não foi possível adicionar o extra: ' + error.message); return false; }
     document.getElementById('extraValor').value = '';
     document.getElementById('extraDescricao').value = '';
+    togglePgmForm('pgmFormExtra', false);
     await renderExtrasProfList();
     await loadPagamentosMes();
     return false;
@@ -5932,12 +6089,15 @@ body.dyse-modal-open{overflow:hidden;}
     const total = descontos.reduce((s,d) => s + Number(d.valor || 0), 0);
     el.innerHTML = descontos.length
       ? descontos.map(d =>
-          '<div class="chip-toggle-row" style="justify-content:space-between;">' +
-            '<span class="name">' + (DESCONTO_TIPO_LABELS[d.tipo] || d.tipo) + (d.descricao ? ' · ' + escapeHtmlLocal(d.descricao) : '') + ' · <b>' + formatMoney(Number(d.valor || 0)) + '</b></span>' +
-            '<button type="button" class="btn btn-danger btn-xs" onclick="handleDeleteDescontoProfessor(' + d.id + ')">Remover</button>' +
+          '<div class="pgm-item">' +
+            '<div><div class="pgm-item-t">' + escapeHtmlLocal(DESCONTO_TIPO_LABELS[d.tipo] || d.tipo) + '</div>' +
+              (d.descricao ? '<div class="pgm-item-s">' + escapeHtmlLocal(d.descricao) + '</div>' : '') + '</div>' +
+            '<span class="pgm-item-v menos">− ' + formatMoney(Number(d.valor || 0)) + '</span>' +
+            pgmBotaoRemover('handleDeleteDescontoProfessor(' + d.id + ')', 'Remover desconto') +
           '</div>'
-        ).join('') + '<p class="report-line" style="margin-top:6px;"><b>Total de descontos: ' + formatMoney(total) + '</b></p>'
-      : '<p class="report-line" style="opacity:.6;">Nenhum desconto neste mês.</p>';
+        ).join('')
+      : '<p class="pgm-vazio">Nenhum desconto neste mês.</p>';
+    setPgmTotal('pgmTotalDescontos', descontos.length ? formatMoney(total) : '');
   }
 
   async function handleAddDescontoProfessor(e){
@@ -5952,6 +6112,7 @@ body.dyse-modal-open{overflow:hidden;}
     if(error){ alert('Não foi possível adicionar o desconto: ' + error.message); return false; }
     document.getElementById('descValor').value = '';
     document.getElementById('descDescricao').value = '';
+    togglePgmForm('pgmFormDesconto', false);
     await renderDescontosProfList();
     await loadPagamentosMes();
     return false;
@@ -5971,18 +6132,19 @@ body.dyse-modal-open{overflow:hidden;}
     if(!el) return; // modal já foi fechado antes da resposta chegar
     el.innerHTML = historico.length
       ? historico.map(h => {
-          const valorTexto = h.valor_pago != null ? 'R$ ' + Number(h.valor_pago).toFixed(2).replace('.', ',') : 'sem valor';
+          const valorTexto = h.valor_pago != null ? formatMoney(Number(h.valor_pago)) : 'sem valor';
           const quando = new Date(h.registrado_em).toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' });
-          return '<div class="chip-toggle-row" style="justify-content:space-between; align-items:flex-start; gap:8px;">' +
-            '<div style="display:flex; flex-direction:column; gap:2px;">' +
-              '<span class="name">' + (PAGAMENTO_STATUS_LABELS[h.status] || h.status) + ' · ' + valorTexto + (h.data_pagamento ? ' · pago em ' + formatDateBR(h.data_pagamento) : '') + '</span>' +
-              (h.observacoes ? '<span style="font-size:.82rem; opacity:.85;">' + escapeHtmlLocal(h.observacoes) + '</span>' : '') +
-              '<span style="font-size:.74rem; opacity:.6;">registrado em ' + quando + '</span>' +
-            '</div>' +
-            '<button type="button" class="btn btn-danger btn-xs" onclick="handleRemoverPagamentoHistorico(' + h.id + ', \'' + escapeHtmlLocal(valorTexto) + '\')">Remover</button>' +
+          return '<div class="pgm-item">' +
+            '<div><div class="pgm-item-t">' + (h.data_pagamento ? formatDateBR(h.data_pagamento) : 'Sem data') + ' ' + statusBadge(h.status) + '</div>' +
+              (h.observacoes ? '<div class="pgm-item-s">' + escapeHtmlLocal(h.observacoes) + '</div>' : '') +
+              '<div class="pgm-item-s">Registrado em ' + quando + '</div></div>' +
+            '<span class="pgm-item-v' + (h.status === 'cancelado' ? ' anulado' : '') + '">' + valorTexto + '</span>' +
+            pgmBotaoRemover('handleRemoverPagamentoHistorico(' + h.id + ', \'' + escapeHtmlLocal(valorTexto) + '\')', 'Remover pagamento de ' + valorTexto) +
           '</div>';
         }).join('')
-      : '<p class="report-line" style="opacity:.6;">Nenhum pagamento registrado ainda neste mês.</p>';
+      : '<p class="pgm-vazio">Nenhum pagamento registrado neste mês.</p>';
+    const pagos = historico.filter(h => h.status !== 'cancelado' && h.valor_pago != null);
+    setPgmTotal('pgmTotalPagos', pagos.length ? formatMoney(pagos.reduce((s,h) => s + Number(h.valor_pago), 0)) : '');
   }
 
   async function handleRemoverPagamentoHistorico(id, valorTexto){
@@ -6008,11 +6170,22 @@ body.dyse-modal-open{overflow:hidden;}
       data_pagamento: document.getElementById('pgDataPagamento').value || null,
       observacoes: document.getElementById('pgObservacoes').value.trim() || null
     };
+    // Trava o botão enquanto salva: clique duplo não registra duas parcelas.
+    const btn = e.target.querySelector('button[type="submit"]');
+    if(btn.disabled) return false;
+    btn.disabled = true;
     const { error } = await dyseRegistrarPagamentoProfessor(CURRENT_PAGAMENTO_PROF_ID, PAGAMENTOS_MES_ATUAL, campos);
+    btn.disabled = false;
     if(error){ alert('Não foi possível salvar: ' + error.message); return false; }
     await loadPagamentosMes();
     await renderPagamentoHistoricoList();
+    if(!document.getElementById('pgObservacoes')) return false;
     document.getElementById('pgObservacoes').value = '';
+    document.getElementById('pgDataPagamento').value = '';
+    delete document.getElementById('pgStatus').dataset.manual;
+    sugerirPagamento();
+    togglePgmForm('pgmFormPagamento', false);
+    document.getElementById('pagamentoModalBody').scrollTop = 0;
     return false;
   }
 
