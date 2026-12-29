@@ -338,7 +338,7 @@ html.dyse-auth-ready #dyseAuthGate{display:none;}
 .schedule-stats{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:20px;}
 .schedule-stat-card{background:#fff; border-radius:var(--radius-md); box-shadow:var(--shadow-card); padding:16px 18px; border-left:4px solid var(--antique-soft);}
 .schedule-stat-card b{display:block; font-size:1.6rem; color:var(--seal);}
-.schedule-stat-card span{display:block; font-size:.82rem; font-weight:700; color:var(--seal); margin-top:2px;}
+.schedule-stat-card > span{display:block; font-size:.82rem; font-weight:700; color:var(--seal); margin-top:2px;}
 .schedule-stat-card small{display:block; font-size:.72rem; color:var(--seal-soft); opacity:.75; margin-top:2px;}
 .schedule-stat-card.stat-vago{border-left-color:var(--ok);}
 .schedule-stat-card.stat-vago b{color:var(--ok);}
@@ -366,6 +366,7 @@ html.dyse-auth-ready #dyseAuthGate{display:none;}
 .schedule-sidebar-count .dot{width:7px; height:7px; border-radius:50%; background:var(--ok);}
 
 .schedule-detail-head{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:16px;}
+.schedule-acoes{justify-content:flex-end; margin-bottom:14px;}
 .schedule-avatar{
   flex:none; width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center;
   font-weight:800; font-size:1rem;
@@ -552,6 +553,7 @@ body:not(.dyse-can-ver-financeiro) .fin-view-only{display:none !important;}
 
 /* rótulo curto: só no celular (o longo leva .so-pc) */
 .so-cel{display:none !important;}
+.painel-ajuda > summary{display:none;}
 
 /* Celular (fica DEPOIS das regras acima pra valer por cima delas) */
 @media (max-width:900px){
@@ -559,7 +561,7 @@ body:not(.dyse-can-ver-financeiro) .fin-view-only{display:none !important;}
   .so-pc{display:none !important;}
   .so-cel{display:inline !important;}
   /* texto de apoio no alto das abas: mesmo tamanho em todas */
-  .painel-intro{font-size:.8rem !important; line-height:1.5; margin:0 0 14px !important;}
+  .painel-intro{font-size:.72rem !important; line-height:1.45; opacity:.8; margin:0 0 12px !important;}
   /* menu Filtrar: cartão flutuante no meio da tela, fundo escurecido */
   .filter-menu{position:fixed; left:16px; right:16px; top:50%; transform:translateY(-50%); min-width:0; max-height:calc(100dvh - 48px); overflow-y:auto;
     border-radius:20px; padding:18px; z-index:300; box-shadow:0 0 0 100vmax rgba(58,29,16,.45), 0 20px 50px rgba(58,29,16,.3);}
@@ -596,6 +598,35 @@ body:not(.dyse-can-ver-financeiro) .fin-view-only{display:none !important;}
     border:none !important; border-bottom:1px solid #f6ece0 !important; border-radius:0 !important;}
   .reg-turma-table tr.pag-detalhe-row .chip-toggle-row:last-child{border-bottom:none !important;}
   .reg-turma-table tr:not(.pag-row):not(.pag-detalhe-row) td{display:block; border:none; padding:12px 4px;}
+  /* Professores → ficha: nome em cima, 3 números numa linha, 4 ações em 2 x 2 */
+  #scheduleMain .gestao-card{padding:18px 16px;}
+  .schedule-detail-head{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px 8px; margin-bottom:12px;}
+  .schedule-detail-head .schedule-avatar{grid-area:1 / 1; width:44px; height:44px; font-size:.9rem;}
+  .schedule-detail-info{grid-area:1 / 1 / auto / -1; padding-left:56px; align-self:center;}
+  .schedule-detail-info .email{font-size:.72rem; overflow-wrap:anywhere; line-height:1.35;}
+  .schedule-detail-head .schedule-pill{justify-content:center; gap:4px; padding:8px 4px; font-size:.76rem; white-space:nowrap;}
+  .schedule-acoes{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px;}
+  .schedule-acoes .btn{justify-content:center; min-height:44px; padding:8px 6px; font-size:.78rem;}
+  /* os 4 números numa faixa só; ao abrir "Como funciona" viram 2 x 2 com a descrição */
+  .schedule-stats{grid-template-columns:repeat(4, minmax(0,1fr)); gap:6px; margin-bottom:12px;}
+  .schedule-stat-card{padding:8px 4px; text-align:center; border-left:none; border-top:3px solid var(--antique-soft); border-radius:12px;}
+  .schedule-stat-card.stat-vago{border-top-color:var(--ok);}
+  .schedule-stat-card.stat-ocupado{border-top-color:var(--bad);}
+  .schedule-stat-card b{font-size:1.15rem; line-height:1.25;}
+  .schedule-stat-card > span{font-size:.64rem; line-height:1.25; margin-top:0;}
+  .schedule-stat-card .so-pc-in{display:none;}
+  .schedule-stat-card small{display:none; font-size:.66rem; line-height:1.35;}
+  .painel-ajuda[open] ~ .schedule-stats{grid-template-columns:repeat(2, minmax(0,1fr));}
+  .painel-ajuda[open] ~ .schedule-stats small{display:block;}
+  .painel-ajuda{margin:0 0 6px;}
+  .painel-ajuda > summary{display:inline-flex; align-items:center; gap:5px; min-height:36px; list-style:none; cursor:pointer; font-size:.76rem; font-weight:600; color:var(--amaranth); -webkit-tap-highlight-color:transparent;}
+  .painel-ajuda > summary::-webkit-details-marker{display:none;}
+  .painel-ajuda > summary .msr{font-size:18px; vertical-align:0;}
+  .painel-ajuda[open] > summary .seta{transform:rotate(180deg);}
+  .page-header.varias-acoes{margin-bottom:6px;}
+  .schedule-layout{gap:12px;}
+  .schedule-sidebar{padding:14px;}
+  .schedule-sidebar h3{margin:0 0 8px;}
   /* busca + Filtrar lado a lado */
   .search-filter-bar{flex-wrap:nowrap; gap:8px;}
   .search-input-wrap{flex:1 1 0;}
@@ -1341,12 +1372,16 @@ body.dyse-modal-open{overflow:hidden;}
 
   <!-- ---------- PROFESSORES (Horários / Disponibilidade) ---------- -->
   <div id="panelProfessores" style="display:none;">
+    <details class="painel-ajuda" open>
+      <summary><span class="msr" aria-hidden="true">info</span> Como funciona <span class="msr seta" aria-hidden="true">expand_more</span></summary>
     <p class="painel-intro" style="color:var(--seal-soft); font-size:.88rem; margin-bottom:16px;">
       A disponibilidade de cada professor(a) é cadastrada por ele(a) mesmo, no próprio painel. Aqui
       dá pra ver a agenda de cada um cruzada com as turmas — o que está livre (verde) e o que já
       está ocupado por uma turma (vermelho). Pra ativar/desativar o acesso de um professor a uma
       turma, vá na aba <b>Turmas</b> → <b>Editar</b> da turma desejada.
     </p>
+    </details>
+    <script>/* celular: começa recolhido; computador: sempre aberto */ if(matchMedia("(max-width:900px)").matches) document.currentScript.previousElementSibling.open = false;</script>
     <div class="schedule-stats" id="scheduleStats"></div>
     <div class="schedule-layout">
       <div class="schedule-main" id="scheduleMain"></div>
@@ -4059,7 +4094,7 @@ body.dyse-modal-open{overflow:hidden;}
       '<div class="schedule-stat-card stat-vago"><b>' + s.vagos + '</b><span>Horários vagos</span><small>Disponíveis para novas turmas</small></div>' +
       '<div class="schedule-stat-card stat-ocupado"><b>' + s.ocupados + '</b><span>Horários ocupados</span><small>Já possuem turmas</small></div>' +
       '<div class="schedule-stat-card stat-ativos"><b>' + s.ativos + '</b><span>Professores ativos</span><small>Com turmas vinculadas</small></div>' +
-      '<div class="schedule-stat-card stat-total"><b>' + s.totalCadastrado + '</b><span>Total de horários cadastrados</span><small>Disponibilidades informadas</small></div>';
+      '<div class="schedule-stat-card stat-total"><b>' + s.totalCadastrado + '</b><span><span class="so-pc-in">Total de horários</span><span class="so-cel">Horários</span> cadastrados</span><small>Disponibilidades informadas</small></div>';
   }
 
   function renderProfessoresSidebar(){
@@ -4134,11 +4169,11 @@ body.dyse-modal-open{overflow:hidden;}
           '<div class="schedule-detail-info"><div class="name">' + escapeHtmlLocal(p.full_name || '(sem nome)') + '</div><div class="email">' + escapeHtmlLocal(p.email || '') + '</div></div>' +
           '<span class="schedule-pill pill-vago">' + g.vagos + ' Vagos</span>' +
           '<span class="schedule-pill pill-ocupado">' + g.ocupados + ' Ocupados</span>' +
-          '<span class="schedule-pill pill-total">' + g.total + ' Total cadastrado</span>' +
+          '<span class="schedule-pill pill-total">' + g.total + ' <span class="so-pc">Total cadastrado</span><span class="so-cel">Total</span></span>' +
         '</div>' +
-        '<div class="btn-row" style="justify-content:flex-end; margin-bottom:14px;">' +
+        '<div class="btn-row schedule-acoes">' +
           '<button type="button" class="btn btn-ghost btn-xs" onclick="handleReenviarAcesso(\'' + escapeHtmlLocal(p.email || '') + '\')"' + (p.email ? '' : ' disabled') + '>Reenviar acesso</button>' +
-          '<button type="button" class="btn btn-ghost btn-xs" onclick="handleDefinirSenhaTemporaria(\'' + p.id + '\')">Definir senha temporária</button>' +
+          '<button type="button" class="btn btn-ghost btn-xs" onclick="handleDefinirSenhaTemporaria(\'' + p.id + '\')"><span class="so-pc">Definir senha temporária</span><span class="so-cel">Senha temporária</span></button>' +
           '<button type="button" class="btn btn-ghost btn-xs" onclick="handleAcessarConta(\'' + p.id + '\')">Acessar conta</button>' +
           '<button type="button" class="btn btn-danger btn-xs" onclick="handleExcluirProfessor(\'' + p.id + '\')">Excluir</button>' +
         '</div>' +
