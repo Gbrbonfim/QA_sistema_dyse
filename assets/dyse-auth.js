@@ -263,8 +263,8 @@ async function dyseRenderAuthBar(containerId){
   const session = await dyseGetSession();
   if(!session) return;
   const meta = session.user.user_metadata || {};
-  const name = meta.full_name || session.user.email;
   const profile = await dyseGetProfile(session);
+  const name = (profile && profile.full_name) || meta.full_name || session.user.email;
 
   // Quem acumula papéis (ex: admin que também dá aula, via also_teacher; ou
   // financeiro/admin/teacher que também é aluno, via also_student) ganha um
