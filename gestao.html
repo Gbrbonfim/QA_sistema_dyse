@@ -220,6 +220,7 @@ html.dyse-auth-ready #dyseAuthGate{display:none;}
   display:flex; align-items:center; justify-content:center;
 }
 .page-header-icon svg{width:24px; height:24px;}
+.page-header-icon .msr{font-size:26px; vertical-align:0; font-variation-settings:'FILL' 0,'wght' 500,'GRAD' 0,'opsz' 24;}
 .page-header-text{flex:1 1 240px; min-width:0;}
 .page-header-text h2{font-size:1.4rem; margin:0 0 2px; color:var(--seal);}
 .page-header-text p{font-size:.86rem; color:var(--seal-soft); margin:0;}
@@ -276,15 +277,21 @@ html.dyse-auth-ready #dyseAuthGate{display:none;}
      (ação à direita, centralizada na altura) */
   /* ícone, título e ação alinhados na linha do título (40px); a descrição
      fica embaixo do título, começando onde ele começa */
-  .page-header{flex-wrap:nowrap; align-items:flex-start; gap:12px; margin:0 0 14px;}
-  .page-header-icon{width:40px; height:40px;}
+  .page-header{display:grid; grid-template-columns:40px minmax(0,1fr) auto; column-gap:12px; row-gap:0; align-items:center; margin:0 0 14px;}
+  .page-header-icon{width:40px; height:40px; grid-area:1 / 1;}
   .page-header-icon svg{width:20px; height:20px;}
-  .page-header-text{flex:1 1 0; min-width:0;}
-  .page-header-text h2{font-size:1.2rem; line-height:40px; margin:0;}
-  .page-header-text p{font-size:.76rem; line-height:1.35; opacity:.75; margin-top:-2px;}
-  .page-header-action{flex:none; margin-left:auto; min-height:40px; display:flex; align-items:center;}
-  .page-header-action .btn{padding:9px 14px; font-size:.8rem; white-space:nowrap;}
-  .page-header-action-row{flex-wrap:nowrap; gap:6px;}
+  .page-header-icon .msr{font-size:22px;}
+  .page-header-text{display:contents;}
+  .page-header-text h2{grid-area:1 / 2; font-size:1.2rem; line-height:1.25; margin:0; min-width:0;}
+  .page-header-text p{grid-area:2 / 2 / auto / -1; font-size:.76rem; line-height:1.4; opacity:.75; margin:0;}
+  .page-header-action{grid-area:1 / 3; min-height:40px; display:flex; align-items:center;}
+  .page-header-action:empty{display:none;}
+  .page-header-action .btn{min-height:40px; padding:9px 14px; font-size:.8rem; white-space:nowrap; justify-content:center;}
+  .page-header-action-row{flex-wrap:nowrap; gap:8px; width:100%;}
+  /* duas ações ou mais: linha própria embaixo, botões do mesmo tamanho
+     (na linha do título eles espremiam o texto e saíam da tela) */
+  .page-header.varias-acoes .page-header-action{grid-area:3 / 1 / auto / -1; margin-top:12px;}
+  .page-header.varias-acoes .page-header-action .btn{flex:1 1 0; min-width:0; min-height:44px; padding:9px 8px; gap:4px;}
 }
 
 /* ---------- CARDS / FORMS ---------- */
@@ -298,7 +305,7 @@ html.dyse-auth-ready #dyseAuthGate{display:none;}
 .gestao-field label{display:block; font-weight:700; font-size:.78rem; margin-bottom:6px; color:var(--seal);}
 .gestao-field input, .gestao-field select, .gestao-field textarea{
   width:100%; border:2px solid #eee0cf; border-radius:var(--radius-sm); padding:10px 13px;
-  font-family:var(--font-body); font-size:.88rem; color:var(--seal);
+  font-family:var(--font-body); font-size:.88rem; color:var(--seal); background-color:#fff;
 }
 .gestao-field input:focus, .gestao-field select:focus, .gestao-field textarea:focus{outline:none; border-color:var(--amaranth);}
 .gestao-hint{font-size:.74rem; color:var(--seal-soft); opacity:.75; margin-top:4px;}
@@ -390,7 +397,7 @@ html.dyse-auth-ready #dyseAuthGate{display:none;}
 .schedule-legend .dot.indisponivel{background:#c9bda9;}
 
 @media (max-width:1080px){
-  .schedule-layout{grid-template-columns:1fr;}
+  .schedule-layout{grid-template-columns:minmax(0,1fr);}
   .schedule-sidebar{order:-1;}
   .schedule-stats{grid-template-columns:repeat(2,1fr);}
 }
@@ -519,6 +526,12 @@ body:not(.dyse-can-ver-financeiro) .fin-view-only{display:none !important;}
   width:100%; border:2px solid #eee0cf; border-radius:var(--radius-sm); padding:8px 10px;
   font-family:var(--font-body); font-size:.85rem;
 }
+.parc-filtros select{flex:none; max-width:46%; border:none; border-radius:var(--radius-md); background:#fff; box-shadow:var(--shadow-card); padding:12px 14px; font-family:var(--font-body); font-size:.85rem; font-weight:600; color:var(--seal-soft); cursor:pointer;}
+.parc-linha{display:flex; align-items:center; justify-content:space-between; gap:12px; margin:0 0 12px; min-height:32px;}
+.parc-linha .result-count{margin:0;}
+.parc-link{display:inline-flex; align-items:center; gap:4px; padding:6px 0; font-size:.82rem; font-weight:600; color:var(--amaranth); text-decoration:none;}
+.parc-link:hover{text-decoration:underline;}
+.tr-clean a.btn{text-decoration:none;}
 .result-count{font-size:.82rem; color:var(--seal-soft); opacity:.8; margin:0 0 12px;}
 /* Situação (Todos/Ativos/Com vagas/Sem vagas) dentro do menu Filtrar */
 .filter-menu .turma-status-chips{flex-wrap:wrap !important; overflow:visible !important; margin:0 !important; padding:0 !important; gap:6px !important; min-width:250px;}
@@ -537,10 +550,16 @@ body:not(.dyse-can-ver-financeiro) .fin-view-only{display:none !important;}
 .turma-status-chip.active{background:var(--amaranth); border-color:var(--amaranth); color:#fff;}
 .turma-status-chip.active .count{background:rgba(255,255,255,.25); color:#fff;}
 
+/* rótulo curto: só no celular (o longo leva .so-pc) */
+.so-cel{display:none !important;}
+
 /* Celular (fica DEPOIS das regras acima pra valer por cima delas) */
 @media (max-width:900px){
   /* ações só pelo computador (ex.: importar/exportar CSV) */
   .so-pc{display:none !important;}
+  .so-cel{display:inline !important;}
+  /* texto de apoio no alto das abas: mesmo tamanho em todas */
+  .painel-intro{font-size:.8rem !important; line-height:1.5; margin:0 0 14px !important;}
   /* menu Filtrar: cartão flutuante no meio da tela, fundo escurecido */
   .filter-menu{position:fixed; left:16px; right:16px; top:50%; transform:translateY(-50%); min-width:0; max-height:calc(100dvh - 48px); overflow-y:auto;
     border-radius:20px; padding:18px; z-index:300; box-shadow:0 0 0 100vmax rgba(58,29,16,.45), 0 20px 50px rgba(58,29,16,.3);}
@@ -815,7 +834,7 @@ tr.pag-detalhe-row .dash-table th{background:transparent; color:var(--seal-soft)
    Modalidades/Pagamentos/Relatório/Fechamento) — não confundir com a
    navegação principal, que agora é a sidebar (.sidebar-item). */
 .auth-tabs{display:flex; background:var(--antique-soft); border-radius:999px; padding:4px; flex-wrap:wrap;}
-.auth-tab{flex:1; text-align:center; padding:9px; border-radius:999px; font-weight:700; font-size:.85rem; cursor:pointer; color:var(--seal-soft); border:none; background:transparent; white-space:nowrap;}
+.auth-tab{flex:1; font-family:var(--font-body); text-align:center; padding:9px; border-radius:999px; font-weight:700; font-size:.85rem; cursor:pointer; color:var(--seal-soft); border:none; background:transparent; white-space:nowrap;}
 .auth-tab.active{background:var(--amaranth); color:#fff;}
 .fin-subtabs{max-width:640px; margin-bottom:22px;}
 /* Abas do Financeiro + filtro do mês (Pagamentos) na mesma linha; quando não
@@ -877,6 +896,7 @@ tr.pag-detalhe-row .dash-table th{background:transparent; color:var(--seal-soft)
 .chip-toggle-row{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:7px 0; border-bottom:1px solid #f0e3d2;}
 .chip-toggle-row:last-child{border-bottom:none;}
 .chip-toggle-row .name{font-size:.87rem; font-weight:600;}
+#contasList .chip-toggle-row select{max-width:62%; border:2px solid #eee0cf; border-radius:var(--radius-sm); padding:8px 10px; background:#fff; font-family:var(--font-body); font-size:.82rem; color:var(--seal);}
 .chip-toggle-list{max-height:260px; overflow-y:auto;}
 
 /* ---------- ATIVIDADES (caixa expansível com preview) ---------- */
@@ -1014,7 +1034,16 @@ body.dyse-modal-open{overflow:hidden;}
   section.gestao-card{padding:20px 16px;}
   .dash-filter input, .dash-filter select{width:100%;}
   .gestao-form:not(.gestao-form-col){flex-direction:column; align-items:stretch;}
-  .gestao-form .gestao-field{flex:1 1 auto;}
+  /* em coluna, a base de 160–240px do campo virava ALTURA e abria vãos */
+  .gestao-form:not(.gestao-form-col) .gestao-field{flex:none !important; width:100%;}
+  .gestao-form:not(.gestao-form-col) > .btn{justify-content:center; min-height:44px;}
+  /* Material: os dois números dividem a largura do cartão */
+  .materia-stats{display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; flex:1 1 100%; width:100%;}
+  .materia-stat-box{min-width:0; padding:10px 12px;}
+  .materia-stat-box .top{font-size:.82rem; gap:6px;}
+  /* Financeiro: 6 abas em 2 linhas de 3, todas do mesmo tamanho */
+  #panelFinanceiro .fin-topbar > .fin-subtabs{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:2px; border-radius:22px;}
+  #panelFinanceiro .fin-topbar > .fin-subtabs .auth-tab{min-height:44px; padding:6px 4px; font-size:.74rem; line-height:1.2; white-space:normal;}
   .turma-row{padding:14px 16px; gap:10px;}
   .turma-badges, .turma-students, .turma-actions{flex:1 1 100%;}
   .turma-actions .btn{flex:1 1 auto; justify-content:center;}
@@ -1232,19 +1261,23 @@ body.dyse-modal-open{overflow:hidden;}
 
   <!-- ---------- PARCERIAS (interessados das páginas de parceria) ---------- -->
   <div id="panelParcerias" style="display:none;">
-    <style>#panelParcerias .gestao-filters select, #panelParcerias .gestao-filters input{ font:inherit; font-size:.85rem; padding:9px 14px; border:1.5px solid #e4d4c4; border-radius:999px; background:#fff; color:inherit; }</style>
-    <div class="gestao-filters" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:12px;">
-      <select id="filterParceriaStatus" onchange="renderParcerias()">
+    <div class="search-filter-bar parc-filtros">
+      <div class="search-input-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="filterParceriaBusca" placeholder="Buscar por nome ou e-mail..." oninput="renderParcerias()">
+      </div>
+      <select id="filterParceriaStatus" aria-label="Filtrar por status" onchange="renderParcerias()">
         <option value="">Todos os status</option>
         <option value="novo">Novos</option>
         <option value="em_contato">Em contato</option>
         <option value="matriculado">Matriculados</option>
         <option value="descartado">Descartados</option>
       </select>
-      <input type="text" id="filterParceriaBusca" placeholder="Buscar por nome ou e-mail" oninput="renderParcerias()" style="min-width:240px;">
-      <a href="/parceria-neovia" target="_blank" rel="noopener" class="btn btn-ghost btn-xs">Abrir página da Neovia ↗</a>
     </div>
-    <p class="result-count" id="parceriasCount"></p>
+    <div class="parc-linha">
+      <p class="result-count" id="parceriasCount"></p>
+      <a href="/parceria-neovia" target="_blank" rel="noopener" class="parc-link">Página da Neovia <span class="msr" aria-hidden="true">open_in_new</span></a>
+    </div>
     <div id="parceriasWrap"></div>
   </div>
 
@@ -1308,7 +1341,7 @@ body.dyse-modal-open{overflow:hidden;}
 
   <!-- ---------- PROFESSORES (Horários / Disponibilidade) ---------- -->
   <div id="panelProfessores" style="display:none;">
-    <p style="color:var(--seal-soft); font-size:.88rem; margin-bottom:16px;">
+    <p class="painel-intro" style="color:var(--seal-soft); font-size:.88rem; margin-bottom:16px;">
       A disponibilidade de cada professor(a) é cadastrada por ele(a) mesmo, no próprio painel. Aqui
       dá pra ver a agenda de cada um cruzada com as turmas — o que está livre (verde) e o que já
       está ocupado por uma turma (vermelho). Pra ativar/desativar o acesso de um professor a uma
@@ -1330,7 +1363,7 @@ body.dyse-modal-open{overflow:hidden;}
 
   <!-- ---------- CONTAS ---------- -->
   <div id="panelContas" style="display:none;">
-    <p style="color:var(--seal-soft); font-size:.88rem; margin-bottom:20px;">
+    <p class="painel-intro" style="color:var(--seal-soft); font-size:.88rem; margin-bottom:20px;">
       Contas de gestão, financeiro e professores que acumulam outro papel — ex: alguém do
       financeiro que também faz atividades como aluno(a), ou alguém da gestão que também dá
       aula. Marque o(s) acúmulo(s) e, se marcar "Também é aluno(a)", vincule a turma dela(e)
@@ -1877,9 +1910,11 @@ body.dyse-modal-open{overflow:hidden;}
     },
     materias: {
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
-      title: 'Matérias', subtitle: 'Gerencie as matérias, atividades e material de cada nível.',
-      action: '<button type="button" class="btn btn-primary" onclick="criarMaterialRegular()" title="Nível com aulas (A1, A2...): entra no Registro de Classe e no Report Card, e pode puxar as aulas de uma pasta central do Drive" style="margin-right:8px;">+ Novo material regular</button>' +
-              '<button type="button" class="btn btn-ghost" onclick="criarMaterialExtra()" title="Material de reforço com links numerados — aparece pro aluno como os outros, mas não entra no Registro de Classe">+ Novo material extra</button>'
+      title: 'Material', subtitle: 'Gerencie as matérias, atividades e material de cada nível.',
+      action: '<div class="page-header-action-row">' +
+              '<button type="button" class="btn btn-primary" onclick="criarMaterialRegular()" title="Nível com aulas (A1, A2...): entra no Registro de Classe e no Report Card, e pode puxar as aulas de uma pasta central do Drive">+ <span class="so-pc">Novo material regular</span><span class="so-cel">Material regular</span></button>' +
+              '<button type="button" class="btn btn-ghost" onclick="criarMaterialExtra()" title="Material de reforço com links numerados — aparece pro aluno como os outros, mas não entra no Registro de Classe">+ <span class="so-pc">Novo material extra</span><span class="so-cel">Material extra</span></button>' +
+              '</div>'
     },
     alunos: {
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',
@@ -1908,10 +1943,10 @@ body.dyse-modal-open{overflow:hidden;}
     },
     professores: {
       icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
-      title: 'Horários / Disponibilidade', subtitle: 'Confira a disponibilidade dos professores e os horários ocupados pelas turmas.',
+      title: 'Professores', subtitle: 'Confira a disponibilidade dos professores e os horários ocupados pelas turmas.',
       action: '<div class="page-header-action-row">' +
-        '<button type="button" class="btn btn-ghost" onclick="openHorariosVagosModal()">Ver horários vagos (geral)</button>' +
-        '<button type="button" class="btn btn-primary" onclick="openTeacherCreateModal()">+ Cadastrar professor(a)</button>' +
+        '<button type="button" class="btn btn-ghost" onclick="openHorariosVagosModal()"><span class="so-pc">Ver horários vagos (geral)</span><span class="so-cel">Horários vagos</span></button>' +
+        '<button type="button" class="btn btn-primary" onclick="openTeacherCreateModal()">+ <span class="so-pc">Cadastrar professor(a)</span><span class="so-cel">Professor(a)</span></button>' +
       '</div>'
     },
     contas: {
@@ -1952,12 +1987,16 @@ body.dyse-modal-open{overflow:hidden;}
       document.getElementById('panel' + capitalize(p)).style.display = p===which ? 'block' : 'none';
     });
     const meta = PANEL_META[which];
-    document.getElementById('pageHeaderIcon').innerHTML = meta.icon;
+    // mesmo ícone do item do menu; o SVG do PANEL_META fica de reserva
+    const icMenu = document.querySelector('#tab' + capitalize(which) + ' .nav-ic');
+    document.getElementById('pageHeaderIcon').innerHTML = icMenu ? MI(icMenu.textContent.trim()) : meta.icon;
     document.getElementById('pageHeaderTitle').textContent = meta.title;
     const sub = document.getElementById('pageHeaderSubtitle');
     sub.textContent = meta.subtitle || '';
     sub.hidden = !meta.subtitle;
-    document.getElementById('pageHeaderAction').innerHTML = meta.action;
+    const acoes = document.getElementById('pageHeaderAction');
+    acoes.innerHTML = meta.action;
+    acoes.parentElement.classList.toggle('varias-acoes', acoes.querySelectorAll('.btn:not(.so-pc)').length > 1);
     if(which === 'financeiro') showFinPanel('modalidades');
     if(which === 'registro') initRegistroPanel();
     if(which === 'calendario') dyseMontarCalendario(document.getElementById('calendarioWrap'), { canEdit: true });
@@ -3233,7 +3272,7 @@ body.dyse-modal-open{overflow:hidden;}
     const fam = [];
     if(p.conjuge_nome) fam.push('Cônjuge: ' + escapeHtmlLocal(p.conjuge_nome) + (p.conjuge_matriculado_em ? ' (matriculado(a) em ' + dia(p.conjuge_matriculado_em) + ')' : p.conjuge_aluno_id ? ' (cadastrado(a), aguardando turma)' : ''));
     if(filhos.length) fam.push(filhos.length + (filhos.length === 1 ? ' filho' : ' filhos') + ' (' + filhos.map(f => (f.idade || '?') + ' anos, ' + (f.alfabetizado === 'sim' ? 'alfabetizado' : f.alfabetizado === 'nao' ? 'não alfabetizado' : '?')).join('; ') + ')');
-    const statusSel = '<select onchange="mudarStatusParceria(\'' + p.id + '\', this.value)" style="font-size:.8rem; padding:4px 8px; border-radius:999px; border:0; ' + stt.css + '">' +
+    const statusSel = '<select onchange="mudarStatusParceria(\'' + p.id + '\', this.value)" style="font-family:inherit; font-size:.8rem; font-weight:600; padding:4px 8px; border-radius:999px; border:0; ' + stt.css + '">' +
       Object.entries(PARCERIA_STATUS).map(([k, v]) => '<option value="' + k + '"' + (k === p.status ? ' selected' : '') + '>' + v.label + '</option>').join('') + '</select>';
     const aluno = p.aluno_id ? STUDENTS.find(s => s.id === p.aluno_id) : null;
     const acoes = [];

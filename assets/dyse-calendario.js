@@ -32,6 +32,8 @@
 .dyse-cal *, .dyse-cal-pop *{box-sizing:border-box;}
 .dyse-cal .cal-toolbar{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:22px;}
 .dyse-cal .cal-toolbar .spacer{flex:1 1 auto;}
+.dyse-cal .cal-pub{display:inline-flex; align-items:center; gap:10px;}
+.dyse-cal .cal-pub:empty{display:none;}
 .dyse-cal select, .dyse-cal input[type=text], .dyse-cal-pop select, .dyse-cal-pop input{
   font-family:var(--font-body); font-size:.92rem; color:var(--seal);
   border:2px solid #eee0cf; border-radius:var(--radius-sm); padding:9px 12px; background:#fff;
@@ -93,7 +95,15 @@
 /* Navegação mês a mês: só no celular (no computador aparece o ano inteiro). */
 .dyse-cal .mes-nav{display:none;}
 @media (max-width:760px){
+  /* linha 1: ano + Imprimir à direita; linha 2: situação + Liberar/Despublicar */
   .dyse-cal .cal-toolbar{gap:10px; margin-bottom:16px;}
+  .dyse-cal .cal-toolbar .btn{min-height:44px; padding:8px 16px !important; font-size:.82rem; justify-content:center;}
+  .dyse-cal .cal-toolbar select{min-height:44px;}
+  .dyse-cal .cal-pub{order:5; flex:1 1 100%; justify-content:space-between;}
+  .dyse-cal .cal-pub .pub-pill{min-width:0; line-height:1.3; font-size:.78rem;}
+  .dyse-cal .cal-pub .btn{flex:none;}
+  .dyse-cal .cal-toolbar .msg{order:6; flex:1 1 100%; margin:0;}
+  .dyse-cal .cal-toolbar .msg:empty{display:none;}
   .dyse-cal .cal-layout{display:flex; flex-direction:column; align-items:stretch; gap:14px;}
   /* Ordem no celular: legenda (só texto) → calendário → informações. */
   .dyse-cal .cal-side{display:contents;}
@@ -186,9 +196,9 @@
     container.classList.add('dyse-cal');
     container.innerHTML =
       '<div class="cal-toolbar">' +
-        '<label style="font-weight:700; font-size:.85rem;">Ano letivo</label>' +
-        '<select data-cal="ano"></select>' +
-        '<span data-cal="pub"></span>' +
+        '<label class="cal-ano-lb" style="font-weight:700; font-size:.85rem;">Ano letivo</label>' +
+        '<select data-cal="ano" aria-label="Ano letivo"></select>' +
+        '<span data-cal="pub" class="cal-pub"></span>' +
         '<span data-cal="msg" class="msg"></span>' +
         '<span class="spacer"></span>' +
         '<div class="print-wrap">' +
@@ -262,7 +272,7 @@
       if(!canEdit) return '';
       const on = st.config && st.config.publicado;
       return '<span class="pub-pill ' + (on ? 'on' : 'off') + '">' + (on ? '● Liberado para alunos e professores' : '○ Não liberado (só a gestão vê)') + '</span>' +
-        '<button type="button" class="btn ' + (on ? 'btn-ghost' : 'btn-primary') + '" style="padding:8px 14px; margin-left:8px;" data-cal="toggle">' +
+        '<button type="button" class="btn ' + (on ? 'btn-ghost' : 'btn-primary') + '" style="padding:8px 14px;" data-cal="toggle">' +
           (on ? 'Despublicar' : 'Liberar ' + st.ano) + '</button>';
     }
 

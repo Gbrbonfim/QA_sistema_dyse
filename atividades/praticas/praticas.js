@@ -615,7 +615,7 @@
       const vis = revelar || S.cur.leitura || k === item.dica || (cores && cores[k] && cores[k] !== 'bad');
       const cls = cores && cores[k] ? cores[k] : '';
       return '<span class="w ' + (vis || cls === 'bad' ? cls : 'hidden') + '">' + esc(t) + '</span>';
-    }).join('');
+    }).join('<wbr>');   // <wbr>: deixa a frase quebrar de linha no celular
   }
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   // Gravar funciona em qualquer navegador moderno; sem SR, quem transcreve é o servidor.
